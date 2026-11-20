@@ -32,7 +32,8 @@ func cards(section_id: String, section_label: String) -> Array[PackageCardViewMo
 		parts.append("%d %s" % [row.level_count, "nivel" if row.level_count == 1 else "niveles"])
 		parts.append("versión %s" % row.version)
 		card.detail = " · ".join(parts)
-		card.origin = "Viene con el juego" if row.bundled else "Instalado en la tablet"
+		card.origin = "Viene con el juego" if row.bundled else (
+			"Versión nueva del juego instalada" if row.replaces_bundled else "Instalado en la tablet")
 		card.icon = AreaPalette.icon_of(row.area)
 		card.color = AreaPalette.color_of(row.area)
 		card.enabled = row.enabled

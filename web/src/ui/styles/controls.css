@@ -1,0 +1,546 @@
+/* Botones con la forma de los del juego: redondos y con un borde de abajo que se hunde al tocar. */
+.btn {
+  --btn-bg: var(--paper);
+  --btn-fg: var(--teal-deep);
+  --btn-edge: var(--sand-deep);
+  --btn-hover: #fff;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 10px 22px;
+  border: 2px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  box-shadow: 0 4px 0 var(--btn-edge);
+  font-family: var(--font-title);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    transform 0.12s var(--ease-out),
+    box-shadow 0.12s var(--ease-out),
+    background-color 0.15s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn:hover {
+  background: var(--btn-hover);
+  color: var(--btn-fg);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--btn-edge);
+}
+
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.btn-primary {
+  --btn-bg: var(--teal);
+  --btn-fg: #fff;
+  --btn-edge: var(--teal-deep);
+  --btn-hover: var(--teal-hover);
+  border-color: transparent;
+}
+
+.btn-gold {
+  --btn-bg: var(--gold);
+  --btn-fg: #5a2e16;
+  --btn-edge: var(--gold-deep);
+  --btn-hover: #f6cd66;
+  border-color: transparent;
+}
+
+.btn-danger {
+  --btn-bg: var(--rose);
+  --btn-fg: #fff;
+  --btn-edge: var(--rose-deep);
+  --btn-hover: #db5a6b;
+  border-color: transparent;
+}
+
+.btn-ghost {
+  --btn-bg: transparent;
+  --btn-fg: var(--ink-soft);
+  --btn-edge: transparent;
+  --btn-hover: rgba(90, 46, 22, 0.07);
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.btn-ghost:active:not(:disabled) {
+  box-shadow: none;
+  transform: scale(0.97);
+}
+
+.btn-big {
+  min-height: 58px;
+  padding: 14px 30px;
+  font-size: 20px;
+}
+
+.btn-small {
+  min-height: 38px;
+  padding: 6px 14px;
+  font-size: 15px;
+  gap: 7px;
+  box-shadow: 0 3px 0 var(--btn-edge);
+}
+
+.btn-icon {
+  width: 44px;
+  min-height: 44px;
+  padding: 0;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.btn .count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--rose-deep);
+  font-size: 14px;
+}
+
+/* Campos de texto */
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.field-label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--font-title);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.field-label small {
+  font-family: var(--font-body);
+  font-weight: 400;
+  color: var(--ink-faint);
+}
+
+.input {
+  width: 100%;
+  min-height: 50px;
+  padding: 12px 16px;
+  border: 2px solid var(--line-strong);
+  border-radius: 14px;
+  background: var(--paper);
+  outline: none;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+
+textarea.input {
+  min-height: 0;
+  resize: none;
+  line-height: 1.45;
+}
+
+.input::placeholder {
+  color: #b2a497;
+}
+
+.input:hover {
+  border-color: rgba(90, 46, 22, 0.42);
+}
+
+.input:focus {
+  border-color: var(--teal);
+  box-shadow: 0 0 0 4px rgba(31, 122, 112, 0.16);
+}
+
+.input.invalid {
+  border-color: var(--rose);
+  box-shadow: 0 0 0 4px rgba(209, 73, 91, 0.12);
+}
+
+.field-error,
+.problem {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  color: var(--rose-deep);
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+.field-error::before,
+.problem::before {
+  content: '';
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-top: 6px;
+  border-radius: 50%;
+  background: var(--rose);
+}
+
+.field-hint {
+  color: var(--ink-faint);
+  font-size: 14px;
+}
+
+.password {
+  position: relative;
+}
+
+.password .input {
+  padding-right: 92px;
+}
+
+.password .reveal {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  transform: translateY(-50%);
+  min-height: 34px;
+  padding: 4px 12px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--sand);
+  color: var(--ink-soft);
+  font-family: var(--font-title);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Fichas que se eligen (grado, capítulo, competencias) */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 6px 16px;
+  border: 2px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink-soft);
+  font-family: var(--font-title);
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s,
+    transform 0.12s;
+}
+
+.chip:hover {
+  border-color: rgba(90, 46, 22, 0.42);
+}
+
+.chip:active {
+  transform: scale(0.96);
+}
+
+.chip[aria-pressed='true'] {
+  border-color: var(--teal);
+  background: var(--teal-mist);
+  color: var(--teal-deep);
+}
+
+.chip[aria-pressed='true']::before {
+  content: '';
+  width: 16px;
+  height: 16px;
+  background: currentColor;
+  -webkit-mask: url('/art/icons/check.svg') center / contain no-repeat;
+  mask: url('/art/icons/check.svg') center / contain no-repeat;
+}
+
+/* Etiquetas de estado */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: var(--sand);
+  color: var(--ink-soft);
+  font-family: var(--font-title);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.pill::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.8;
+}
+
+.pill-published {
+  background: var(--green-mist);
+  color: var(--green-deep);
+}
+
+.pill-changes {
+  background: var(--amber-mist);
+  color: #8a5a00;
+}
+
+.pill-problems {
+  background: var(--rose-mist);
+  color: var(--rose-deep);
+}
+
+.pill-plain::before {
+  display: none;
+}
+
+/* Tarjetas de papel */
+.card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  background: var(--paper);
+  box-shadow: var(--shadow-2);
+}
+
+/* Ventanas */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(42, 34, 32, 0.45);
+  backdrop-filter: blur(5px);
+  animation: fade 0.2s ease both;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+.modal {
+  position: relative;
+  width: min(560px, 100%);
+  max-height: calc(100dvh - 40px);
+  overflow: auto;
+  padding: 30px;
+  border-radius: var(--radius-xl);
+  background: var(--paper);
+  box-shadow: var(--shadow-3);
+  animation: rise 0.35s var(--ease-out) both;
+}
+
+.modal-wide {
+  width: min(760px, 100%);
+}
+
+.modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+}
+
+.modal h2 {
+  margin-bottom: 8px;
+  padding-right: 40px;
+}
+
+.modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+/* Avisos breves */
+.toasts {
+  position: fixed;
+  left: 50%;
+  bottom: max(20px, env(safe-area-inset-bottom));
+  z-index: 80;
+  display: grid;
+  gap: 10px;
+  transform: translateX(-50%);
+  width: min(520px, calc(100% - 32px));
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 20px;
+  border-radius: 18px;
+  background: var(--ink);
+  color: #fff;
+  box-shadow: var(--shadow-3);
+  font-family: var(--font-title);
+  font-weight: 500;
+  animation: rise 0.35s var(--ease-out) both;
+}
+
+.toast .icon {
+  color: var(--gold);
+}
+
+.toast-error .icon {
+  color: #ff9aa7;
+}
+
+/* Menú desplegable */
+.menu-anchor {
+  position: relative;
+}
+
+.menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 30;
+  display: grid;
+  min-width: 230px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--paper);
+  box-shadow: var(--shadow-3);
+  animation: rise 0.2s var(--ease-out) both;
+}
+
+.menu button,
+.menu a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-title);
+  font-size: 16px;
+  font-weight: 500;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.menu button:hover,
+.menu a:hover {
+  background: var(--cream);
+  color: var(--ink);
+}
+
+.menu .danger {
+  color: var(--rose-deep);
+}
+
+.menu hr {
+  width: 100%;
+  margin: 6px 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+/* Un nudo que gira mientras se espera */
+.knot-spinner {
+  width: var(--size, 44px);
+  height: var(--size, 44px);
+  border: 5px solid var(--sand);
+  border-top-color: var(--teal);
+  border-right-color: var(--gold);
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.loading-screen {
+  display: grid;
+  place-items: center;
+  gap: 16px;
+  min-height: 60dvh;
+  color: var(--ink-faint);
+  font-family: var(--font-title);
+}
+
+/* Globo de diálogo del guía */
+.bubble {
+  position: relative;
+  padding: 14px 18px;
+  border: 2px solid var(--line-strong);
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: var(--shadow-1);
+  font-family: var(--font-title);
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.bubble::after {
+  content: '';
+  position: absolute;
+  left: var(--tail, 28px);
+  bottom: -11px;
+  width: 18px;
+  height: 18px;
+  border-right: 2px solid var(--line-strong);
+  border-bottom: 2px solid var(--line-strong);
+  background: #fff;
+  transform: rotate(45deg);
+}
+
+.bubble.tail-left::after {
+  left: -11px;
+  top: 22px;
+  bottom: auto;
+  border: 0;
+  border-left: 2px solid var(--line-strong);
+  border-bottom: 2px solid var(--line-strong);
+}
+
+/* La faja tejida */
+.aguayo {
+  height: 8px;
+  background: var(--aguayo);
+}

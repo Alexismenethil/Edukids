@@ -37,6 +37,9 @@ Para grabar videos o probar los recorridos sin tocar la pantalla. Solo funciona 
 | `--demo-teacher` | PIN docente, lista de estudiantes y formulario para agregar uno (con `--demo-data`) |
 | `--demo-setup` | Configuración inicial completa (con `--demo-empty`) |
 | `--demo-packages` | Modo docente: abre «Paquetes», importa un módulo de muestra copiado «por USB», lo instala y lo habilita para 6.° A con su desafío final abierto (con `--demo-data`) |
+| `--demo-catalog` | Modo docente: abre el catálogo en línea de muestra (servidor local), la primera descarga se corta a propósito, se reanuda y se instala, se actualiza el módulo 1 y se habilita el módulo nuevo (con `--demo-data`) |
+| `--catalog-url=…` | Usa otro catálogo, por ejemplo uno de pruebas (solo en versiones de depuración) |
+| `--demo-retos` | Un reto del panel llega a la tablet: el docente lo descarga del catálogo de la API, lo habilita para 6.° A y un estudiante lo juega desde la escuelita «Retos de tu profe» (con `--demo-data` y `--catalog-url=` de la API con `pnpm --filter @edukids/backend demo:seed`) |
 | `--demo-map` | Mapa de la Sierra: entra a Huamanga, abre la ficha de un nivel y lo juega (con `--demo-data`) |
 | `--demo-chase` | Persecución de Atoq: saltos con vuelta, tropiezos, un nudo robado y el arco tejido |
 | `--demo-caiman` | Coco, el caimán glotón: saltos por la fruta, mordiscos, un nudo perdido y el paseo en su lomo |
@@ -136,11 +139,40 @@ avatar en el puente), Tunki y Humbi.
 tarjeta y se ven a pantalla completa: la primera respuesta, una vida perdida y cada racha de tres. En el resto
 la escena reacciona en su franja mientras llega la explicación. Cada mecánica alterna variantes barajadas (en
 la persecución: voltereta, dos saltitos, un nudo atrapado en el aire o una carrera a toda velocidad; Atoq que
-acecha o se burla en vez del tropezón), y la luz del mundo avanza del día al atardecer con el nivel.
+acecha o se burla en vez del tropezón), y la luz del mundo avanza del día al atardecer con el nivel. Tras un
+acierto, la explicación se cierra sola en unos segundos (una barra verde muestra cuánto falta).
 
-**Sonido.** Los efectos se piden por nombre (`Sounds.play(&"correct")`, en `scenes/audio/sounds.gd`) y se
-generan con `tools/audio/make_sfx.py`: son timbres suaves de kalimba, campanitas y cuerda pulsada, afinados
-con la música (mi menor, pentatónica de sol). El navegador mezcla la música con un ambiente por región
+**Banco de retos (versión 0.3.0, RN-20).** Cada nivel de práctica tiene 5 rondas de lo fácil a lo difícil, y
+cada ronda trae variantes del mismo reto: en cada intento se sortea una, con el id del intento como semilla
+(`RoundDraw` y `SeededRandom` en el dominio), así al continuar el nivel se rehace el mismo sorteo. Al empezar,
+el **¡Sorteo de retos!** (`DrawReveal`) voltea una carta por ronda con su sello andino (Inti, Killa, Chakana,
+Tika, Chaska o Sara, dibujados por `SealIcon`); cada pregunta llega volteándose como carta, con su sello en la
+esquina. La revancha prefiere variantes que no tocaron antes y una pregunta fallada vuelve como su **reto
+gemelo** (otra variante de la ronda).
+
+**Responder en el mundo.** Las preguntas de opción única con 2 a 4 opciones cortas se responden tocando
+objetos de la mecánica (`WorldChoices` y `ChoiceToken` en `scenes/mechanics/`): nudos que cuelgan sobre el
+camino en la persecución, frutas sobre nenúfares en la laguna de Coco y tablas que flotan sobre el cañón en el
+puente. La tarjeta baja, la pregunta queda en un cartel arriba (`QuestionBanner`) y el objeto correcto vuela a
+su destino (las manos del avatar, la boca de Coco o su tramo del puente); el equivocado se deshace, se hunde o
+se parte. Cada mecánica dice dónde van los objetos con `choice_spots()`, adónde vuela el correcto con
+`choice_target()` y usa `world_prop` para no lanzar otra fruta ni otra tabla.
+
+**Festejo.** Al completar un nivel, la **lluvia de nudos** (`KnotRain`) da 6 segundos para atrapar nudos con
+el dedo (los dorados valen 3) y los resultados muestran una **medalla chakana en 3D** (`Medal3D`: malla
+extruida con código en su propio `SubViewport`), de oro, plata o bronce según las estrellas.
+
+**Agua con profundidad.** `scenes/world/water.gdshader` refleja el paisaje de la orilla (lee la pantalla),
+junta las olas hacia el horizonte, agrega destellos del sol y abre ondas donde algo cae al agua
+(`ParallaxWorld.ripple()`: Coco, las frutas y el avatar que cae al río).
+
+**Sonido.** La música es real: un tema de Firage (CC BY 4.0) por momento del juego, elegido por
+`MusicDirector` (`scenes/audio/music_director.gd`) con fundidos cruzados y el volumen igualado entre
+pistas: portada, mapa, paradas, cada mecánica, el desafío final y los cortos. Los efectos se piden por nombre
+(`Sounds.play(&"correct")`, en `scenes/audio/sounds.gd`): la mayoría son grabaciones CC0 de Kenney (cuerdas
+pizzicato para acierto, error y racha; tambores metálicos para la victoria; tabla de madera, crujido de soga,
+papel, tela y fichas de barro para la acción) y algunos se sintetizan con `tools/audio/make_sfx.py`
+(salpicón, mordisco, silbido y la portada). El navegador mezcla la música con un ambiente por región
 (viento en la Sierra, río y pájaros en la Selva, olas en la Costa): la música baja mientras se piensa y sube
 en los menús, sin cambios bruscos.
 
@@ -160,10 +192,14 @@ Todas usan la misma regla del dominio: el medidor de peligro y las vidas (RN-13 
 | Escribir un corto | [`scenes/cine/README.md`](scenes/cine/README.md): una clase que hereda de `ShortScript` y su entrada en `Shorts.CATALOG` |
 | Pintar o cambiar un mundo | [`tools/art/worlds/README.md`](tools/art/worlds/README.md) y `WorldSets` (`scenes/world/world_sets.gd`) |
 | Crear una mecánica de juego | Una clase que hereda de `MechanicStage` (`scenes/mechanics/`): arma su mundo en `_build_world()` y responde en `react()` |
-| Cambiar o agregar un sonido | `tools/audio/make_sfx.py` (genera los archivos) y `Sounds.NAMES` (`scenes/audio/sounds.gd`) |
+| Cambiar o agregar un sonido | Un WAV mono en `assets/audio/sfx/sfx_<nombre>.wav` y su nombre en `Sounds.NAMES` (`scenes/audio/sounds.gd`); las grabaciones de Kenney se importan con `tools/audio/import_kenney_sfx.py` y los sintetizados salen de `tools/audio/make_sfx.py` |
+| Cambiar la música de un momento | `TRACKS` en `scenes/audio/music_director.gd` (archivo y ganancia) y sus créditos en `assets/audio/music/CREDITOS.md` |
+| Agregar variantes a un nivel | En el JSON del nivel, el mismo `round` en cada variante y, si se quiere, `draw` (ver el [formato de paquete](../docs/03-diseno-de-software/formato-de-paquete.md#banco-de-retos-rondas-y-variantes)) |
+| Cambiar dónde aparecen las opciones en el mundo | `choice_kind()`, `choice_spots()` y `choice_target()` de cada mecánica (`scenes/mechanics/`) |
 | Cambiar la mezcla de música y ambientes | `_mix()` en `src/main/navigator.gd` |
 | Cambiar el icono | `art-src/icons/` (fuentes SVG) → `icon.svg` y `assets/art/icons/` |
 | Cambiar la portada | `tools/art/worlds/cover.py` (horizonte, lomas con andenes y chacras, pueblito, pradera y primer plano) y `_build_valley()` en `scenes/ui/title/title_screen.gd` (capas, humo, animales y personajes) |
+| Configurar el catálogo en línea | `edukids/catalog/base_url` en `project.godot` (contrato en [`docs/03-diseno-de-software/api-del-catalogo.md`](../docs/03-diseno-de-software/api-del-catalogo.md)) |
 | Agregar animales al paisaje | `tools/art/fauna.py` → `art-src/fauna/*.svg` y su `.rig.json` → `build_cutout_rig.gd`; `GrazingAnimal` (`scenes/world/fauna/`) los hace pastar, rumiar y caminar |
 | Probar personajes y cortos | `godot --path . -- --lab` |
 
@@ -171,7 +207,7 @@ Pendiente para los capítulos 2 y 3: sus mapas (`ChapterMapScreen` hoy dibuja so
 contenido y enlazar los cortos `selva` y `costa` a la llegada. El puente y el caimán todavía usan sus mundos
 de la Sierra en cualquier región.
 
-## Paquetes (Sprint 7)
+## Paquetes y catálogo (Sprint 7)
 
 Un paquete llega a la tablet como ZIP (formato v1) y se instala con el flujo verificado de la arquitectura
 (`InstallPackage`): el SHA-256 del archivo si viene del catálogo, solo rutas y extensiones permitidas, espacio
@@ -186,23 +222,54 @@ habilitados; los instalados esperan a que el docente los habilite. **Importar pa
 por USB o por cable a `Download/EduKids` o `Documents/EduKids` de la tablet (RF-19), y en Android también abre el
 selector de archivos del sistema.
 
+**Catálogo en línea** (en la Dirección, que tiene internet) consulta la [API del catálogo](../docs/03-diseno-de-software/api-del-catalogo.md)
+con el grado y el código de docente de la tablet: muestra los módulos oficiales y los retos de ese código, cuáles
+son nuevos, cuáles traen una versión corregida y cuáles piden una EduKids más nueva (RF-06). Antes de descargar
+compara el tamaño con el espacio libre y dice cuánto falta (RF-08). La descarga va por partes con una barra de
+avance: si se corta la conexión o el docente la pausa, lo recibido queda guardado y «Reanudar» pide el resto con
+`Range` (RF-07 y RF-45). Al terminar, el paquete se instala con el mismo flujo verificado, comparando el SHA-256
+publicado. La dirección del catálogo se define en `project.godot` (`edukids/catalog/base_url`) cuando se decida el
+servidor; mientras esté vacía, la ventana explica que se puede importar por USB.
+
 | Pieza | Dónde |
 | --- | --- |
 | Reglas del paquete y versiones | `PackageRules` y `SemanticVersion` (`src/domain/`) |
 | Casos de uso | `InstallPackage`, `ListPackages`, `SetPackageAccess`, `ListImportFiles` (`src/application/use_cases/packages/`) |
 | Lectura del ZIP e instalación | `ZipPackageFiles` (`src/infrastructure/packages/`) |
+| Catálogo y descarga | `FetchCatalog` y `DownloadPackage` (`src/application/use_cases/catalog/`), `HttpCatalogGateway` y `HttpPackageDownloader` (`src/infrastructure/network/`) |
+| Servidor de muestra | `LocalCatalogServer` (`src/main/`): imita la API v1 para las pruebas y la demostración, puede ir lento, cortar una descarga o no aceptar rangos |
 | Habilitación por sección | `SqlitePackageAccessRepository` (tabla `package_section`) |
-| Pantalla | `PackagesView` (`scenes/ui/teacher/`) con `PackagesPresenter` |
+| Pantallas | `PackagesView` y `CatalogDialog` (`scenes/ui/teacher/`) con `PackagesPresenter` y `CatalogPresenter` |
 
-Falta para cerrar el sprint: el cliente del catálogo y la descarga reanudable desde la Dirección (RF-06, RF-07 y
-RF-08), que se conectan con la API del Sprint 8, y probar en la tablet real el acceso a la carpeta de descargas
-(Android 13 o posterior pide el selector del sistema).
+Una versión instalada de un paquete que trae el juego (por ejemplo, una corrección del módulo 1) lo reemplaza y
+conserva su habilitación. Queda por probar en la tablet real el acceso a la carpeta de descargas (en Android 13 o
+posterior se usa el selector del sistema).
+
+## Retos del docente (Sprint 8, versión 0.2.0)
+
+El docente crea sus retos en el panel web (`web/`) y los publica con su código. En la tablet:
+
+- **Código de docente:** se escribe en la configuración inicial o, después, en **Catálogo en línea**, con
+  «Escribir código» o «Cambiar» (`SetTeacherCode`). Con él, el catálogo muestra los retos de ese docente.
+- **Descarga y habilitación:** el reto se descarga como cualquier paquete y espera a que el docente lo habilite para
+  la sección (RN-15).
+- **En el mapa:** si la sección tiene retos habilitados del capítulo, aparece la escuelita con la pizarra
+  **Retos de tu profe**. Al tocarla se abre como una parada, con un sendero por área (`GetChapterMap` arma esa parada
+  con los paquetes `challenge`).
+
+Los retos piden la versión 0.2.0 o posterior: una tablet con la 0.1.0 los ve en el catálogo como «Necesita EduKids 0.2.0».
+
+Para probar todo en una computadora, con la API y los datos de demostración corriendo:
+
+```bash
+godot --path android -- --demo-data --demo-retos --catalog-url=http://127.0.0.1:3000
+```
 
 ## Motor de actividades
 
-Los niveles se leen de paquetes con el [formato v1](../docs/03-diseno-de-software/formato-de-paquete.md). El juego trae en `content/packages/` los módulos 0 de calentamiento, los retos adicionales de práctica y un borrador del módulo 1 de cada área, con niveles de persecución, puente y caimán y un desafío final de 12 preguntas. Son contenidos de prueba pendientes de revisión docente; los módulos oficiales se validan en el Sprint 9. Los paquetes anteriores no se modificaron, para conservar sus intentos en curso.
+Los niveles se leen de paquetes con el [formato v1](../docs/03-diseno-de-software/formato-de-paquete.md). El juego trae en `content/packages/` los módulos 0 de calentamiento, los retos adicionales de práctica y un borrador del módulo 1 de cada área, todos con mecánica (persecución, puente o caimán) y banco de retos, y un desafío final de 7 u 8 preguntas sorteadas. Son contenidos de prueba pendientes de revisión docente; los módulos oficiales se validan en el Sprint 9. En la versión 1.1.0 de los paquetes (EduKids 0.3.0) los niveles se reorganizaron en rondas: un intento abierto de la versión anterior empieza de nuevo (RN-05).
 
-Las preguntas, su orden y sus números son los mismos para todos los estudiantes. Se mezclan algunos elementos de las actividades de ordenar, emparejar, clasificar y completar; por ahora no se generan ejercicios ni valores distintos por estudiante.
+Desde la versión 0.3.0, cada intento sortea sus retos del banco del nivel (RN-20): una variante por ronda, de 2 a 4 en la primera, así dos estudiantes casi nunca tienen las mismas preguntas. Además se mezclan los elementos de las actividades de ordenar, emparejar, clasificar y completar.
 
 | Tipo de ítem | Evaluador (dominio) | Actividad (vista) |
 | --- | --- | --- |
@@ -314,13 +381,14 @@ En la pantalla de inicio, tres toques seguidos sobre el texto de la versión abr
 
 ## Audio de la versión actual
 
-El juego incluye como música de fondo de prueba «Through the Llama Passage», de Firage, una composición para videojuego inspirada en los Andes. Se conserva el sonido del cuy Quwi y el mismo efecto cuando los nudos del quipu se desprenden y regresan. El botón de sonido permite activar o silenciar el audio.
+El juego usa ocho temas de Firage, uno por momento (ver «Sonido» arriba y `assets/audio/music/CREDITOS.md`); «Through the Llama Passage», inspirada en los Andes, queda para los cortos de la historia. Se conserva el sonido del cuy Quwi y el mismo efecto cuando los nudos del quipu se desprenden y regresan. El botón de sonido permite activar o silenciar el audio.
 
 ## Licencias de terceros
 
 | Recurso | Licencia |
 | --- | --- |
-| [«Through the Llama Passage», de Firage](https://firage.bandcamp.com/track/through-the-llama-passage) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); audio sin modificar. También en los créditos del juego. |
+| Música de [Firage](https://firage.bandcamp.com): «Dawn of a Brave New World», «Wanderer», «Village of the Fox Mother», «Expedition», «Be Strong, Be Brave», «By the Riverside», «The Friendly Kamu Tribe» y «Through the Llama Passage» | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); audio sin modificar. Lista con enlaces en `assets/audio/music/CREDITOS.md` y en los créditos del juego. |
+| Efectos de [Kenney](https://www.kenney.nl) (*Music Jingles*, *Interface Sounds*, *Casino Audio*, *Impact Sounds* y *RPG Audio*) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | Fredoka y Andika (`assets/fonts/`) | SIL Open Font License 1.1 (incluida en la carpeta) |
 | GdUnit4 (`addons/gdUnit4/`) | MIT (incluida en la carpeta) |
 | godot-sqlite 4.9 (`addons/godot-sqlite/`) | MIT (incluida en la carpeta) |

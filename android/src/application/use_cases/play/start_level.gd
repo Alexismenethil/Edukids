@@ -29,21 +29,24 @@ func execute(student_id: String, package_id: String, level_id: String) -> Result
 	if not loaded.is_ok():
 		return Result.fail(&"level_unavailable", loaded.message)
 	var level: Level = loaded.value
-	var records := LevelRecords.of(_attempts.list_attempts(student_id))
+	var attempts := _attempts.list_attempts(student_id)
+	var records := LevelRecords.of(attempts)
 	var package := _package(package_id)
 	if package and TrailRule.states(package.levels, records.completed_ids(package)).get(level_id) == TrailRule.LOCKED:
 		return Result.fail(&"level_locked", "Este nivel se abre al completar el anterior.")
 	var now := _clock.now_unix_ms()
-	var session := _resume(student_id, level, now)
+	var session := _resume(student_id, level, attempts, now)
 	if session == null:
 		var used := records.finals_used(level.key())
 		if level.entry.is_final() and TrailRule.attempts_left(level.entry, used) <= 0:
 			return Result.fail(&"no_attempts_left", "Ya usaste los intentos de este desafío.")
-		var attempt := Attempt.start(_ids.next_id(), student_id, level, now)
+		var attempt_id := _ids.next_id()
+		session = LevelSession.new(level, _registry, attempt_id, student_id, null,
+			_played_before(level, attempts, now + 1))
+		var attempt := Attempt.start(attempt_id, student_id, level, now, session.question_count())
 		var created := _attempts.create_attempt(attempt)
 		if not created.is_ok():
 			return Result.fail(&"save_failed", created.message)
-		session = LevelSession.new(level, _registry, attempt.id, student_id)
 	session.begin_step(now)
 	_sessions.put(session)
 	var response := LevelStartResponse.new()
@@ -65,6 +68,9 @@ func execute(student_id: String, package_id: String, level_id: String) -> Result
 	response.danger = session.danger()
 	response.danger_max = session.danger_max()
 	response.streak = session.streak()
+	response.draw = session.draw_summary()
+	response.drawn = level.has_draw()
+	response.bank = level.bank_count()
 	response.step = _builder.build(session)
 	return Result.ok(response)
 
@@ -76,13 +82,14 @@ func _package(package_id: String) -> ContentPackage:
 	return null
 
 
-## Rehace el intento abierto. Si al rehacerlo ya no quedaban vidas (la aplicación se cerró justo
-## en el game over), lo cierra y empieza otro.
-func _resume(student_id: String, level: Level, now: int) -> LevelSession:
+## Rehace el intento abierto con el mismo sorteo. Si al rehacerlo ya no quedaban vidas (la
+## aplicación se cerró justo en el game over), lo cierra y empieza otro.
+func _resume(student_id: String, level: Level, attempts: Array[Attempt], now: int) -> LevelSession:
 	var open := _attempts.find_open_attempt(student_id, level.key())
 	if open == null or open.package_version != level.package_version:
 		return null
-	var session := LevelSession.new(level, _registry, open.id, student_id)
+	var session := LevelSession.new(level, _registry, open.id, student_id, null,
+		_played_before(level, attempts, open.started_at_ms))
 	if not session.restore(_attempts.list_answers(open.id)):
 		return null
 	if session.is_game_over():
@@ -90,3 +97,22 @@ func _resume(student_id: String, level: Level, now: int) -> LevelSession:
 		_attempts.finish_attempt(open)
 		return null
 	return session
+
+
+## Ítems que el estudiante respondió en su último intento terminado de este nivel antes de
+## `before_ms`: el sorteo prefiere otras variantes (RN-20). Un intento terminado no cambia, así el
+## sorteo de un intento abierto se rehace igual.
+func _played_before(level: Level, attempts: Array[Attempt], before_ms: int) -> Dictionary:
+	var played := {}
+	if not level.has_draw():
+		return played
+	var last: Attempt = null
+	for attempt in attempts:
+		if attempt.level_key != level.key() or attempt.is_open() or attempt.started_at_ms >= before_ms:
+			continue
+		if last == null or attempt.started_at_ms > last.started_at_ms:
+			last = attempt
+	if last:
+		for answer in _attempts.list_answers(last.id):
+			played[answer.item_id] = true
+	return played

@@ -7,6 +7,7 @@
   "items": [
     {
       "id": "MAT01-DF-01",
+      "round": "r1",
       "type": "multiple_choice",
       "prompt": "¿Cuál es el valor posicional del 7 en 3 742 581?",
       "options": [
@@ -48,6 +49,7 @@
     },
     {
       "id": "MAT01-DF-02",
+      "round": "r1",
       "type": "numeric",
       "prompt": "Calcula: 2,5 × 1,4",
       "answer": 3.5,
@@ -72,6 +74,7 @@
     },
     {
       "id": "MAT01-DF-03",
+      "round": "r2",
       "type": "true_false",
       "prompt": "¿Verdadero o falso?",
       "statements": [
@@ -109,6 +112,7 @@
     },
     {
       "id": "MAT01-DF-04",
+      "round": "r2",
       "type": "matching",
       "prompt": "Une cada fracción con su fracción equivalente simplificada.",
       "left": [
@@ -186,6 +190,7 @@
     },
     {
       "id": "MAT01-DF-05",
+      "round": "r3",
       "type": "numeric",
       "prompt": "Una receta de puca picante para 4 personas lleva 600 g de papa. ¿Cuántos gramos se necesitan para 10 personas?",
       "answer": 1500,
@@ -207,6 +212,32 @@
         },
         "difficulty": 2,
         "estimated_seconds": 80
+      }
+    },
+    {
+      "id": "MAT01-DF-08",
+      "round": "r3",
+      "type": "numeric",
+      "prompt": "Un terreno rectangular mide 45 m de largo y su ancho es la tercera parte del largo. ¿Cuál es su área?",
+      "answer": 675,
+      "tolerance": 0,
+      "unit": "m²",
+      "accepted_formats": [
+        "decimal"
+      ],
+      "feedback": {
+        "correct": "¡Exacto! El ancho es 15 m y 45 × 15 = 675 m².",
+        "incorrect": "Primero el ancho: 45 ÷ 3 = 15 m. El área es largo × ancho."
+      },
+      "metadata": {
+        "competency": "MAT.FORMA",
+        "capacity": "Resuelve problemas de forma, movimiento y localización",
+        "pisa": {
+          "category": "space_shape",
+          "process": "employ"
+        },
+        "difficulty": 2,
+        "estimated_seconds": 90
       }
     },
     {
@@ -248,74 +279,6 @@
         },
         "difficulty": 2,
         "estimated_seconds": 70
-      }
-    },
-    {
-      "id": "MAT01-DF-07",
-      "type": "ordering",
-      "prompt": "Ordena de menor a mayor.",
-      "elements": [
-        {
-          "id": "b",
-          "text": "5/8"
-        },
-        {
-          "id": "d",
-          "text": "2/3"
-        },
-        {
-          "id": "a",
-          "text": "0,6"
-        },
-        {
-          "id": "c",
-          "text": "0,65"
-        }
-      ],
-      "correct_order": [
-        "a",
-        "b",
-        "c",
-        "d"
-      ],
-      "feedback": {
-        "correct": "¡Excelente! 0,6 < 0,625 < 0,65 < 0,666…",
-        "incorrect": "Convierte: 5/8 = 0,625 y 2/3 ≈ 0,667."
-      },
-      "metadata": {
-        "competency": "MAT.CANTIDAD",
-        "capacity": "Resuelve problemas de cantidad",
-        "pisa": {
-          "category": "quantity",
-          "process": "employ"
-        },
-        "difficulty": 3,
-        "estimated_seconds": 90
-      }
-    },
-    {
-      "id": "MAT01-DF-08",
-      "type": "numeric",
-      "prompt": "Un terreno rectangular mide 45 m de largo y su ancho es la tercera parte del largo. ¿Cuál es su área?",
-      "answer": 675,
-      "tolerance": 0,
-      "unit": "m²",
-      "accepted_formats": [
-        "decimal"
-      ],
-      "feedback": {
-        "correct": "¡Exacto! El ancho es 15 m y 45 × 15 = 675 m².",
-        "incorrect": "Primero el ancho: 45 ÷ 3 = 15 m. El área es largo × ancho."
-      },
-      "metadata": {
-        "competency": "MAT.FORMA",
-        "capacity": "Resuelve problemas de forma, movimiento y localización",
-        "pisa": {
-          "category": "space_shape",
-          "process": "employ"
-        },
-        "difficulty": 2,
-        "estimated_seconds": 90
       }
     },
     {
@@ -424,7 +387,52 @@
       }
     },
     {
+      "id": "MAT01-DF-07",
+      "round": "r7",
+      "type": "ordering",
+      "prompt": "Ordena de menor a mayor.",
+      "elements": [
+        {
+          "id": "b",
+          "text": "5/8"
+        },
+        {
+          "id": "d",
+          "text": "2/3"
+        },
+        {
+          "id": "a",
+          "text": "0,6"
+        },
+        {
+          "id": "c",
+          "text": "0,65"
+        }
+      ],
+      "correct_order": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "feedback": {
+        "correct": "¡Excelente! 0,6 < 0,625 < 0,65 < 0,666…",
+        "incorrect": "Convierte: 5/8 = 0,625 y 2/3 ≈ 0,667."
+      },
+      "metadata": {
+        "competency": "MAT.CANTIDAD",
+        "capacity": "Resuelve problemas de cantidad",
+        "pisa": {
+          "category": "quantity",
+          "process": "employ"
+        },
+        "difficulty": 3,
+        "estimated_seconds": 90
+      }
+    },
+    {
       "id": "MAT01-DF-11",
+      "round": "r7",
       "type": "numeric",
       "prompt": "Rosa ahorra S/ 12 la primera semana y, cada semana, S/ 4 más que la anterior. ¿Cuánto ahorró en total en 5 semanas?",
       "answer": 100,

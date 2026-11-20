@@ -28,14 +28,15 @@ var lives_lost := 0
 var hints_used := 0
 
 
-static func start(attempt_id: String, student: String, level: Level, now_ms: int) -> Attempt:
+## `questions` es la cantidad de preguntas que tocó en el sorteo (RN-20); si no se indica, la del nivel.
+static func start(attempt_id: String, student: String, level: Level, now_ms: int, questions: int = -1) -> Attempt:
 	var attempt := Attempt.new()
 	attempt.id = attempt_id
 	attempt.student_id = student
 	attempt.level_key = level.key()
 	attempt.package_version = level.package_version
 	attempt.kind = FINAL if level.entry.kind == LevelEntry.FINAL else PRACTICE
-	attempt.total_count = level.question_count()
+	attempt.total_count = questions if questions >= 0 else level.question_count()
 	attempt.started_at_ms = now_ms
 	return attempt
 

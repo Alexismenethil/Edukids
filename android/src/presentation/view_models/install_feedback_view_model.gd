@@ -5,3 +5,5 @@ extends RefCounted
 var ok := false
 var title := ""
 var message := ""
+## Se puede reanudar (la descarga se cortó o quedó en pausa).
+var resumable := false

@@ -19,6 +19,10 @@ var _final := false
 var _answered := 0
 var _total := 0
 var _progress: Array[StringName] = []
+## El nivel tiene banco de retos (RN-20): las preguntas llevan su sello.
+var _drawn := false
+## Opciones que caben en un objeto del mundo (una piedra, una fruta o una tabla).
+const WORLD_OPTION_CHARS := 18
 
 
 func _init(start: StartLevel, submit: SubmitAnswer, hint: RequestHint, continue_level: ContinueLevel,
@@ -67,6 +71,20 @@ func open() -> LevelIntroViewModel:
 	view_model.lives_max = start.lives_max
 	view_model.danger = start.danger
 	view_model.danger_max = start.danger_max
+	_drawn = start.drawn
+	if _drawn and not start.resumed:
+		var last_round := 0
+		for drawn: Dictionary in start.draw:
+			if int(drawn["round"]) == last_round:
+				continue
+			last_round = int(drawn["round"])
+			var seal := PlayMessages.seal(int(drawn["variant"]), last_round)
+			view_model.seals.append(seal)
+			view_model.seal_names.append(PlayMessages.SEAL_NAMES[seal])
+		view_model.draw_title = PlayMessages.DRAW_TITLE
+		view_model.draw_line = PlayMessages.DRAW_LINE
+		view_model.draw_detail = PlayMessages.bank(view_model.seals.size(), start.bank)
+		view_model.draw_tap = PlayMessages.DRAW_TAP
 	var lines: Array[String] = []
 	if start.resumed:
 		lines.append(PlayMessages.resumed(start.answered, start.total))
@@ -127,7 +145,7 @@ func submit(answer: Variant) -> FeedbackViewModel:
 			if hits > 0:
 				view_model.notes.append(PlayMessages.partial(hits, response.parts.size()))
 		if response.will_return and not response.game_over:
-			view_model.notes.append(PlayMessages.WILL_RETURN)
+			view_model.notes.append(PlayMessages.WILL_RETURN_TWIN if response.twin else PlayMessages.WILL_RETURN)
 		if not response.solution.is_empty():
 			view_model.notes.append(PlayMessages.keep_numbers_together(PlayMessages.SOLUTION % response.solution))
 	view_model.danger = response.danger
@@ -200,6 +218,12 @@ func finish() -> LevelResultViewModel:
 		return _final_result(view_model, summary)
 	view_model.heading = PlayMessages.result_heading(summary.stars)
 	view_model.stars = summary.stars
+	view_model.medal = summary.stars
+	view_model.medal_label = PlayMessages.MEDALS.get(summary.stars, "")
+	if summary.stars > 0:
+		view_model.rain_title = PlayMessages.RAIN_TITLE
+		view_model.rain_hint = PlayMessages.RAIN_HINT
+		view_model.rain_line = PlayMessages.RAIN_LINE
 	view_model.new_record = summary.stars > summary.best_before and summary.best_before > 0
 	view_model.lines = PlayMessages.result_lines(summary.correct, summary.total, summary.fixed,
 		summary.hints_used, summary.time_ms)
@@ -270,7 +294,30 @@ func _step(response: StepResponse) -> StepViewModel:
 	view_model.data = PlayMessages.tidy(response.data)
 	view_model.area = _area
 	view_model.labels = PlayMessages.LABELS
+	view_model.round_number = response.round
+	if _drawn:
+		view_model.seal = PlayMessages.seal(response.variant, response.round)
+		view_model.seal_name = PlayMessages.SEAL_NAMES[view_model.seal]
+		view_model.round_label = PlayMessages.round_label(response.round, view_model.seal)
+	view_model.twin = response.twin
+	view_model.twin_label = PlayMessages.TWIN
+	view_model.world_choice = _fits_world(response) and PlayMessages.WORLD_TIPS.has(_mechanic) and not _final
+	view_model.world_tip = PlayMessages.WORLD_TIPS.get(_mechanic, "")
 	return view_model
+
+
+## Selección única con 2 a 4 opciones cortas, sin imágenes y sin texto de lectura al lado: se
+## puede responder tocando objetos del mundo.
+static func _fits_world(response: StepResponse) -> bool:
+	if response.type != ItemType.MULTIPLE_CHOICE or not response.unit.is_empty() or not response.image.is_empty():
+		return false
+	var options: Array = response.data.get("options", [])
+	if options.size() < 2 or options.size() > 4:
+		return false
+	for option: Dictionary in options:
+		if not str(option.get("image", "")).is_empty() or str(option.get("text", "")).length() > WORLD_OPTION_CHARS:
+			return false
+	return true
 
 
 func _dialogue(texts: Array[String], mood: StringName, close_label: String, skip_label: String) -> DialogueViewModel:

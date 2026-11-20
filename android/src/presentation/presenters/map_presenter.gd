@@ -30,21 +30,12 @@ func chapter() -> ChapterMapViewModel:
 	var map := _get_map.execute(_session.student_id, _session.chapter)
 	view_model.stars_label = str(map.stars)
 	for index in map.stops.size():
-		var stop := map.stops[index]
-		var pin := StopPinViewModel.new()
-		pin.id = stop.id
-		pin.name = MapMessages.stop_name(stop.id)
-		pin.about = MapMessages.stop_about(stop.id)
-		pin.icon = MapMessages.stop_icon(stop.id)
-		pin.available = stop.available
-		pin.locked_text = "" if stop.available else MapMessages.LOCKED
-		pin.stars = stop.stars
-		pin.max_stars = stop.max_stars
-		pin.stars_label = MapMessages.stars(stop.stars, stop.max_stars)
-		pin.cords = stop.cords
-		for trail in stop.trails:
-			pin.colors.append(AreaPalette.color_of(trail.area))
-		view_model.stops.append(pin)
+		view_model.stops.append(_pin(map.stops[index]))
+	if map.challenges and map.challenges.available:
+		view_model.challenges = _pin(map.challenges)
+		for trail in map.challenges.trails:
+			view_model.challenge_count += trail.nodes.size()
+		view_model.challenge_label = MapMessages.challenges(view_model.challenge_count)
 	view_model.current = -1
 	for index in view_model.stops.size():
 		if view_model.stops[index].id == _session.stop_id:
@@ -56,7 +47,24 @@ func chapter() -> ChapterMapViewModel:
 	return view_model
 
 
-## La parada elegida (o la última visitada) con sus senderos.
+func _pin(stop: StopResponse) -> StopPinViewModel:
+	var pin := StopPinViewModel.new()
+	pin.id = stop.id
+	pin.name = MapMessages.stop_name(stop.id)
+	pin.about = MapMessages.stop_about(stop.id)
+	pin.icon = MapMessages.stop_icon(stop.id)
+	pin.available = stop.available
+	pin.locked_text = "" if stop.available else MapMessages.LOCKED
+	pin.stars = stop.stars
+	pin.max_stars = stop.max_stars
+	pin.stars_label = MapMessages.stars(stop.stars, stop.max_stars)
+	pin.cords = stop.cords
+	for trail in stop.trails:
+		pin.colors.append(AreaPalette.color_of(trail.area))
+	return pin
+
+
+## La parada elegida (o la última visitada) con sus senderos. «retos» es la de los retos del docente.
 func stop(stop_id: String = "") -> StopViewModel:
 	if not stop_id.is_empty():
 		_session.choose_stop(stop_id)
@@ -68,12 +76,20 @@ func stop(stop_id: String = "") -> StopViewModel:
 	var profile := _get_profile.execute(_session.student_id)
 	view_model.look = AvatarPalette.look_for(profile.avatar if profile else {})
 	var guide := DialogueViewModel.new()
-	guide.lines.append(DialogueLineViewModel.new(PlayMessages.GUIDE, MapMessages.STOP_GUIDE, &"joy"))
+	var challenges := _session.stop_id == Chapter.CHALLENGES
+	guide.lines.append(DialogueLineViewModel.new(PlayMessages.GUIDE,
+		MapMessages.CHALLENGE_GUIDE if challenges else MapMessages.STOP_GUIDE, &"joy"))
 	guide.close_label = "¡Vamos!"
 	guide.skip_label = ""
 	view_model.guide = guide
 	var map := _get_map.execute(_session.student_id, _session.chapter)
-	for found in map.stops:
+	# Un literal de lista en un ternario no se puede asignar a un arreglo tipado: se arma con append.
+	var stops: Array[StopResponse] = []
+	if challenges and map.challenges:
+		stops.append(map.challenges)
+	else:
+		stops.assign(map.stops)
+	for found in stops:
 		if found.id != _session.stop_id:
 			continue
 		view_model.stars_label = MapMessages.stars(found.stars, found.max_stars)

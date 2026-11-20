@@ -8,6 +8,7 @@
   "items": [
     {
       "id": "CYT01-L01-01",
+      "round": "r1",
       "type": "ordering",
       "prompt": "Ordena esta cadena alimentaria de la puna, empezando por el productor.",
       "elements": [
@@ -51,7 +52,96 @@
       }
     },
     {
+      "id": "CYT01-L01-01b",
+      "round": "r1",
+      "type": "ordering",
+      "prompt": "Ordena esta cadena alimentaria del valle, empezando por el productor.",
+      "elements": [
+        {
+          "id": "c3",
+          "text": "Culebra"
+        },
+        {
+          "id": "c1",
+          "text": "Planta de maíz"
+        },
+        {
+          "id": "c4",
+          "text": "Aguilucho"
+        },
+        {
+          "id": "c2",
+          "text": "Ratón de campo"
+        }
+      ],
+      "correct_order": [
+        "c1",
+        "c2",
+        "c3",
+        "c4"
+      ],
+      "feedback": {
+        "correct": "¡Muy bien! El maíz fabrica su alimento; el ratón se lo come, la culebra al ratón y el aguilucho a la culebra.",
+        "incorrect": "Empieza por el ser vivo que fabrica su alimento con la luz del sol."
+      },
+      "hint": "¿Quién come a quién?",
+      "metadata": {
+        "competency": "CYT.EXPLICA",
+        "capacity": "Explica el mundo físico basándose en conocimientos sobre los seres vivos, materia y energía, biodiversidad, Tierra y universo",
+        "pisa": {
+          "category": "",
+          "process": "explain"
+        },
+        "difficulty": 1,
+        "estimated_seconds": 50
+      }
+    },
+    {
+      "id": "CYT01-L01-01c",
+      "round": "r1",
+      "type": "multiple_choice",
+      "prompt": "En la cadena «ichu → vicuña → puma», ¿quién es el productor?",
+      "options": [
+        {
+          "id": "a",
+          "text": "El ichu",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "La vicuña",
+          "feedback": "La vicuña es consumidora: come ichu."
+        },
+        {
+          "id": "c",
+          "text": "El puma",
+          "feedback": "El puma es consumidor: caza vicuñas."
+        },
+        {
+          "id": "d",
+          "text": "El sol",
+          "feedback": "El sol da la energía, pero no es un ser vivo de la cadena."
+        }
+      ],
+      "feedback": {
+        "correct": "¡Correcto! El ichu fabrica su alimento con la luz del sol.",
+        "incorrect": "El productor es el ser vivo que fabrica su propio alimento."
+      },
+      "hint": "¿Cuál de ellos hace fotosíntesis?",
+      "metadata": {
+        "competency": "CYT.EXPLICA",
+        "capacity": "Explica el mundo físico basándose en conocimientos sobre los seres vivos, materia y energía, biodiversidad, Tierra y universo",
+        "pisa": {
+          "category": "",
+          "process": "explain"
+        },
+        "difficulty": 1,
+        "estimated_seconds": 40
+      }
+    },
+    {
       "id": "CYT01-L01-02",
+      "round": "r2",
       "type": "classification",
       "prompt": "¿Productor, consumidor o descomponedor?",
       "groups": [
@@ -117,36 +207,47 @@
       }
     },
     {
-      "id": "CYT01-L01-03",
-      "type": "multiple_choice",
-      "prompt": "En la cadena «ichu → vicuña → puma», ¿de dónde viene la energía que usa el puma?",
+      "id": "CYT01-L01-07",
+      "round": "r2",
+      "type": "multi_select",
+      "prompt": "¿Cuáles son componentes NO vivos (abióticos) de la puna?",
       "options": [
         {
           "id": "a",
-          "text": "Solo de la vicuña, que la produce sola.",
-          "feedback": "La vicuña no produce energía: la obtiene del ichu."
+          "text": "El agua de los bofedales",
+          "correct": true
         },
         {
           "id": "b",
-          "text": "Del Sol, cuya energía pasó por el ichu y la vicuña.",
+          "text": "La luz del sol",
           "correct": true
         },
         {
           "id": "c",
-          "text": "Del agua que toma el puma.",
-          "feedback": "El agua es necesaria, pero no es la fuente de energía."
+          "text": "Las rocas",
+          "correct": true
         },
         {
           "id": "d",
-          "text": "Del suelo de la puna.",
-          "feedback": "El suelo aporta minerales a las plantas, no la energía."
+          "text": "El ichu",
+          "feedback": "El ichu es una planta: es un ser vivo."
+        },
+        {
+          "id": "e",
+          "text": "Las vicuñas",
+          "feedback": "Las vicuñas son seres vivos."
+        },
+        {
+          "id": "f",
+          "text": "La temperatura",
+          "correct": true
         }
       ],
       "feedback": {
-        "correct": "¡Correcto! Toda la energía de la cadena empieza en el Sol.",
-        "incorrect": "Las plantas captan la energía del Sol con la fotosíntesis; los animales la reciben al comer."
+        "correct": "¡Así es! El agua, la luz, las rocas y la temperatura no tienen vida.",
+        "incorrect": "Los componentes abióticos no nacen, no crecen ni se reproducen."
       },
-      "hint": "¿Qué necesita el ichu para fabricar su alimento?",
+      "hint": "Separa lo que tiene vida de lo que no.",
       "metadata": {
         "competency": "CYT.EXPLICA",
         "capacity": "Explica el mundo físico basándose en conocimientos sobre los seres vivos, materia y energía, biodiversidad, Tierra y universo",
@@ -154,12 +255,13 @@
           "category": "explain",
           "process": "explain"
         },
-        "difficulty": 3,
-        "estimated_seconds": 80
+        "difficulty": 2,
+        "estimated_seconds": 70
       }
     },
     {
       "id": "CYT01-L01-04",
+      "round": "r3",
       "type": "true_false",
       "prompt": "Sobre la vicuña de Pampa Galeras: ¿verdadero o falso?",
       "statements": [
@@ -203,7 +305,53 @@
       }
     },
     {
+      "id": "CYT01-L01-04b",
+      "round": "r3",
+      "type": "true_false",
+      "prompt": "Sobre el cóndor andino: ¿verdadero o falso?",
+      "statements": [
+        {
+          "id": "s1",
+          "text": "Es carroñero: se alimenta de animales muertos.",
+          "answer": true
+        },
+        {
+          "id": "s2",
+          "text": "Es una de las aves voladoras más grandes del mundo.",
+          "answer": true
+        },
+        {
+          "id": "s3",
+          "text": "Vive en la selva baja, cerca de los ríos.",
+          "answer": false,
+          "feedback": "Vive en los Andes, en zonas altas y rocosas."
+        },
+        {
+          "id": "s4",
+          "text": "Aletea sin parar para mantenerse en el aire.",
+          "answer": false,
+          "feedback": "Planea con las corrientes de aire caliente, casi sin aletear."
+        }
+      ],
+      "feedback": {
+        "correct": "¡Muy bien! El cóndor planea alto sobre los Andes y ayuda a limpiar el ambiente.",
+        "incorrect": "Piensa en dónde vive y en cómo vuela."
+      },
+      "hint": "¿Lo has visto aletear mucho o planear?",
+      "metadata": {
+        "competency": "CYT.EXPLICA",
+        "capacity": "Explica el mundo físico basándose en conocimientos sobre los seres vivos, materia y energía, biodiversidad, Tierra y universo",
+        "pisa": {
+          "category": "",
+          "process": "explain"
+        },
+        "difficulty": 2,
+        "estimated_seconds": 70
+      }
+    },
+    {
       "id": "CYT01-L01-05",
+      "round": "r4",
       "type": "multiple_choice",
       "prompt": "Si una helada muy fuerte secara los pastos de la puna, ¿qué pasaría primero?",
       "options": [
@@ -245,7 +393,94 @@
       }
     },
     {
+      "id": "CYT01-L01-05b",
+      "round": "r4",
+      "type": "multiple_choice",
+      "prompt": "Si en la puna desaparecieran los pumas, ¿qué pasaría primero?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Habría más vicuñas.",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Se secaría el ichu.",
+          "feedback": "Primero cambian los animales que el puma caza."
+        },
+        {
+          "id": "c",
+          "text": "Llovería menos.",
+          "feedback": "Los pumas no cambian la lluvia."
+        },
+        {
+          "id": "d",
+          "text": "Nada cambiaría.",
+          "feedback": "En una cadena, si falta un ser vivo, los demás se afectan."
+        }
+      ],
+      "feedback": {
+        "correct": "¡Bien pensado! Sin su depredador, las vicuñas aumentarían y luego comerían más ichu.",
+        "incorrect": "Piensa en quién se come a quién: ¿a quién ya no cazaría el puma?"
+      },
+      "hint": "El puma caza vicuñas.",
+      "metadata": {
+        "competency": "CYT.EXPLICA",
+        "capacity": "Explica el mundo físico basándose en conocimientos sobre los seres vivos, materia y energía, biodiversidad, Tierra y universo",
+        "pisa": {
+          "category": "",
+          "process": "explain"
+        },
+        "difficulty": 2,
+        "estimated_seconds": 60
+      }
+    },
+    {
+      "id": "CYT01-L01-03",
+      "round": "r5",
+      "type": "multiple_choice",
+      "prompt": "En la cadena «ichu → vicuña → puma», ¿de dónde viene la energía que usa el puma?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Solo de la vicuña, que la produce sola.",
+          "feedback": "La vicuña no produce energía: la obtiene del ichu."
+        },
+        {
+          "id": "b",
+          "text": "Del Sol, cuya energía pasó por el ichu y la vicuña.",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": "Del agua que toma el puma.",
+          "feedback": "El agua es necesaria, pero no es la fuente de energía."
+        },
+        {
+          "id": "d",
+          "text": "Del suelo de la puna.",
+          "feedback": "El suelo aporta minerales a las plantas, no la energía."
+        }
+      ],
+      "feedback": {
+        "correct": "¡Correcto! Toda la energía de la cadena empieza en el Sol.",
+        "incorrect": "Las plantas captan la energía del Sol con la fotosíntesis; los animales la reciben al comer."
+      },
+      "hint": "¿Qué necesita el ichu para fabricar su alimento?",
+      "metadata": {
+        "competency": "CYT.EXPLICA",
+        "capacity": "Explica el mundo físico basándose en conocimientos sobre los seres vivos, materia y energía, biodiversidad, Tierra y universo",
+        "pisa": {
+          "category": "explain",
+          "process": "explain"
+        },
+        "difficulty": 3,
+        "estimated_seconds": 80
+      }
+    },
+    {
       "id": "CYT01-L01-06",
+      "round": "r5",
       "type": "matching",
       "prompt": "Une cada característica con su utilidad.",
       "left": [
@@ -320,58 +555,6 @@
         },
         "difficulty": 3,
         "estimated_seconds": 90
-      }
-    },
-    {
-      "id": "CYT01-L01-07",
-      "type": "multi_select",
-      "prompt": "¿Cuáles son componentes NO vivos (abióticos) de la puna?",
-      "options": [
-        {
-          "id": "a",
-          "text": "El agua de los bofedales",
-          "correct": true
-        },
-        {
-          "id": "b",
-          "text": "La luz del sol",
-          "correct": true
-        },
-        {
-          "id": "c",
-          "text": "Las rocas",
-          "correct": true
-        },
-        {
-          "id": "d",
-          "text": "El ichu",
-          "feedback": "El ichu es una planta: es un ser vivo."
-        },
-        {
-          "id": "e",
-          "text": "Las vicuñas",
-          "feedback": "Las vicuñas son seres vivos."
-        },
-        {
-          "id": "f",
-          "text": "La temperatura",
-          "correct": true
-        }
-      ],
-      "feedback": {
-        "correct": "¡Así es! El agua, la luz, las rocas y la temperatura no tienen vida.",
-        "incorrect": "Los componentes abióticos no nacen, no crecen ni se reproducen."
-      },
-      "hint": "Separa lo que tiene vida de lo que no.",
-      "metadata": {
-        "competency": "CYT.EXPLICA",
-        "capacity": "Explica el mundo físico basándose en conocimientos sobre los seres vivos, materia y energía, biodiversidad, Tierra y universo",
-        "pisa": {
-          "category": "explain",
-          "process": "explain"
-        },
-        "difficulty": 2,
-        "estimated_seconds": 70
       }
     }
   ]

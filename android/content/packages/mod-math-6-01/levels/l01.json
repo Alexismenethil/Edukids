@@ -7,33 +7,8 @@
   ],
   "items": [
     {
-      "id": "MAT01-L01-01",
-      "type": "numeric",
-      "prompt": "Un chasqui recorre 4,5 km en una hora. A ese ritmo, ¿cuántos kilómetros recorre en 2 horas y media?",
-      "answer": 11.25,
-      "tolerance": 0,
-      "unit": "km",
-      "accepted_formats": [
-        "decimal"
-      ],
-      "feedback": {
-        "correct": "¡Exacto! 4,5 × 2,5 = 11,25 km: 9 km en dos horas y 2,25 km en la media hora.",
-        "incorrect": "Dos horas y media son 2,5 horas. Calcula 4,5 × 2 = 9 y súmale la mitad de 4,5, que es 2,25."
-      },
-      "hint": "¿Cuánto recorre en media hora? Es la mitad de 4,5 km.",
-      "metadata": {
-        "competency": "MAT.CANTIDAD",
-        "capacity": "Resuelve problemas de cantidad",
-        "pisa": {
-          "category": "quantity",
-          "process": "employ"
-        },
-        "difficulty": 2,
-        "estimated_seconds": 60
-      }
-    },
-    {
       "id": "MAT01-L01-02",
+      "round": "r1",
       "type": "multiple_choice",
       "prompt": "¿Qué número completa la igualdad?  3/4 de 48 = ▢",
       "options": [
@@ -75,7 +50,218 @@
       }
     },
     {
+      "id": "MAT01-L01-02b",
+      "round": "r1",
+      "type": "multiple_choice",
+      "prompt": "¿Qué número completa la igualdad?  2/3 de 27 = ▢",
+      "options": [
+        {
+          "id": "a",
+          "text": "9",
+          "feedback": "9 es 1/3 de 27. Necesitas 2 de esas partes."
+        },
+        {
+          "id": "b",
+          "text": "18",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": "24",
+          "feedback": "Divide 27 entre 3 y multiplica por 2."
+        },
+        {
+          "id": "d",
+          "text": "36",
+          "feedback": "2/3 de un número siempre es menor que el número."
+        }
+      ],
+      "feedback": {
+        "correct": "¡Bien! 27 ÷ 3 = 9 y 9 × 2 = 18.",
+        "incorrect": "Divide 27 entre 3 y multiplica por 2."
+      },
+      "hint": "Primero halla 1/3 de 27.",
+      "metadata": {
+        "competency": "MAT.CANTIDAD",
+        "capacity": "Resuelve problemas de cantidad",
+        "pisa": {
+          "category": "quantity",
+          "process": "employ"
+        },
+        "difficulty": 1,
+        "estimated_seconds": 40
+      }
+    },
+    {
+      "id": "MAT01-L01-02c",
+      "round": "r1",
+      "type": "multiple_choice",
+      "prompt": "¿Qué número completa la igualdad?  3/5 de 40 = ▢",
+      "options": [
+        {
+          "id": "a",
+          "text": "8",
+          "feedback": "8 es 1/5 de 40. Necesitas 3 de esas partes."
+        },
+        {
+          "id": "b",
+          "text": "15",
+          "feedback": "Divide 40 entre 5 y multiplica por 3."
+        },
+        {
+          "id": "c",
+          "text": "24",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "text": "64",
+          "feedback": "3/5 de un número siempre es menor que el número."
+        }
+      ],
+      "feedback": {
+        "correct": "¡Bien! 40 ÷ 5 = 8 y 8 × 3 = 24.",
+        "incorrect": "Divide 40 entre 5 y multiplica por 3."
+      },
+      "hint": "Primero halla 1/5 de 40.",
+      "metadata": {
+        "competency": "MAT.CANTIDAD",
+        "capacity": "Resuelve problemas de cantidad",
+        "pisa": {
+          "category": "quantity",
+          "process": "employ"
+        },
+        "difficulty": 1,
+        "estimated_seconds": 40
+      }
+    },
+    {
+      "id": "MAT01-L01-02d",
+      "round": "r1",
+      "type": "multiple_choice",
+      "prompt": "¿Qué número completa la igualdad?  5/6 de 54 = ▢",
+      "options": [
+        {
+          "id": "a",
+          "text": "9",
+          "feedback": "9 es 1/6 de 54. Te faltan 4 partes más."
+        },
+        {
+          "id": "b",
+          "text": "30",
+          "feedback": "Revisa: 54 ÷ 6 = 9 y 9 × 5 = 45."
+        },
+        {
+          "id": "c",
+          "text": "45",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "text": "65",
+          "feedback": "5/6 de un número siempre es menor que el número."
+        }
+      ],
+      "feedback": {
+        "correct": "¡Bien! 54 ÷ 6 = 9 y 9 × 5 = 45.",
+        "incorrect": "Divide 54 entre 6 y multiplica por 5."
+      },
+      "hint": "Primero halla 1/6 de 54.",
+      "metadata": {
+        "competency": "MAT.CANTIDAD",
+        "capacity": "Resuelve problemas de cantidad",
+        "pisa": {
+          "category": "quantity",
+          "process": "employ"
+        },
+        "difficulty": 1,
+        "estimated_seconds": 40
+      }
+    },
+    {
+      "id": "MAT01-L01-01",
+      "round": "r2",
+      "type": "numeric",
+      "prompt": "Un chasqui recorre 4,5 km en una hora. A ese ritmo, ¿cuántos kilómetros recorre en 2 horas y media?",
+      "answer": 11.25,
+      "tolerance": 0,
+      "unit": "km",
+      "accepted_formats": [
+        "decimal"
+      ],
+      "feedback": {
+        "correct": "¡Exacto! 4,5 × 2,5 = 11,25 km: 9 km en dos horas y 2,25 km en la media hora.",
+        "incorrect": "Dos horas y media son 2,5 horas. Calcula 4,5 × 2 = 9 y súmale la mitad de 4,5, que es 2,25."
+      },
+      "hint": "¿Cuánto recorre en media hora? Es la mitad de 4,5 km.",
+      "metadata": {
+        "competency": "MAT.CANTIDAD",
+        "capacity": "Resuelve problemas de cantidad",
+        "pisa": {
+          "category": "quantity",
+          "process": "employ"
+        },
+        "difficulty": 2,
+        "estimated_seconds": 60
+      }
+    },
+    {
+      "id": "MAT01-L01-01b",
+      "round": "r2",
+      "type": "numeric",
+      "prompt": "Una llama de carga avanza 3,2 km cada hora. A ese ritmo, ¿cuántos kilómetros avanza en 1 hora y media?",
+      "answer": 4.8,
+      "tolerance": 0,
+      "unit": "km",
+      "accepted_formats": [
+        "decimal"
+      ],
+      "feedback": {
+        "correct": "¡Exacto! 3,2 × 1,5 = 4,8 km: 3,2 km en una hora y 1,6 km en la media hora.",
+        "incorrect": "Una hora y media son 1,5 horas. Suma 3,2 km y la mitad de 3,2, que es 1,6."
+      },
+      "hint": "¿Cuánto avanza en media hora? Es la mitad de 3,2 km.",
+      "metadata": {
+        "competency": "MAT.CANTIDAD",
+        "capacity": "Resuelve problemas de cantidad",
+        "pisa": {
+          "category": "quantity",
+          "process": "employ"
+        },
+        "difficulty": 2,
+        "estimated_seconds": 60
+      }
+    },
+    {
+      "id": "MAT01-L01-01c",
+      "round": "r2",
+      "type": "numeric",
+      "prompt": "Un chasqui corre 6 km en una hora. A ese ritmo, ¿cuántos kilómetros recorre en 2 horas y cuarto?",
+      "answer": 13.5,
+      "tolerance": 0,
+      "unit": "km",
+      "accepted_formats": [
+        "decimal"
+      ],
+      "feedback": {
+        "correct": "¡Exacto! 6 × 2,25 = 13,5 km: 12 km en dos horas y 1,5 km en el cuarto de hora.",
+        "incorrect": "Dos horas y cuarto son 2,25 horas. En un cuarto de hora recorre 6 ÷ 4 = 1,5 km."
+      },
+      "hint": "Un cuarto de hora es la cuarta parte de una hora.",
+      "metadata": {
+        "competency": "MAT.CANTIDAD",
+        "capacity": "Resuelve problemas de cantidad",
+        "pisa": {
+          "category": "quantity",
+          "process": "employ"
+        },
+        "difficulty": 2,
+        "estimated_seconds": 60
+      }
+    },
+    {
       "id": "MAT01-L01-03",
+      "round": "r3",
       "type": "true_false",
       "prompt": "Cálculo rápido: ¿verdadero o falso?",
       "statements": [
@@ -119,7 +305,53 @@
       }
     },
     {
+      "id": "MAT01-L01-03b",
+      "round": "r3",
+      "type": "true_false",
+      "prompt": "Cálculo rápido: ¿verdadero o falso?",
+      "statements": [
+        {
+          "id": "s1",
+          "text": "0,3 + 0,45 = 0,75",
+          "answer": true
+        },
+        {
+          "id": "s2",
+          "text": "El 25 % de 80 es 20.",
+          "answer": true
+        },
+        {
+          "id": "s3",
+          "text": "2/5 es mayor que 0,5.",
+          "answer": false,
+          "feedback": "2/5 = 0,4, que es menor que 0,5."
+        },
+        {
+          "id": "s4",
+          "text": "3² = 6",
+          "answer": false,
+          "feedback": "3² = 3 × 3 = 9."
+        }
+      ],
+      "feedback": {
+        "correct": "¡Rapidísimo! 0,75, 20, 0,4 < 0,5 y 3² = 9.",
+        "incorrect": "Revisa cada cálculo: el cuadrado de un número es multiplicarlo por sí mismo."
+      },
+      "hint": "Convierte 2/5 en decimal antes de comparar.",
+      "metadata": {
+        "competency": "MAT.CANTIDAD",
+        "capacity": "Resuelve problemas de cantidad",
+        "pisa": {
+          "category": "quantity",
+          "process": "reason"
+        },
+        "difficulty": 2,
+        "estimated_seconds": 70
+      }
+    },
+    {
       "id": "MAT01-L01-04",
+      "round": "r4",
       "type": "matching",
       "prompt": "Une cada operación con su resultado.",
       "left": [
@@ -198,6 +430,7 @@
     },
     {
       "id": "MAT01-L01-05",
+      "round": "r4",
       "type": "ordering",
       "prompt": "Ordena de menor a mayor.",
       "elements": [
@@ -246,7 +479,87 @@
       }
     },
     {
+      "id": "MAT01-L01-04c",
+      "round": "r4",
+      "type": "matching",
+      "prompt": "Une cada operación con su resultado.",
+      "left": [
+        {
+          "id": "o1",
+          "text": "20 % de 150"
+        },
+        {
+          "id": "o2",
+          "text": "3/4 de 20"
+        },
+        {
+          "id": "o3",
+          "text": "0,5 × 18"
+        },
+        {
+          "id": "o4",
+          "text": "2/3 de 36"
+        }
+      ],
+      "right": [
+        {
+          "id": "r15",
+          "text": "15"
+        },
+        {
+          "id": "r9",
+          "text": "9"
+        },
+        {
+          "id": "r24",
+          "text": "24"
+        },
+        {
+          "id": "r12",
+          "text": "12"
+        },
+        {
+          "id": "r30",
+          "text": "30"
+        }
+      ],
+      "pairs": [
+        [
+          "o1",
+          "r30"
+        ],
+        [
+          "o2",
+          "r15"
+        ],
+        [
+          "o3",
+          "r9"
+        ],
+        [
+          "o4",
+          "r24"
+        ]
+      ],
+      "feedback": {
+        "correct": "¡Perfecto! 30, 15, 9 y 24.",
+        "incorrect": "Halla una parte y multiplica: 3/4 de 20 es 20 ÷ 4 × 3."
+      },
+      "hint": "Multiplicar por 0,5 es lo mismo que sacar la mitad.",
+      "metadata": {
+        "competency": "MAT.CANTIDAD",
+        "capacity": "Resuelve problemas de cantidad",
+        "pisa": {
+          "category": "quantity",
+          "process": "employ"
+        },
+        "difficulty": 2,
+        "estimated_seconds": 90
+      }
+    },
+    {
       "id": "MAT01-L01-06",
+      "round": "r5",
       "type": "multi_select",
       "prompt": "¿Qué números son múltiplos de 4 y también de 6? Marca todos.",
       "options": [
@@ -295,6 +608,59 @@
         },
         "difficulty": 3,
         "estimated_seconds": 80
+      }
+    },
+    {
+      "id": "MAT01-L01-06b",
+      "round": "r5",
+      "type": "multi_select",
+      "prompt": "¿Qué números son múltiplos de 3 y también de 5? Marca todos.",
+      "options": [
+        {
+          "id": "a",
+          "text": "15",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "25",
+          "feedback": "25 es múltiplo de 5, pero no de 3."
+        },
+        {
+          "id": "c",
+          "text": "30",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "text": "33",
+          "feedback": "33 es múltiplo de 3, pero no de 5."
+        },
+        {
+          "id": "e",
+          "text": "45",
+          "correct": true
+        },
+        {
+          "id": "f",
+          "text": "50",
+          "feedback": "50 no es múltiplo de 3."
+        }
+      ],
+      "feedback": {
+        "correct": "¡Así es! Son múltiplos de 15, el mínimo común múltiplo de 3 y 5.",
+        "incorrect": "Busca los números que se dividen exactamente entre 3 y entre 5."
+      },
+      "hint": "El mcm de 3 y 5 es 15: busca sus múltiplos.",
+      "metadata": {
+        "competency": "MAT.REGULARIDAD",
+        "capacity": "Resuelve problemas de regularidad, equivalencia y cambio",
+        "pisa": {
+          "category": "change_relationships",
+          "process": "reason"
+        },
+        "difficulty": 3,
+        "estimated_seconds": 70
       }
     }
   ]

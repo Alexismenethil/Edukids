@@ -206,8 +206,10 @@ theme_override_font_sizes/font_size = 18
 text = "Créditos"
 
 [node name="Credits" type="AcceptDialog" parent="."]
-title = "Créditos de música"
-dialog_text = "Música: «Through the Llama Passage», de Firage.\nFuente: firage.bandcamp.com/track/through-the-llama-passage\nLicencia: Creative Commons Atribución 4.0 (CC BY 4.0).\ncreativecommons.org/licenses/by/4.0/\nLa pista se reproduce sin modificar."
+title = "Créditos de música y sonido"
+size = Vector2i(760, 320)
+dialog_autowrap = true
+dialog_text = "Música de Firage (firage.bandcamp.com), con licencia Creative Commons Atribución 4.0 (CC BY 4.0, creativecommons.org/licenses/by/4.0/):\n«Dawn of a Brave New World», «Wanderer», «Village of the Fox Mother», «Expedition», «Be Strong, Be Brave», «By the Riverside», «The Friendly Kamu Tribe» y «Through the Llama Passage».\nLas pistas se reproducen sin modificar.\n\nEfectos de sonido: Kenney (www.kenney.nl), licencia CC0, y efectos originales del proyecto."
 
 [node name="Confetti" type="CPUParticles2D" parent="."]
 emitting = false

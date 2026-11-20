@@ -126,8 +126,39 @@ func _update_obstacles() -> void:
 		return true)
 
 
+func choice_kind() -> StringName:
+	return WorldChoices.KNOT
+
+
+## Los nudos cuelgan sobre el camino, delante del avatar.
+func choice_spots(count: int) -> Array[Vector2]:
+	var view := size if size.x > 64.0 else Vector2(1280, 800)
+	var spots: Array[Vector2] = []
+	for i in count:
+		spots.append(Vector2(view.x * (0.55 + (i - (count - 1) * 0.5) * 0.2), view.y * (0.44 + 0.03 * (i % 2))))
+	return spots
+
+
+## El avatar salta y atrapa el nudo en el aire.
+func choice_target(_feedback: FeedbackViewModel) -> Vector2:
+	return view_point(actors, _avatar.position + Vector2(20, -250))
+
+
+func choice_flight() -> float:
+	return 0.42
+
+
 func react(feedback: FeedbackViewModel) -> float:
 	danger = feedback.danger
+	if feedback.correct and world_prop:
+		# Respondió tocando un nudo: el avatar salta a atraparlo y Atoq se queda atrás.
+		world_prop = false
+		_target = SPRINT
+		var grab := create_tween()
+		grab.tween_interval(0.22)
+		grab.tween_callback(_grab_knot.bind(null))
+		return 1.9
+	world_prop = false
 	if feedback.correct:
 		_target = SPRINT
 		_gap_target = _gap_for(danger) + 60.0

@@ -7,6 +7,7 @@
   "items": [
     {
       "id": "COM01-DF-U1",
+      "round": "lectura",
       "type": "reading_unit",
       "prompt": "Lee el texto y responde.",
       "stimulus": {
@@ -136,7 +137,25 @@
             "difficulty": 2,
             "estimated_seconds": 60
           }
-        },
+        }
+      ]
+    },
+    {
+      "id": "COM01-DF-U2",
+      "round": "lectura",
+      "type": "reading_unit",
+      "prompt": "Lee el texto y responde.",
+      "stimulus": {
+        "type": "text",
+        "title": "Los guardianes del agua",
+        "content": [
+          "En las alturas de Ayacucho, muchas comunidades construyen qochas: pequeñas lagunas hechas con piedras y champa para guardar el agua de la lluvia.",
+          "Durante los meses de lluvia, de diciembre a marzo, las qochas se llenan. El agua se filtra poco a poco en la tierra y alimenta los manantiales que están más abajo. Por eso, en los meses secos, los puquiales siguen dando agua.",
+          "A esta práctica se le llama «siembra y cosecha de agua». Las familias trabajan juntas en faenas para limpiar las qochas y reparar sus muros.",
+          "Gracias a las qochas hay pasto para los animales y agua para regar las chacras. Además, llegan aves como la huallata, que vive en sus orillas."
+        ]
+      },
+      "items": [
         {
           "id": "COM01-DF-04",
           "type": "multiple_choice",
@@ -255,6 +274,7 @@
     },
     {
       "id": "COM01-DF-07",
+      "round": "r2",
       "type": "matching",
       "prompt": "Une cada palabra con su sinónimo.",
       "left": [
@@ -332,6 +352,7 @@
     },
     {
       "id": "COM01-DF-08",
+      "round": "r2",
       "type": "multiple_choice",
       "prompt": "¿Cuál de estas palabras es esdrújula?",
       "options": [
@@ -370,6 +391,7 @@
     },
     {
       "id": "COM01-DF-09",
+      "round": "r3",
       "type": "fill_blank",
       "prompt": "Completa con el conector adecuado.",
       "text": "Las qochas guardan agua; {{1}}, ayudan a que haya pasto. {{2}} llueva poco, el agua guardada dura varios meses.",
@@ -414,6 +436,7 @@
     },
     {
       "id": "COM01-DF-10",
+      "round": "r3",
       "type": "classification",
       "prompt": "¿Qué tipo de texto es cada uno?",
       "groups": [

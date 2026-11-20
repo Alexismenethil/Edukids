@@ -4,7 +4,8 @@ extends RefCounted
 ## en orden (los de práctica primero y el desafío final al final), sus estrellas y si están
 ## abiertos (RN-01, RN-18 y RF-22). Solo aparecen los paquetes habilitados para la sección del
 ## estudiante, y el docente puede abrir antes un desafío final (RF-09). Las paradas sin paquetes
-## aparecen con candado.
+## aparecen con candado. Los retos del docente habilitados forman una parada aparte, «Retos de tu
+## profe», con un sendero por área (RN-15).
 
 var _store: PackageStore
 var _attempts: AttemptRepository
@@ -52,7 +53,27 @@ func execute(student_id: String, chapter: StringName) -> ChapterMapResponse:
 		response.stops.append(stop)
 		response.stars += stop.stars
 		response.max_stars += stop.max_stars
+	response.challenges = _challenge_stop(chapter, records)
 	return response
+
+
+## Los retos del docente del capítulo, habilitados para la sección: cada uno es un nudo de su área.
+func _challenge_stop(chapter: StringName, records: LevelRecords) -> StopResponse:
+	var stop := StopResponse.new()
+	stop.id = Chapter.CHALLENGES
+	var challenges := _store.list_packages().filter(func(package: ContentPackage) -> bool:
+		return package.chapter == chapter and package.kind == ContentPackage.CHALLENGE and _enabled(package))
+	challenges.sort_custom(func(a: ContentPackage, b: ContentPackage) -> bool: return a.id < b.id)
+	for area in ContentPackage.AREAS:
+		var trail := _trail(area, challenges.filter(func(package: ContentPackage) -> bool:
+			return package.area == area), records)
+		if trail.nodes.is_empty():
+			continue
+		stop.trails.append(trail)
+		stop.stars += trail.stars
+		stop.max_stars += trail.max_stars
+	stop.available = not stop.trails.is_empty()
+	return stop
 
 
 ## Sin repositorio de acceso (pruebas antiguas, vista previa) se muestran todos los paquetes.

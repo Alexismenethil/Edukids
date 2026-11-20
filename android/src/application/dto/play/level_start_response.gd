@@ -25,3 +25,9 @@ var lives_max := 0
 var danger := 0
 var danger_max := 0
 var streak := 0
+## Sorteo del intento, pregunta por pregunta: `round` (desde 1), `variant` y `variants` (RN-20).
+var draw: Array[Dictionary] = []
+## true si el nivel tiene banco de retos (variantes o rondas sorteadas).
+var drawn := false
+## Preguntas que caben en el banco del nivel (todas las variantes).
+var bank := 0

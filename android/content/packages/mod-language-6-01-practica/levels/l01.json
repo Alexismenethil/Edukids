@@ -8,6 +8,7 @@
   "items": [
     {
       "id": "COM-R01-U1",
+      "round": "lectura",
       "type": "reading_unit",
       "prompt": "Lee la historia y responde.",
       "stimulus": {
@@ -202,6 +203,7 @@
     },
     {
       "id": "COM-R01-U2",
+      "round": "lectura",
       "type": "reading_unit",
       "prompt": "Lee la nota y responde.",
       "stimulus": {

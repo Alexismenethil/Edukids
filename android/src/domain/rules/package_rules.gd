@@ -113,11 +113,36 @@ static func megabytes(bytes: int) -> String:
 
 
 ## Acceso de una sección a un paquete (RF-09): lo que guardó el docente o, si no guardó nada, el
-## valor por defecto: los paquetes del juego vienen habilitados y los instalados esperan a que el
-## docente los habilite. El desafío final solo se abre antes de tiempo si el docente lo pidió.
+## valor por defecto: los paquetes del juego (y sus versiones nuevas) vienen habilitados y los
+## demás instalados esperan a que el docente los habilite. El desafío final solo se abre antes de
+## tiempo si el docente lo pidió.
 static func access_for(package: ContentPackage, saved: Dictionary) -> Dictionary:
 	var stored: Dictionary = saved.get(package.id, {})
 	return {
-		"enabled": bool(stored.get("enabled", package.bundled)),
+		"enabled": bool(stored.get("enabled", package.bundled or package.replaces_bundled)),
 		"final_open": bool(stored.get("final_open", false)),
 	}
+
+
+## Estado de un paquete del catálogo frente a lo que ya hay en la tablet.
+const NEW := &"new"
+const UPDATE := &"update"
+const INSTALLED := &"installed"
+
+
+## NEW si la tablet no lo tiene, UPDATE si el catálogo trae una versión más nueva e INSTALLED si
+## ya tiene esa versión o una posterior.
+static func catalog_status(published_version: String, installed_version: String) -> StringName:
+	if installed_version.is_empty():
+		return NEW
+	var published := SemanticVersion.parse(published_version)
+	var installed := SemanticVersion.parse(installed_version)
+	if not published.is_ok() or not installed.is_ok():
+		return NEW
+	return UPDATE if (published.value as SemanticVersion).compare(installed.value) > 0 else INSTALLED
+
+
+## Espacio que pide una descarga antes de empezar (RF-08): el ZIP, su contenido descomprimido (se
+## calcula como el doble, porque las imágenes ya vienen comprimidas) y un margen de 10 MB.
+static func download_space(size_bytes: int) -> int:
+	return size_bytes * 3 + 10 * MEGABYTE

@@ -29,6 +29,9 @@ var location := ""
 ## Viene dentro del juego (los paquetes de práctica): está habilitado para todas las secciones
 ## mientras el docente no diga otra cosa. Lo completa el almacén de paquetes.
 var bundled := false
+## Es una versión instalada (descargada o importada) de un paquete que trae el juego: conserva la
+## habilitación del paquete del juego. Lo completa el almacén de paquetes.
+var replaces_bundled := false
 
 
 static func parse(raw: Variant) -> Result:

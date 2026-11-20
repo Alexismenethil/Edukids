@@ -8,10 +8,13 @@ Los estudiantes usan las tablets **una vez por semana, durante 2 horas**. El jue
 
 | Tipo | Duración | Contenido | Mecánica habitual |
 | --- | --- | --- | --- |
-| Corto | 3 a 5 min | 5 o 6 ítems | Persecución |
-| Regular | 8 a 12 min | 10 a 12 ítems, o una unidad de lectura con 4 a 6 preguntas | Puente o clásica |
+| Corto | 3 a 5 min | 5 rondas sorteadas de un banco (4 a 6 preguntas) | Persecución o caimán |
+| Regular | 5 a 8 min | 5 rondas sorteadas, o una lectura con 3 a 4 preguntas y 2 rondas más | Puente o caimán |
 | Ficha de lectura | 5 a 10 min | Material de apoyo, sin calificación | Visor de fichas |
-| Desafío final | 15 a 20 min | 12 a 15 ítems | Clásica sin medidor |
+| Desafío final | 10 a 15 min | 7 u 8 preguntas sorteadas de un banco de 8 a 12 | Clásica sin medidor |
+
+Los niveles se acortaron después de las primeras pruebas: 5 retos bien elegidos y distintos en cada
+intento mantienen la curiosidad mejor que una lista larga de preguntas fijas (RN-20).
 
 ## Tiempo de un módulo por área
 

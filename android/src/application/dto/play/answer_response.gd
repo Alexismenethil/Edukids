@@ -11,6 +11,8 @@ var parts := {}
 ## Opciones correctas que faltó marcar (selección múltiple).
 var missing := 0
 var will_return := false
+## Volverá como su reto gemelo (otra variante de la misma ronda).
+var twin := false
 var offer_hint := false
 var finished := false
 ## Respuesta correcta, solo cuando ya no queda otra oportunidad.
@@ -36,6 +38,7 @@ static func from_outcome(outcome: AnswerOutcome) -> AnswerResponse:
 	response.parts = outcome.evaluation.parts.duplicate()
 	response.missing = outcome.evaluation.missing
 	response.will_return = outcome.will_return
+	response.twin = outcome.twin
 	response.offer_hint = outcome.offer_hint
 	response.finished = outcome.finished
 	response.solution = outcome.solution

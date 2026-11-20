@@ -5,6 +5,8 @@ extends RefCounted
 ## Se registra con los mismos casos de uso que usa el docente.
 
 const TEACHER_PIN := "2580"
+## Código de docente del panel web (para ver sus retos en el catálogo de la demostración).
+const TEACHER_CODE := "K7M3QX"
 const STUDENT_PIN := "2468"
 ## Nombre, sección y rasgos del avatar ({} si todavía no creó su personaje).
 const STUDENTS := [
@@ -31,6 +33,7 @@ static func seed(institutions: InstitutionRepository, students: StudentRepositor
 	request.teacher_name = "Docente de prueba"
 	request.teacher_pin = TEACHER_PIN
 	request.teacher_pin_confirmation = TEACHER_PIN
+	request.teacher_code = TEACHER_CODE
 	if not ConfigureInstitution.new(institutions, hasher, ids).execute(request).ok:
 		return
 	var section_ids := {}

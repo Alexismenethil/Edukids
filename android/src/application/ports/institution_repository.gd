@@ -20,3 +20,7 @@ extends RefCounted
 
 
 @abstract func save_teacher(teacher: Teacher) -> Result
+
+
+## Cambia el código de docente de la institución (vacío si se quita). Falla si no hay institución.
+@abstract func save_teacher_code(teacher_code: String) -> Result

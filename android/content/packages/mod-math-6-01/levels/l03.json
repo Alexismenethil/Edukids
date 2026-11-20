@@ -7,32 +7,8 @@
   ],
   "items": [
     {
-      "id": "MAT01-L03-01",
-      "type": "numeric",
-      "prompt": "Coco come 3 tunas cada 2 horas. A ese ritmo, ¿cuántas tunas come en 10 horas?",
-      "answer": 15,
-      "tolerance": 0,
-      "accepted_formats": [
-        "decimal"
-      ],
-      "feedback": {
-        "correct": "¡Ñam! 10 horas son 5 veces 2 horas, y 5 × 3 = 15 tunas.",
-        "incorrect": "Busca cuántos grupos de 2 horas hay en 10 horas y multiplica por 3."
-      },
-      "hint": "Haz una tabla: 2 h → 3 tunas, 4 h → 6 tunas…",
-      "metadata": {
-        "competency": "MAT.REGULARIDAD",
-        "capacity": "Resuelve problemas de regularidad, equivalencia y cambio",
-        "pisa": {
-          "category": "change_relationships",
-          "process": "employ"
-        },
-        "difficulty": 2,
-        "estimated_seconds": 70
-      }
-    },
-    {
       "id": "MAT01-L03-02",
+      "round": "r1",
       "type": "multiple_choice",
       "prompt": "En la canasta hay 4 tunas rojas, 6 tunas verdes y 2 paltas. Si Coco saca una fruta sin mirar, ¿qué es más probable?",
       "options": [
@@ -74,49 +50,94 @@
       }
     },
     {
-      "id": "MAT01-L03-03",
+      "id": "MAT01-L03-02b",
+      "round": "r1",
       "type": "multiple_choice",
-      "prompt": "Con la misma canasta (4 rojas, 6 verdes y 2 paltas), ¿qué fracción de las frutas son tunas rojas?",
+      "prompt": "En una bolsa hay 5 lúcumas, 3 paltas y 2 tunas. Coco saca una fruta sin mirar. ¿Qué fruta es más probable que saque?",
       "options": [
         {
           "id": "a",
-          "text": "1/3",
+          "text": "Lúcuma",
           "correct": true
         },
         {
           "id": "b",
-          "text": "1/4",
-          "feedback": "1/4 sería 3 de 12."
+          "text": "Palta",
+          "feedback": "Hay 3 paltas y 5 lúcumas: la lúcuma es más probable."
         },
         {
           "id": "c",
-          "text": "4/6",
-          "feedback": "Comparaste rojas con verdes, no con el total."
+          "text": "Tuna",
+          "feedback": "Las tunas son las que menos hay."
         },
         {
           "id": "d",
-          "text": "2/5",
-          "feedback": "El total son 12 frutas."
+          "text": "Todas igual",
+          "feedback": "No hay la misma cantidad de cada fruta."
         }
       ],
       "feedback": {
-        "correct": "¡Correcto! 4/12 simplificado es 1/3.",
-        "incorrect": "Es la cantidad de rojas sobre el total: 4/12, y se simplifica."
+        "correct": "¡Bien! Hay más lúcumas (5 de 10): es lo más probable.",
+        "incorrect": "La fruta que hay en mayor cantidad es la más probable."
       },
-      "hint": "El total de frutas es 4 + 6 + 2.",
+      "hint": "Cuenta cuántas hay de cada fruta.",
       "metadata": {
         "competency": "MAT.DATOS",
         "capacity": "Resuelve problemas de gestión de datos e incertidumbre",
         "pisa": {
           "category": "uncertainty_data",
-          "process": "employ"
+          "process": "interpret"
         },
-        "difficulty": 2,
-        "estimated_seconds": 60
+        "difficulty": 1,
+        "estimated_seconds": 40
+      }
+    },
+    {
+      "id": "MAT01-L03-02c",
+      "round": "r1",
+      "type": "multiple_choice",
+      "prompt": "En la canasta hay 2 choclos, 7 papas y 3 ocas. Coco saca uno sin mirar. ¿Qué es lo menos probable que saque?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Choclo",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Papa",
+          "feedback": "Hay 7 papas: es lo más probable, no lo menos."
+        },
+        {
+          "id": "c",
+          "text": "Oca",
+          "feedback": "Hay 3 ocas y solo 2 choclos."
+        },
+        {
+          "id": "d",
+          "text": "Todos igual",
+          "feedback": "No hay la misma cantidad de cada uno."
+        }
+      ],
+      "feedback": {
+        "correct": "¡Bien! Solo hay 2 choclos de 12: es lo menos probable.",
+        "incorrect": "Lo menos probable es lo que hay en menor cantidad."
+      },
+      "hint": "Busca lo que hay en menor cantidad.",
+      "metadata": {
+        "competency": "MAT.DATOS",
+        "capacity": "Resuelve problemas de gestión de datos e incertidumbre",
+        "pisa": {
+          "category": "uncertainty_data",
+          "process": "interpret"
+        },
+        "difficulty": 1,
+        "estimated_seconds": 40
       }
     },
     {
       "id": "MAT01-L03-04",
+      "round": "r2",
       "type": "ordering",
       "prompt": "Coco anotó cuántas frutas comió: lunes 8, martes 5, miércoles 11, jueves 7 y viernes 3. Ordena los días de más a menos frutas.",
       "elements": [
@@ -165,7 +186,196 @@
       }
     },
     {
+      "id": "MAT01-L03-04b",
+      "round": "r2",
+      "type": "ordering",
+      "prompt": "Coco anotó cuántas paltas comió: lunes 6, martes 9, miércoles 4, jueves 12 y viernes 7. Ordena los días de menos a más paltas.",
+      "elements": [
+        {
+          "id": "lun",
+          "text": "Lunes · 6"
+        },
+        {
+          "id": "mar",
+          "text": "Martes · 9"
+        },
+        {
+          "id": "mie",
+          "text": "Miércoles · 4"
+        },
+        {
+          "id": "jue",
+          "text": "Jueves · 12"
+        },
+        {
+          "id": "vie",
+          "text": "Viernes · 7"
+        }
+      ],
+      "correct_order": [
+        "mie",
+        "lun",
+        "vie",
+        "mar",
+        "jue"
+      ],
+      "feedback": {
+        "correct": "¡Ordenado! 4, 6, 7, 9 y 12 paltas.",
+        "incorrect": "Es de MENOS a MÁS: empieza por el miércoles, con 4."
+      },
+      "hint": "Busca primero el número más pequeño.",
+      "metadata": {
+        "competency": "MAT.DATOS",
+        "capacity": "Resuelve problemas de gestión de datos e incertidumbre",
+        "pisa": {
+          "category": "uncertainty_data",
+          "process": "interpret"
+        },
+        "difficulty": 1,
+        "estimated_seconds": 60
+      }
+    },
+    {
+      "id": "MAT01-L03-03",
+      "round": "r3",
+      "type": "multiple_choice",
+      "prompt": "Con la misma canasta (4 rojas, 6 verdes y 2 paltas), ¿qué fracción de las frutas son tunas rojas?",
+      "options": [
+        {
+          "id": "a",
+          "text": "1/3",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "1/4",
+          "feedback": "1/4 sería 3 de 12."
+        },
+        {
+          "id": "c",
+          "text": "4/6",
+          "feedback": "Comparaste rojas con verdes, no con el total."
+        },
+        {
+          "id": "d",
+          "text": "2/5",
+          "feedback": "El total son 12 frutas."
+        }
+      ],
+      "feedback": {
+        "correct": "¡Correcto! 4/12 simplificado es 1/3.",
+        "incorrect": "Es la cantidad de rojas sobre el total: 4/12, y se simplifica."
+      },
+      "hint": "El total de frutas es 4 + 6 + 2.",
+      "metadata": {
+        "competency": "MAT.DATOS",
+        "capacity": "Resuelve problemas de gestión de datos e incertidumbre",
+        "pisa": {
+          "category": "uncertainty_data",
+          "process": "employ"
+        },
+        "difficulty": 2,
+        "estimated_seconds": 60
+      }
+    },
+    {
+      "id": "MAT01-L03-03b",
+      "round": "r3",
+      "type": "multiple_choice",
+      "prompt": "En la balsa de Coco hay 3 mangos, 5 paltas y 4 tunas. ¿Qué fracción de las frutas son paltas?",
+      "options": [
+        {
+          "id": "a",
+          "text": "5/12",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "5/7",
+          "feedback": "Compara las paltas con TODAS las frutas, no solo con las demás."
+        },
+        {
+          "id": "c",
+          "text": "1/3",
+          "feedback": "1/3 serían 4 de 12 frutas."
+        },
+        {
+          "id": "d",
+          "text": "5/3",
+          "feedback": "Una parte no puede ser mayor que el total."
+        }
+      ],
+      "feedback": {
+        "correct": "¡Bien! Hay 5 paltas de 12 frutas: 5/12.",
+        "incorrect": "La fracción es: paltas sobre el total de frutas (3 + 5 + 4 = 12)."
+      },
+      "hint": "Primero cuenta todas las frutas.",
+      "metadata": {
+        "competency": "MAT.CANTIDAD",
+        "capacity": "Resuelve problemas de cantidad",
+        "pisa": {
+          "category": "quantity",
+          "process": "employ"
+        },
+        "difficulty": 2,
+        "estimated_seconds": 50
+      }
+    },
+    {
+      "id": "MAT01-L03-01",
+      "round": "r4",
+      "type": "numeric",
+      "prompt": "Coco come 3 tunas cada 2 horas. A ese ritmo, ¿cuántas tunas come en 10 horas?",
+      "answer": 15,
+      "tolerance": 0,
+      "accepted_formats": [
+        "decimal"
+      ],
+      "feedback": {
+        "correct": "¡Ñam! 10 horas son 5 veces 2 horas, y 5 × 3 = 15 tunas.",
+        "incorrect": "Busca cuántos grupos de 2 horas hay en 10 horas y multiplica por 3."
+      },
+      "hint": "Haz una tabla: 2 h → 3 tunas, 4 h → 6 tunas…",
+      "metadata": {
+        "competency": "MAT.REGULARIDAD",
+        "capacity": "Resuelve problemas de regularidad, equivalencia y cambio",
+        "pisa": {
+          "category": "change_relationships",
+          "process": "employ"
+        },
+        "difficulty": 2,
+        "estimated_seconds": 70
+      }
+    },
+    {
+      "id": "MAT01-L03-01b",
+      "round": "r4",
+      "type": "numeric",
+      "prompt": "Coco come 4 paltas cada 3 días. A ese ritmo, ¿cuántas paltas come en 12 días?",
+      "answer": 16,
+      "tolerance": 0,
+      "accepted_formats": [
+        "decimal"
+      ],
+      "feedback": {
+        "correct": "¡Ñam! 12 días son 4 veces 3 días, y 4 × 4 = 16 paltas.",
+        "incorrect": "¿Cuántas veces caben 3 días en 12 días? Multiplica las paltas por ese número."
+      },
+      "hint": "¿Cuántos grupos de 3 días hay en 12 días?",
+      "metadata": {
+        "competency": "MAT.REGULARIDAD",
+        "capacity": "Resuelve problemas de regularidad, equivalencia y cambio",
+        "pisa": {
+          "category": "change_relationships",
+          "process": "employ"
+        },
+        "difficulty": 2,
+        "estimated_seconds": 60
+      }
+    },
+    {
       "id": "MAT01-L03-05",
+      "round": "r5",
       "type": "numeric",
       "prompt": "Con esos datos (8, 5, 11, 7 y 3 frutas), ¿cuántas frutas comió Coco en promedio por día?",
       "answer": 6.8,
@@ -191,6 +401,7 @@
     },
     {
       "id": "MAT01-L03-06",
+      "round": "r5",
       "type": "true_false",
       "prompt": "En el mercado, 3 tunas cuestan S/ 2 y 9 tunas cuestan S/ 6. ¿Verdadero o falso?",
       "statements": [
@@ -235,6 +446,7 @@
     },
     {
       "id": "MAT01-L03-07",
+      "round": "r5",
       "type": "multi_select",
       "prompt": "Coco reparte 24 frutas en bolsas con la misma cantidad, sin que sobre ninguna y con más de 3 frutas por bolsa. ¿Cuántas frutas puede poner en cada bolsa?",
       "options": [

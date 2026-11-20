@@ -89,3 +89,29 @@ func test_a_teacher_can_open_the_final_challenge_early() -> void:
 	assert_str(String(closed["FINAL"])).is_equal(String(TrailRule.LOCKED))
 	assert_str(String(open["FINAL"])).is_equal(String(TrailRule.OPEN))
 	assert_str(String(open["L01"])).is_equal(String(TrailRule.OPEN))
+
+
+func test_catalog_entries_need_what_is_needed_to_download_safely() -> void:
+	var good := CatalogEntry.parse(FakeCatalogGateway.entry("mod-math-6-02"))
+	assert_bool(good.is_ok()).override_failure_message(good.message).is_true()
+	assert_str((good.value as CatalogEntry).file_name()).is_equal("mod-math-6-02-1.0.0.zip")
+	for changes in [{"sha256": "abc"}, {"size_bytes": 0}, {"size_bytes": PackageRules.MAX_BYTES + 1}, {"version": "x"},
+			{"area": "music"}, {"kind": "game"}, {"download_url": ""}, {"title": ""}]:
+		assert_bool(CatalogEntry.parse(FakeCatalogGateway.entry("mod-math-6-02", changes)).is_ok()) \
+			.override_failure_message(str(changes)).is_false()
+	assert_bool(CatalogEntry.parse("no").is_ok()).is_false()
+
+
+func test_the_catalog_says_what_is_new_and_how_much_space_a_download_needs() -> void:
+	assert_str(String(PackageRules.catalog_status("1.0.0", ""))).is_equal(String(PackageRules.NEW))
+	assert_str(String(PackageRules.catalog_status("1.1.0", "1.0.0"))).is_equal(String(PackageRules.UPDATE))
+	assert_str(String(PackageRules.catalog_status("1.0.0", "1.0.0"))).is_equal(String(PackageRules.INSTALLED))
+	assert_str(String(PackageRules.catalog_status("1.0.0", "2.0.0"))).is_equal(String(PackageRules.INSTALLED))
+	assert_int(PackageRules.download_space(PackageRules.MEGABYTE)).is_equal(13 * PackageRules.MEGABYTE)
+
+
+func test_a_new_version_of_a_bundled_package_keeps_it_enabled() -> void:
+	var update: ContentPackage = ContentPackage.parse(SampleItems.manifest()).value
+	update.replaces_bundled = true
+	assert_bool(PackageRules.access_for(update, {})["enabled"]).is_true()
+	assert_bool(PackageRules.access_for(update, {update.id: {"enabled": false, "final_open": false}})["enabled"]).is_false()

@@ -9,6 +9,9 @@ signal continue_requested
 var _result: LevelResultViewModel
 var _stars: Array[StarShape] = []
 var _card: PanelContainer
+## Medalla en 3D al costado de la tarjeta, con su nombre debajo.
+var _medal: Medal3D
+var _medal_name: Label
 
 
 func _init(result: LevelResultViewModel = null) -> void:
@@ -28,9 +31,18 @@ func _ready() -> void:
 	var box := Ui.vbox(6)
 	box.alignment = BoxContainer.ALIGNMENT_CENTER
 	_card.add_child(box)
-	var emblem := _emblem()
-	emblem.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	box.add_child(emblem)
+	if _result.medal <= 0:
+		var emblem := _emblem()
+		emblem.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		box.add_child(emblem)
+	else:
+		# Medalla chakana en 3D al costado: de oro, plata o bronce según las estrellas.
+		_medal = Medal3D.new(_result.medal, 230.0)
+		add_child(_medal)
+		_medal_name = Ui.label(_result.medal_label, &"BannerLabel", HORIZONTAL_ALIGNMENT_CENTER)
+		_medal_name.add_theme_font_size_override("font_size", 28)
+		add_child(_medal_name)
+		Ui.pop_in(_medal_name, 0.9)
 	var heading := Ui.label(_result.heading, &"TitleLabel", HORIZONTAL_ALIGNMENT_CENTER)
 	heading.add_theme_font_size_override("font_size", 40)
 	box.add_child(heading)
@@ -61,7 +73,7 @@ func _ready() -> void:
 	box.add_child(quipu)
 	for line in _result.lines:
 		var label := Ui.label(line, &"", HORIZONTAL_ALIGNMENT_CENTER)
-		label.add_theme_font_size_override("font_size", 23)
+		label.add_theme_font_size_override("font_size", 23 if _result.lines.size() <= 5 else 21)
 		box.add_child(label)
 	if not _result.guide_line.is_empty():
 		box.add_child(_guide_quote())
@@ -88,6 +100,13 @@ func _layout() -> void:
 	_card.size = card_size
 	_card.position = Vector2((size.x - card_size.x) * 0.5 + 90.0, (size.y - card_size.y) * 0.5)
 	_card.pivot_offset = card_size * 0.5
+	if _medal:
+		var side := _medal.custom_minimum_size
+		var left := maxf(12.0, (_card.position.x - side.x) * 0.5)
+		_medal.size = side
+		_medal.position = Vector2(left, size.y * 0.5 - side.y * 0.5 - 70.0)
+		_medal_name.reset_size()
+		_medal_name.position = Vector2(left + (side.x - _medal_name.size.x) * 0.5, _medal.position.y + side.y + 4.0)
 
 
 func _reveal_stars() -> void:

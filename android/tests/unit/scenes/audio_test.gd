@@ -16,3 +16,10 @@ func test_every_chapter_has_its_ambience() -> void:
 	for chapter: StringName in Chapter.STOPS:
 		assert_bool(ResourceLoader.exists("res://assets/audio/ambience/amb_%s.ogg" % chapter)).override_failure_message(
 			"Falta el ambiente de «%s»." % chapter).is_true()
+
+
+func test_every_moment_has_its_music() -> void:
+	for track: StringName in MusicDirector.TRACKS:
+		assert_bool(MusicDirector.has_track(track)).override_failure_message("Falta la música de %s" % track).is_true()
+	for mechanic in [&"chase", &"bridge", &"caiman", &"final", &"title", &"map", &"stop", &"story"]:
+		assert_bool(MusicDirector.TRACKS.has(mechanic)).is_true()

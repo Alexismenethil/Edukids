@@ -8,7 +8,7 @@ Videojuego educativo 2D para tablets Android que refuerza **Matemática**, **Com
 | Institución piloto | I.E. N.° 38984-22 Alfredo Mendoza Salazar, Mollepata II, Ayacucho |
 | Autor | Alexis Huamani Rivera |
 | Versión de la documentación | 3.0 (noviembre de 2026) |
-| Estado | Sprint 5 implementado y en revisión (mapa, mecánicas, vidas, game over y desafío final); el siguiente es el Sprint 6 de arte, animación y audio. |
+| Estado | Sprints 1 a 8 implementados: el juego (aula, mecánicas, arte, audio y paquetes), la API de contenidos y el panel docente. Siguen el contenido validado por docentes (Sprint 9) y los reportes con el piloto (Sprint 10). |
 
 ## Cómo funciona
 
@@ -25,9 +25,10 @@ La siguiente descripción presenta la visión completa del producto; algunas fun
 Edukids/
 ├── docs/              Documentación del proyecto
 ├── android/           Juego en Godot 4.7 que se exporta como APK (desde el Sprint 2)
-├── backend/           (próximo) API de contenidos con Clean Architecture
-├── web/               (próximo) Panel docente web
-├── .github/workflows/ Integración continua del juego
+├── shared/            Reglas comunes de los retos en TypeScript (Sprint 8)
+├── backend/           API de contenidos con Clean Architecture (Sprint 8)
+├── web/               Panel docente web (Sprint 8)
+├── .github/workflows/ Integración continua del juego y de la parte web
 ├── README.md
 ├── CONTRIBUTING.md    Ramas, commits y estilo de código
 ├── .gitignore
@@ -35,7 +36,17 @@ Edukids/
 └── .editorconfig
 ```
 
-La organización interna de `android/`, `backend/` y `web/` está definida en [estructura del repositorio](docs/03-diseno-de-software/estructura-del-repositorio.md). Para abrir, probar y exportar el juego, consulta [android/README.md](android/README.md).
+La organización interna de cada carpeta está definida en [estructura del repositorio](docs/03-diseno-de-software/estructura-del-repositorio.md). Para abrir, probar y exportar el juego, consulta [android/README.md](android/README.md); para la API y el panel, [backend/README.md](backend/README.md) y [web/README.md](web/README.md).
+
+Para la parte web (Node.js 22 o posterior y pnpm), desde la raíz:
+
+```bash
+pnpm install
+```
+
+```bash
+pnpm dev
+```
 
 ## Documentación
 
@@ -59,8 +70,10 @@ La organización interna de `android/`, `backend/` y `web/` está definida en [e
 | Datos locales | SQLite con el plugin godot-sqlite | Aceptada ([ADR-007](docs/01-analisis-de-sistema/decisiones/ADR-007-sqlite-base-local.md)) |
 | Paquetes de contenido | ZIP con manifiesto JSON y SHA-256, solo datos | Aceptada ([ADR-013](docs/01-analisis-de-sistema/decisiones/ADR-013-paquetes-solo-datos-y-pdf-a-imagenes.md)) |
 | Pruebas del juego | GdUnit4 6.2 y verificación de capas en GitHub Actions | En uso desde el Sprint 2 |
-| Backend | Node.js, TypeScript, Fastify, Prisma, PostgreSQL y almacenamiento compatible con S3 | Propuesta ([ADR-017](docs/01-analisis-de-sistema/decisiones/ADR-017-stack-backend-y-panel.md)) |
-| Panel docente | React, TypeScript y Vite | Propuesta ([ADR-017](docs/01-analisis-de-sistema/decisiones/ADR-017-stack-backend-y-panel.md)) |
+| Backend | Node.js, TypeScript, Fastify, Zod, Prisma y PostgreSQL | En uso desde el Sprint 8 ([ADR-017](docs/01-analisis-de-sistema/decisiones/ADR-017-stack-backend-y-panel.md)) |
+| Panel docente | React, TypeScript y Vite | En uso desde el Sprint 8 ([ADR-017](docs/01-analisis-de-sistema/decisiones/ADR-017-stack-backend-y-panel.md)) |
+| Reglas comunes de los retos | Paquete `shared/` en TypeScript, con la misma corrección del juego | En uso desde el Sprint 8 ([ADR-018](docs/01-analisis-de-sistema/decisiones/ADR-018-reglas-comunes-de-los-retos.md)) |
+| Pruebas web | Vitest y ESLint con la regla de capas, en GitHub Actions | En uso desde el Sprint 8 |
 
 ## Principios
 
@@ -79,6 +92,7 @@ La organización interna de `android/`, `backend/` y `web/` está definida en [e
 | 2.0 | 10/10/2026 | Modelo 100 % offline con módulos descargables y revisión del avance en cada tablet. |
 | 3.0 | 06/11/2026 | Videojuego en Godot, Clean Architecture, tres áreas con enfoque PISA, panel docente y catálogo público. |
 | 3.1 | 06/11/2026 | Sprint 2: proyecto base del juego con Clean Architecture, pruebas, CI, identidad visual, pantalla de inicio y APK de prueba. |
+| 3.2 | 17/11/2026 | Sprint 8: API de contenidos, panel docente y reglas comunes de los retos; los retos llegan a la tablet. |
 
 ## Contribuir
 

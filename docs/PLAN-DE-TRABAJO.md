@@ -123,9 +123,34 @@ El proyecto avanza por sprints, cada uno con un entregable que se puede verifica
 | Importar un paquete copiado por USB o por cable (RF-19): lista los `.zip` de `Download/EduKids` y `Documents/EduKids`, y el selector de archivos del sistema | Hecho; falta probar los permisos en la tablet real |
 | Habilitación por sección (RF-09): el docente decide qué paquetes ve cada sección en el mapa y puede abrir antes un desafío final (RN-18); los paquetes del juego vienen habilitados y los instalados esperan al docente | Hecho |
 | Modo docente: pestaña «Paquetes» con las tarjetas de cada paquete, su origen y versión, y la ventana para importar | Hecho |
-| Pruebas: 336 (reglas del paquete, instalación con archivos dañados o prohibidos, versiones, habilitación, mapa por sección y un ZIP de verdad) y verificación de dependencias | Hecho |
-| Cliente del catálogo, control de espacio antes de descargar y descarga reanudable con encabezado Range (RF-06, RF-07 y RF-08) | Pendiente: se conecta con la API del Sprint 8 |
+| Catálogo en línea (RF-06): consulta sin iniciar sesión con el grado y el código de docente; muestra los módulos oficiales y solo los retos de ese código, qué es nuevo, qué trae una versión corregida y qué pide una EduKids más nueva | Hecho |
+| Control de espacio antes de descargar (RF-08): si no alcanza, dice cuántos MB faltan y no descarga | Hecho |
+| Descarga reanudable (RF-07 y RF-45): por partes, con barra de avance, pausa y «Reanudar» con encabezado `Range` desde el último byte; al terminar se instala comparando el SHA-256 publicado y un paquete dañado se borra para bajarlo entero | Hecho |
+| Contrato de la [API del catálogo v1](03-diseno-de-software/api-del-catalogo.md) y servidor de muestra que lo cumple (pruebas y `--demo-catalog`); la API real se construye en el Sprint 8 | Hecho |
+| Una versión instalada de un paquete del juego lo reemplaza y conserva su habilitación | Hecho |
+| Permisos de Android para internet y para leer la carpeta de descargas; probado en el emulador (descarga cortada, reanudada e instalada) | Hecho; falta la tablet real |
+| Pruebas: 355 (reglas del paquete y del catálogo, instalación con archivos dañados o prohibidos, versiones, habilitación, mapa por sección, un ZIP de verdad y descargas HTTP cortadas y reanudadas contra el servidor de muestra) y verificación de dependencias | Hecho |
+| Dirección definitiva del catálogo | Pendiente: depende del servidor del Sprint 8 y de quién lo mantenga |
 | Firma digital de los paquetes oficiales | Fase posterior (P3) |
+
+## Avance del Sprint 8
+
+| Entregable | Estado |
+| --- | --- |
+| Espacio de trabajo pnpm con `shared/`, `backend/` y `web/`; ESLint con la regla de dependencias de Clean Architecture; CI propio (`web.yml`) con PostgreSQL | Hecho |
+| Reglas comunes de los retos en `shared/` ([ADR-018](01-analisis-de-sistema/decisiones/ADR-018-reglas-comunes-de-los-retos.md)): los 9 tipos de ítem con la misma corrección del juego, comprobada con todos los niveles de los paquetes del juego | Hecho |
+| API de contenidos (Node.js, TypeScript, Fastify, Zod y Prisma sobre PostgreSQL), con Clean Architecture | Hecho |
+| Cuentas docentes (RF-02): registro con código de docente, Argon2id, sesión corta en cookie segura, bloqueo tras 5 intentos y límite de consultas (RNF-08) | Hecho |
+| Retos (RF-39): se guardan solos aunque estén incompletos y dicen qué falta; no se publican sin respuesta correcta ni retroalimentación | Hecho |
+| Publicar (RF-41): paquete del formato v1 con `checksums.sha256`, revisado con las reglas de la tablet, SHA-256 del ZIP, versión automática (PATCH, MINOR o MAJOR) y aviso de datos personales (RN-19) | Hecho |
+| Catálogo público v1 y descargas por rangos (RF-06 y RF-45) según el contrato del Sprint 7; descarga para USB (RF-43) | Hecho |
+| Módulos oficiales (RF-44): el rol editor sube el ZIP, se revisa y se versiona | Hecho (por la API y una pantalla simple del panel) |
+| Panel docente con la identidad del juego: ingreso sobre el valle de Huamanga, «Mis retos» con el código en fichas, crear un reto en cuatro pasos o desde un ejemplo, editor de los 9 tipos con vista previa en una tablet, «Probar» con vidas, Atoq, pistas, repaso y estrellas (RF-40), y publicar con los pasos para la tablet | Hecho |
+| Juego 0.2.0: la escuelita «Retos de tu profe» en el mapa (RN-15), el código de docente se escribe o se cambia en «Catálogo en línea» y el recorrido `--demo-retos` | Hecho |
+| Prueba de punta a punta: un reto creado en el panel se descarga en el juego desde la API real, se habilita para 6.° A y se juega | Hecho en la computadora (videos de vista previa); falta en la tablet real |
+| Pruebas: 357 del juego, 54 de `shared/`, 29 de la API (3 con PostgreSQL) y 10 del panel | Hecho |
+| Imágenes en las preguntas y fichas PDF convertidas a imágenes (RF-42) | Pendiente (sesión 2) |
+| Almacenamiento compatible con S3, hosting, dominio y HTTPS | Pendiente: depende de [POR CONFIRMAR: proveedor de hosting] |
 
 ## Épicas
 

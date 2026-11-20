@@ -7,7 +7,231 @@
   ],
   "items": [
     {
+      "id": "CYT01-L02-02",
+      "round": "r1",
+      "type": "multiple_choice",
+      "prompt": "¿En qué órgano se absorben la mayoría de los nutrientes?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Estómago",
+          "feedback": "En el estómago se digieren los alimentos, pero casi no se absorben."
+        },
+        {
+          "id": "b",
+          "text": "Esófago",
+          "feedback": "El esófago solo lleva el alimento al estómago."
+        },
+        {
+          "id": "c",
+          "text": "Intestino grueso",
+          "feedback": "Allí se absorbe sobre todo agua."
+        },
+        {
+          "id": "d",
+          "text": "Intestino delgado",
+          "correct": true
+        }
+      ],
+      "feedback": {
+        "correct": "¡Correcto! Sus paredes tienen pliegues que pasan los nutrientes a la sangre.",
+        "incorrect": "Recuerda el recorrido: ¿dónde pasan los nutrientes a la sangre?"
+      },
+      "hint": "Es el tubo más largo del sistema digestivo.",
+      "metadata": {
+        "competency": "CYT.EXPLICA",
+        "capacity": "Explica el mundo físico basándose en conocimientos sobre los seres vivos, materia y energía, biodiversidad, Tierra y universo",
+        "pisa": {
+          "category": "explain",
+          "process": "explain"
+        },
+        "difficulty": 2,
+        "estimated_seconds": 60
+      }
+    },
+    {
+      "id": "CYT01-L02-02b",
+      "round": "r1",
+      "type": "multiple_choice",
+      "prompt": "¿Qué órgano bombea la sangre a todo el cuerpo?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Corazón",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Pulmones",
+          "feedback": "Los pulmones toman el oxígeno del aire."
+        },
+        {
+          "id": "c",
+          "text": "Estómago",
+          "feedback": "El estómago ayuda a digerir los alimentos."
+        },
+        {
+          "id": "d",
+          "text": "Riñones",
+          "feedback": "Los riñones filtran la sangre."
+        }
+      ],
+      "feedback": {
+        "correct": "¡Correcto! El corazón es un músculo que bombea la sangre sin descanso.",
+        "incorrect": "Piensa en el órgano que late."
+      },
+      "hint": "Pon tu mano en el pecho: ¿qué sientes latir?",
+      "metadata": {
+        "competency": "CYT.EXPLICA",
+        "capacity": "Explica el mundo físico basándose en conocimientos sobre los seres vivos, materia y energía, biodiversidad, Tierra y universo",
+        "pisa": {
+          "category": "",
+          "process": "explain"
+        },
+        "difficulty": 1,
+        "estimated_seconds": 40
+      }
+    },
+    {
+      "id": "CYT01-L02-02c",
+      "round": "r1",
+      "type": "multiple_choice",
+      "prompt": "¿Qué órganos filtran la sangre y forman la orina?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Riñones",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Pulmones",
+          "feedback": "Los pulmones intercambian gases con el aire."
+        },
+        {
+          "id": "c",
+          "text": "Hígado",
+          "feedback": "El hígado produce la bilis y guarda energía."
+        },
+        {
+          "id": "d",
+          "text": "Corazón",
+          "feedback": "El corazón bombea la sangre."
+        }
+      ],
+      "feedback": {
+        "correct": "¡Bien! Los riñones limpian la sangre y forman la orina.",
+        "incorrect": "Busca los órganos del sistema excretor."
+      },
+      "hint": "Tienen forma de frejol.",
+      "metadata": {
+        "competency": "CYT.EXPLICA",
+        "capacity": "Explica el mundo físico basándose en conocimientos sobre los seres vivos, materia y energía, biodiversidad, Tierra y universo",
+        "pisa": {
+          "category": "",
+          "process": "explain"
+        },
+        "difficulty": 1,
+        "estimated_seconds": 40
+      }
+    },
+    {
+      "id": "CYT01-L02-03",
+      "round": "r2",
+      "type": "ordering",
+      "prompt": "Ordena el recorrido de una tuna por el sistema digestivo.",
+      "elements": [
+        {
+          "id": "o2",
+          "text": "Esófago"
+        },
+        {
+          "id": "o4",
+          "text": "Intestino delgado"
+        },
+        {
+          "id": "o5",
+          "text": "Intestino grueso"
+        },
+        {
+          "id": "o1",
+          "text": "Boca"
+        },
+        {
+          "id": "o3",
+          "text": "Estómago"
+        }
+      ],
+      "correct_order": [
+        "o1",
+        "o2",
+        "o3",
+        "o4",
+        "o5"
+      ],
+      "feedback": {
+        "correct": "¡Muy bien! Boca, esófago, estómago, intestino delgado e intestino grueso.",
+        "incorrect": "Empieza por donde entra el alimento."
+      },
+      "hint": "El estómago está antes que los intestinos.",
+      "metadata": {
+        "competency": "CYT.EXPLICA",
+        "capacity": "Explica el mundo físico basándose en conocimientos sobre los seres vivos, materia y energía, biodiversidad, Tierra y universo",
+        "pisa": {
+          "category": "explain",
+          "process": "explain"
+        },
+        "difficulty": 1,
+        "estimated_seconds": 60
+      }
+    },
+    {
+      "id": "CYT01-L02-05",
+      "round": "r2",
+      "type": "true_false",
+      "prompt": "Hábitos saludables: ¿verdadero o falso?",
+      "statements": [
+        {
+          "id": "s1",
+          "text": "Lavarse las manos antes de comer previene enfermedades.",
+          "answer": true
+        },
+        {
+          "id": "s2",
+          "text": "Tomar gaseosa reemplaza al agua.",
+          "answer": false,
+          "feedback": "La gaseosa tiene mucha azúcar: el cuerpo necesita agua."
+        },
+        {
+          "id": "s3",
+          "text": "Dormir bien ayuda a crecer y a aprender.",
+          "answer": true
+        },
+        {
+          "id": "s4",
+          "text": "Comer solo dulces da toda la energía que necesitamos.",
+          "answer": false,
+          "feedback": "El cuerpo necesita proteínas, vitaminas y minerales."
+        }
+      ],
+      "feedback": {
+        "correct": "¡Excelente! Cuidar el cuerpo es parte de la ciencia.",
+        "incorrect": "Piensa qué ayuda al cuerpo y qué lo daña."
+      },
+      "metadata": {
+        "competency": "CYT.EXPLICA",
+        "capacity": "Explica el mundo físico basándose en conocimientos sobre los seres vivos, materia y energía, biodiversidad, Tierra y universo",
+        "pisa": {
+          "category": "explain",
+          "process": "reason"
+        },
+        "difficulty": 1,
+        "estimated_seconds": 60
+      }
+    },
+    {
       "id": "CYT01-L02-01",
+      "round": "r3",
       "type": "classification",
       "prompt": "¿Qué nutriente aporta más cada alimento?",
       "groups": [
@@ -73,98 +297,75 @@
       }
     },
     {
-      "id": "CYT01-L02-02",
-      "type": "multiple_choice",
-      "prompt": "¿En qué órgano se absorben la mayoría de los nutrientes?",
-      "options": [
+      "id": "CYT01-L02-01b",
+      "round": "r3",
+      "type": "classification",
+      "prompt": "¿Qué nutriente aporta más cada alimento?",
+      "groups": [
         {
-          "id": "a",
-          "text": "Estómago",
-          "feedback": "En el estómago se digieren los alimentos, pero casi no se absorben."
+          "id": "prot",
+          "label": "Proteínas: construyen el cuerpo"
         },
         {
-          "id": "b",
-          "text": "Esófago",
-          "feedback": "El esófago solo lleva el alimento al estómago."
+          "id": "carb",
+          "label": "Carbohidratos: dan energía"
         },
         {
-          "id": "c",
-          "text": "Intestino grueso",
-          "feedback": "Allí se absorbe sobre todo agua."
+          "id": "vit",
+          "label": "Vitaminas: protegen"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "text": "Huevo",
+          "group": "prot"
         },
         {
-          "id": "d",
-          "text": "Intestino delgado",
-          "correct": true
+          "id": "e2",
+          "text": "Queso fresco",
+          "group": "prot"
+        },
+        {
+          "id": "e3",
+          "text": "Arroz",
+          "group": "carb"
+        },
+        {
+          "id": "e4",
+          "text": "Camote",
+          "group": "carb"
+        },
+        {
+          "id": "e5",
+          "text": "Mandarina",
+          "group": "vit"
+        },
+        {
+          "id": "e6",
+          "text": "Brócoli",
+          "group": "vit"
         }
       ],
       "feedback": {
-        "correct": "¡Correcto! Sus paredes tienen pliegues que pasan los nutrientes a la sangre.",
-        "incorrect": "Recuerda el recorrido: ¿dónde pasan los nutrientes a la sangre?"
+        "correct": "¡Excelente! Una comida balanceada combina los tres grupos.",
+        "incorrect": "Los huevos y los lácteos construyen; los cereales y tubérculos dan energía; las frutas y verduras protegen."
       },
-      "hint": "Es el tubo más largo del sistema digestivo.",
+      "hint": "El camote es un tubérculo, como la papa.",
       "metadata": {
         "competency": "CYT.EXPLICA",
         "capacity": "Explica el mundo físico basándose en conocimientos sobre los seres vivos, materia y energía, biodiversidad, Tierra y universo",
         "pisa": {
-          "category": "explain",
+          "category": "",
           "process": "explain"
         },
         "difficulty": 2,
-        "estimated_seconds": 60
-      }
-    },
-    {
-      "id": "CYT01-L02-03",
-      "type": "ordering",
-      "prompt": "Ordena el recorrido de una tuna por el sistema digestivo.",
-      "elements": [
-        {
-          "id": "o2",
-          "text": "Esófago"
-        },
-        {
-          "id": "o4",
-          "text": "Intestino delgado"
-        },
-        {
-          "id": "o5",
-          "text": "Intestino grueso"
-        },
-        {
-          "id": "o1",
-          "text": "Boca"
-        },
-        {
-          "id": "o3",
-          "text": "Estómago"
-        }
-      ],
-      "correct_order": [
-        "o1",
-        "o2",
-        "o3",
-        "o4",
-        "o5"
-      ],
-      "feedback": {
-        "correct": "¡Muy bien! Boca, esófago, estómago, intestino delgado e intestino grueso.",
-        "incorrect": "Empieza por donde entra el alimento."
-      },
-      "hint": "El estómago está antes que los intestinos.",
-      "metadata": {
-        "competency": "CYT.EXPLICA",
-        "capacity": "Explica el mundo físico basándose en conocimientos sobre los seres vivos, materia y energía, biodiversidad, Tierra y universo",
-        "pisa": {
-          "category": "explain",
-          "process": "explain"
-        },
-        "difficulty": 1,
-        "estimated_seconds": 60
+        "estimated_seconds": 80
       }
     },
     {
       "id": "CYT01-L02-04",
+      "round": "r4",
       "type": "matching",
       "prompt": "Une cada sistema con su función.",
       "left": [
@@ -242,50 +443,87 @@
       }
     },
     {
-      "id": "CYT01-L02-05",
-      "type": "true_false",
-      "prompt": "Hábitos saludables: ¿verdadero o falso?",
-      "statements": [
+      "id": "CYT01-L02-04b",
+      "round": "r4",
+      "type": "matching",
+      "prompt": "Une cada órgano con el sistema al que pertenece.",
+      "left": [
         {
-          "id": "s1",
-          "text": "Lavarse las manos antes de comer previene enfermedades.",
-          "answer": true
+          "id": "o1",
+          "text": "Pulmones"
         },
         {
+          "id": "o2",
+          "text": "Corazón"
+        },
+        {
+          "id": "o3",
+          "text": "Estómago"
+        },
+        {
+          "id": "o4",
+          "text": "Riñones"
+        }
+      ],
+      "right": [
+        {
           "id": "s2",
-          "text": "Tomar gaseosa reemplaza al agua.",
-          "answer": false,
-          "feedback": "La gaseosa tiene mucha azúcar: el cuerpo necesita agua."
+          "text": "Circulatorio"
         },
         {
           "id": "s3",
-          "text": "Dormir bien ayuda a crecer y a aprender.",
-          "answer": true
+          "text": "Digestivo"
         },
         {
           "id": "s4",
-          "text": "Comer solo dulces da toda la energía que necesitamos.",
-          "answer": false,
-          "feedback": "El cuerpo necesita proteínas, vitaminas y minerales."
+          "text": "Excretor"
+        },
+        {
+          "id": "s5",
+          "text": "Óseo"
+        },
+        {
+          "id": "s1",
+          "text": "Respiratorio"
         }
       ],
+      "pairs": [
+        [
+          "o1",
+          "s1"
+        ],
+        [
+          "o2",
+          "s2"
+        ],
+        [
+          "o3",
+          "s3"
+        ],
+        [
+          "o4",
+          "s4"
+        ]
+      ],
       "feedback": {
-        "correct": "¡Excelente! Cuidar el cuerpo es parte de la ciencia.",
-        "incorrect": "Piensa qué ayuda al cuerpo y qué lo daña."
+        "correct": "¡Perfecto! Cada órgano trabaja en su sistema.",
+        "incorrect": "Piensa en qué hace cada órgano: respirar, bombear, digerir o filtrar."
       },
+      "hint": "Los riñones forman la orina.",
       "metadata": {
         "competency": "CYT.EXPLICA",
         "capacity": "Explica el mundo físico basándose en conocimientos sobre los seres vivos, materia y energía, biodiversidad, Tierra y universo",
         "pisa": {
-          "category": "explain",
-          "process": "reason"
+          "category": "",
+          "process": "explain"
         },
-        "difficulty": 1,
-        "estimated_seconds": 60
+        "difficulty": 2,
+        "estimated_seconds": 70
       }
     },
     {
       "id": "CYT01-L02-06",
+      "round": "r5",
       "type": "multiple_choice",
       "prompt": "Killa midió su pulso: en reposo tuvo 80 latidos por minuto y, después de correr, 120. ¿Por qué aumentó?",
       "options": [
@@ -324,6 +562,49 @@
         },
         "difficulty": 3,
         "estimated_seconds": 80
+      }
+    },
+    {
+      "id": "CYT01-L02-06b",
+      "round": "r5",
+      "type": "multiple_choice",
+      "prompt": "Amaru contó sus respiraciones: en reposo hizo 16 por minuto y, después de correr, 32. ¿Qué conclusión es correcta?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Al correr respiró el doble de veces por minuto.",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Al correr respiró la mitad de veces.",
+          "feedback": "32 es más que 16: respiró más, no menos."
+        },
+        {
+          "id": "c",
+          "text": "Correr no cambia la respiración.",
+          "feedback": "Cambió de 16 a 32 por minuto."
+        },
+        {
+          "id": "d",
+          "text": "Respiró más porque tenía frío.",
+          "feedback": "El cambio se debe al ejercicio, no al frío."
+        }
+      ],
+      "feedback": {
+        "correct": "¡Bien! 32 es el doble de 16: al hacer ejercicio, el cuerpo necesita más oxígeno.",
+        "incorrect": "Compara los dos números: ¿cuántas veces cabe 16 en 32?"
+      },
+      "hint": "Los músculos necesitan más oxígeno cuando trabajan.",
+      "metadata": {
+        "competency": "CYT.INDAGA",
+        "capacity": "Indaga mediante métodos científicos para construir sus conocimientos",
+        "pisa": {
+          "category": "",
+          "process": "design_interpret"
+        },
+        "difficulty": 3,
+        "estimated_seconds": 70
       }
     }
   ]

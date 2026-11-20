@@ -7,6 +7,11 @@ extends RefCounted
 ##   --demo-editor     un estudiante sin personaje lo crea (usar con --demo-data)
 ##   --demo-teacher    PIN docente y lista de estudiantes (usar con --demo-data)
 ##   --demo-packages   modo docente: importa un paquete por USB, lo instala y lo habilita para 6.° A
+##   --demo-catalog    modo docente: catálogo en línea de muestra; una descarga se corta, se reanuda
+##                     y se instala, y se actualiza un módulo del juego
+##   --demo-retos      un reto del panel docente llega a la tablet: el docente lo descarga del catálogo,
+##                     lo habilita para 6.° A y un estudiante lo juega desde «Retos de tu profe»
+##                     (usar con --demo-data y --catalog-url= de la API con los datos de demo:seed)
 ##   --demo-setup      configuración inicial completa (usar con --demo-empty)
 ##   --demo-map        mapa de la Sierra, entra a Huamanga y abre un nivel (usar con --demo-data)
 ##   --demo-chase      persecución de Atoq: aciertos, tropiezos y un nudo perdido
@@ -17,6 +22,9 @@ extends RefCounted
 ##   --demo-final      desafío final: portada, respuestas guardadas y calificación
 ## Con --demo-area=language o --demo-area=science se elige el área (por defecto, la que tenga
 ## esa mecánica primero). Todas se usan con --demo-data.
+
+## El reto de la docente de demostración (pnpm --filter @edukids/backend demo:seed).
+const DEMO_CHALLENGE := "chl-K7M3QX-0001"
 
 ## Modo → [mecánica del nivel, patrón de respuestas]. c: correcta, w: equivocada, h: pista y correcta.
 const PLAYS := {
@@ -40,6 +48,8 @@ const MODES := {
 	"--demo-editor": "editor",
 	"--demo-teacher": "teacher",
 	"--demo-packages": "packages",
+	"--demo-catalog": "catalog",
+	"--demo-retos": "retos",
 	"--demo-setup": "setup",
 	"--demo": "title",
 }
@@ -78,14 +88,15 @@ func start(navigator: Node, args: PackedStringArray) -> void:
 	match _mode:
 		"profiles", "editor":
 			navigator.open_profiles.call_deferred()
-		"teacher", "packages":
+		"teacher", "packages", "catalog", "retos":
 			navigator.open_teacher_gate.call_deferred()
 		"setup":
 			navigator.open_setup.call_deferred()
 
 
 func opens_own_screen() -> bool:
-	return _mode in ["profiles", "editor", "teacher", "packages", "setup", "map"] or PLAYS.has(_mode)
+	return _mode in ["profiles", "editor", "teacher", "packages", "catalog", "retos", "retos-map", "setup", "map"] \
+		or PLAYS.has(_mode)
 
 
 func on_title(view: Node) -> void:
@@ -119,13 +130,17 @@ func on_setup(view: Node) -> void:
 
 
 func on_teacher_gate(view: Node) -> void:
-	if _mode in ["teacher", "packages"]:
+	if _mode in ["teacher", "packages", "catalog", "retos"]:
 		_script(view, [[1.8, "type_pin", [DemoClassroom.TEACHER_PIN]]])
 
 
 func on_teacher_panel(view: Node) -> void:
 	if _mode == "teacher":
 		_script(view, [[3.2, "open_add_dialog", []]])
+	elif _mode == "catalog":
+		_catalog_tour(view)
+	elif _mode == "retos":
+		_retos_tour(view)
 	elif _mode == "packages":
 		var root: Node = _navigator.get_node("/root/CompositionRoot")
 		var zip := DemoPackages.write_sample(root.IMPORTS)
@@ -154,8 +169,12 @@ func on_teacher_panel(view: Node) -> void:
 				view.open_packages().demo_set_access(DemoPackages.PACKAGE_ID, true, true))
 
 
-## Mapa: saluda, entra a Huamanga.
+## Mapa: saluda, entra a Huamanga (o a la pizarra de los retos del docente).
 func on_map(view: Node) -> void:
+	if _mode == "retos-map":
+		_mode = "retos-stop"
+		_script(view, [[5.0, "demo_enter_board", []]])
+		return
 	if _mode != "map":
 		return
 	_script(view, [[5.5, "demo_enter_stop", [0]]])
@@ -163,6 +182,11 @@ func on_map(view: Node) -> void:
 
 ## Parada: abre la ficha del primer nivel de Matemática y juega.
 func on_stop(view: Node) -> void:
+	if _mode == "retos-stop":
+		_mode = "retos-level"
+		_pattern = "cwcc"
+		_script(view, [[4.4, "demo_open", ["L01", DEMO_CHALLENGE]], [2.6, "demo_play", []]])
+		return
 	if _mode != "map":
 		return
 	_mode = "map-level"
@@ -183,9 +207,10 @@ func on_stop(view: Node) -> void:
 
 ## Juega el nivel solo, con el patrón de respuestas del modo.
 func on_level(view: Node) -> void:
-	if _pattern.is_empty() or _mode == "done":
+	if _pattern.is_empty() or _mode == "done" or _mode == "retos-stop":
 		return
 	_mode = "done"
+	view.set("demo_mode", true)
 	_autopilot(view)
 
 
@@ -247,3 +272,83 @@ func _script(view: Node, steps: Array) -> void:
 		tween.tween_callback(func() -> void:
 			if is_instance_valid(view) and view.is_inside_tree():
 				view.callv(method, arguments))
+
+
+
+## Catálogo en línea: abre «Paquetes» y el catálogo, descarga el módulo de Quinua (el servidor de
+## muestra corta la conexión a la mitad), lo reanuda hasta instalarlo, actualiza el módulo 1 y lo
+## habilita para 6.° A.
+func _catalog_tour(view: Node) -> void:
+	var tween := _navigator.create_tween()
+	var catalog := func() -> CatalogDialog:
+		for child in _navigator.get_tree().root.get_children():
+			if child is CatalogDialog and not child.is_queued_for_deletion():
+				return child
+		return null
+	tween.tween_interval(2.0)
+	tween.tween_callback(func() -> void:
+		if is_instance_valid(view):
+			view.open_packages())
+	tween.tween_interval(2.2)
+	tween.tween_callback(func() -> void:
+		if is_instance_valid(view):
+			view.open_packages().open_catalog())
+	tween.tween_interval(3.0)
+	tween.tween_callback(func() -> void:
+		var dialog: CatalogDialog = catalog.call()
+		if dialog:
+			dialog.download(DemoPackages.PACKAGE_ID))
+	tween.tween_interval(4.6)
+	tween.tween_callback(func() -> void:
+		var dialog: CatalogDialog = catalog.call()
+		if dialog:
+			dialog.download(DemoPackages.PACKAGE_ID))
+	tween.tween_interval(5.4)
+	tween.tween_callback(func() -> void:
+		var dialog: CatalogDialog = catalog.call()
+		if dialog:
+			dialog.download("mod-math-6-01"))
+	tween.tween_interval(4.4)
+	tween.tween_callback(func() -> void:
+		var dialog: CatalogDialog = catalog.call()
+		if dialog:
+			dialog.close()
+		if is_instance_valid(view):
+			view.open_packages().demo_set_access(DemoPackages.PACKAGE_ID, true, false))
+
+
+## Un reto del panel llega a la tablet: «Paquetes» → «Catálogo en línea» (la API real con los datos
+## de demostración), descarga el reto, lo habilita para 6.° A y vuelve como estudiante al mapa.
+func _retos_tour(view: Node) -> void:
+	var tween := _navigator.create_tween()
+	var catalog := func() -> CatalogDialog:
+		for child in _navigator.get_tree().root.get_children():
+			if child is CatalogDialog and not child.is_queued_for_deletion():
+				return child
+		return null
+	tween.tween_interval(2.0)
+	tween.tween_callback(func() -> void:
+		if is_instance_valid(view):
+			view.open_packages())
+	tween.tween_interval(2.2)
+	tween.tween_callback(func() -> void:
+		if is_instance_valid(view):
+			view.open_packages().open_catalog())
+	tween.tween_interval(3.6)
+	tween.tween_callback(func() -> void:
+		var dialog: CatalogDialog = catalog.call()
+		if dialog:
+			dialog.download(DEMO_CHALLENGE))
+	tween.tween_interval(4.2)
+	tween.tween_callback(func() -> void:
+		var dialog: CatalogDialog = catalog.call()
+		if dialog:
+			dialog.close()
+		if is_instance_valid(view):
+			view.open_packages().demo_set_access(DEMO_CHALLENGE, true, false))
+	tween.tween_interval(3.4)
+	tween.tween_callback(func() -> void:
+		var root: Node = _navigator.get_node("/root/CompositionRoot")
+		if root.demo_login():
+			_mode = "retos-map"
+			_navigator.open_map())

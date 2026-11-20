@@ -400,6 +400,10 @@ def ambience_costa() -> np.ndarray:
     return _stereo(sides[0], sides[1], -14.0)
 
 
+# Desde la versión 0.3.0 la mayoría de los efectos son grabaciones CC0 de Kenney
+# (tools/audio/import_kenney_sfx.py); aquí solo se generan los que siguen siendo sintetizados.
+# Las demás recetas quedan para volver a usarlas: `python3 make_sfx.py tap` las genera igual.
+SYNTHESIZED = ["title", "whoosh", "splash", "chomp"]
 SOUNDS = {name: globals()[name] for name in ["tap", "check", "card", "hint", "pop", "title", "correct", "streak", "wrong", "life",
                                                "win", "lose", "hop", "whoosh", "land", "impact", "splash", "chomp", "plank", "star",
                                                "sparkle"]}
@@ -409,7 +413,7 @@ BEDS = {"sierra": ambience_sierra, "selva": ambience_selva, "costa": ambience_co
 if __name__ == "__main__":
     wanted = sys.argv[1:]
     for name, make in SOUNDS.items():
-        if not wanted or name in wanted:
+        if (not wanted and name in SYNTHESIZED) or name in wanted:
             save(SFX, f"sfx_{name}", make())
             print("sfx", name)
     for name, make in BEDS.items():

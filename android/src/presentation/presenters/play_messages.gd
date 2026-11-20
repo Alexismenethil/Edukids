@@ -12,6 +12,24 @@ const RETRY := "¡Otra oportunidad!"
 const RIGHT_TITLES: Array[String] = ["¡Muy bien!", "¡Excelente!", "¡Así se hace!", "¡Genial!", "¡Bien pensado!"]
 const WRONG_TITLES: Array[String] = ["¡Casi!", "Revisemos juntos", "¡Buen intento!"]
 const WILL_RETURN := "Esta pregunta volverá al final para que la intentes otra vez."
+const WILL_RETURN_TWIN := "Al final te tocará su reto gemelo: uno parecido para que lo intentes otra vez."
+const TWIN := "¡Reto gemelo!"
+## Sellos del sorteo (RN-20): cada variante de una ronda lleva un símbolo andino, para comparar
+## con los compañeros «¿qué te tocó?».
+const SEALS: Array[StringName] = [&"inti", &"killa", &"chakana", &"tika", &"chaska", &"sara"]
+const SEAL_NAMES := {&"inti": "Inti", &"killa": "Killa", &"chakana": "Chakana", &"tika": "Tika",
+	&"chaska": "Chaska", &"sara": "Sara"}
+const SEAL_MEANINGS := {&"inti": "el sol", &"killa": "la luna", &"chakana": "la cruz andina", &"tika": "la flor",
+	&"chaska": "la estrella", &"sara": "el maíz"}
+const DRAW_TITLE := "¡Sorteo de retos!"
+const DRAW_LINE := "¡Estos retos te tocaron hoy! ¿Qué le habrá tocado a tu compañero?"
+const DRAW_TAP := "Toca para empezar"
+## Responder en el mundo: qué objeto tocar en cada mecánica.
+const WORLD_TIPS := {
+	&"chase": "Toca el nudo con la respuesta correcta: ¡salta a atraparlo!",
+	&"caiman": "Toca la fruta con la respuesta correcta: ¡Coco tiene hambre!",
+	&"bridge": "Toca la tabla con la respuesta correcta para el puente.",
+}
 const SOLUTION := "La respuesta era: %s"
 const INCOMPLETE := "Completa tu respuesta y vuelve a tocar «Comprobar»."
 const NOT_SAVED := "No se pudo guardar esta respuesta en la tablet."
@@ -44,6 +62,11 @@ const LABELS := {
 	"answer": "Tu respuesta",
 }
 const RECORD := "¡Nuevo récord!"
+## Medallas de los resultados, según las estrellas.
+const MEDALS := {3: "¡Chakana de oro!", 2: "¡Chakana de plata!", 1: "¡Chakana de bronce!"}
+const RAIN_TITLE := "¡Lluvia de nudos!"
+const RAIN_HINT := "¡Toca los nudos que caen! Los dorados valen 3."
+const RAIN_LINE := "En la lluvia atrapaste %d nudos."
 const REPLAY := "Otra vez"
 const BACK_TO_STOP := "Volver a la parada"
 
@@ -131,6 +154,22 @@ static func _is_digit(character: String) -> bool:
 
 static func counter(number: int, total: int) -> String:
 	return "Pregunta %d de %d" % [number, total]
+
+
+## Sello de la variante que tocó en una ronda. Cada ronda empieza en otro símbolo, así el sorteo
+## no muestra siempre el mismo; dos estudiantes con la misma variante ven el mismo sello.
+static func seal(variant: int, round_number: int = 1) -> StringName:
+	return SEALS[posmod(variant + (round_number - 1) * 2, SEALS.size())]
+
+
+## «Reto 2 · Killa».
+static func round_label(round_number: int, seal_id: StringName) -> String:
+	return "Reto %d · %s" % [round_number, SEAL_NAMES.get(seal_id, "")]
+
+
+## «5 retos sorteados de un banco de 14».
+static func bank(rounds: int, bank_size: int) -> String:
+	return "%d retos sorteados de un banco de %d" % [rounds, bank_size]
 
 
 static func right_title(index: int) -> String:

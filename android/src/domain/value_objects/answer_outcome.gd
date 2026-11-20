@@ -13,6 +13,8 @@ var with_hint := false
 var time_ms := 0
 ## La pregunta falló al primer intento y volverá al final del nivel.
 var will_return := false
+## Volverá como su reto gemelo: otra variante de la misma ronda (RN-20).
+var twin := false
 ## El guía ofrece una pista para la siguiente pregunta (tras dos errores seguidos).
 var offer_hint := false
 var finished := false

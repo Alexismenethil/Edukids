@@ -7,7 +7,220 @@
   ],
   "items": [
     {
+      "id": "CYT01-L03-04",
+      "round": "r1",
+      "type": "true_false",
+      "prompt": "Estados del agua: ¿verdadero o falso?",
+      "statements": [
+        {
+          "id": "s1",
+          "text": "El hielo y el vapor son la misma sustancia en distinto estado.",
+          "answer": true
+        },
+        {
+          "id": "s2",
+          "text": "Al evaporarse, el agua desaparece para siempre.",
+          "answer": false,
+          "feedback": "El vapor sigue siendo agua: puede condensarse y volver a ser líquido."
+        },
+        {
+          "id": "s3",
+          "text": "Los sólidos tienen forma propia.",
+          "answer": true
+        }
+      ],
+      "feedback": {
+        "correct": "¡Muy bien!",
+        "incorrect": "Recuerda el ciclo del agua: se evapora, se condensa y vuelve a caer."
+      },
+      "metadata": {
+        "competency": "CYT.EXPLICA",
+        "capacity": "Explica el mundo físico basándose en conocimientos sobre los seres vivos, materia y energía, biodiversidad, Tierra y universo",
+        "pisa": {
+          "category": "explain",
+          "process": "explain"
+        },
+        "difficulty": 1,
+        "estimated_seconds": 60
+      }
+    },
+    {
+      "id": "CYT01-L03-04b",
+      "round": "r1",
+      "type": "true_false",
+      "prompt": "En la cocina de la abuela: ¿verdadero o falso?",
+      "statements": [
+        {
+          "id": "s1",
+          "text": "El vapor de la olla es agua en estado gaseoso.",
+          "answer": true
+        },
+        {
+          "id": "s2",
+          "text": "La mantequilla se derrite con el calor: pasa de sólido a líquido.",
+          "answer": true
+        },
+        {
+          "id": "s3",
+          "text": "El hielo se forma cuando el agua se calienta.",
+          "answer": false,
+          "feedback": "El hielo se forma cuando el agua se enfría hasta 0 °C."
+        },
+        {
+          "id": "s4",
+          "text": "Al hervir, el agua pasa de gas a líquido.",
+          "answer": false,
+          "feedback": "Al hervir, pasa de líquido a gas: se evapora."
+        }
+      ],
+      "feedback": {
+        "correct": "¡Muy bien! El calor y el frío cambian el estado de la materia.",
+        "incorrect": "Piensa qué pasa al calentar o al enfriar cada cosa."
+      },
+      "hint": "Calentar derrite y evapora; enfriar condensa y congela.",
+      "metadata": {
+        "competency": "CYT.EXPLICA",
+        "capacity": "Explica el mundo físico basándose en conocimientos sobre los seres vivos, materia y energía, biodiversidad, Tierra y universo",
+        "pisa": {
+          "category": "",
+          "process": "explain"
+        },
+        "difficulty": 1,
+        "estimated_seconds": 60
+      }
+    },
+    {
+      "id": "CYT01-L03-02",
+      "round": "r2",
+      "type": "multiple_choice",
+      "prompt": "¿Qué método usarías para separar el barro del agua en un balde?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Imantación",
+          "feedback": "El imán solo atrae metales como el hierro."
+        },
+        {
+          "id": "b",
+          "text": "Dejar reposar y pasar el agua limpia a otro recipiente (decantación)",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": "Tamizado",
+          "feedback": "El tamiz separa sólidos de distinto tamaño."
+        },
+        {
+          "id": "d",
+          "text": "Disolverlo con más agua",
+          "feedback": "Así solo se obtiene más mezcla."
+        }
+      ],
+      "feedback": {
+        "correct": "¡Correcto! El barro se asienta en el fondo y el agua se pasa con cuidado.",
+        "incorrect": "Piensa qué pasa si dejas el balde quieto un rato."
+      },
+      "hint": "El barro pesa más que el agua.",
+      "metadata": {
+        "competency": "CYT.EXPLICA",
+        "capacity": "Explica el mundo físico basándose en conocimientos sobre los seres vivos, materia y energía, biodiversidad, Tierra y universo",
+        "pisa": {
+          "category": "explain",
+          "process": "explain"
+        },
+        "difficulty": 2,
+        "estimated_seconds": 60
+      }
+    },
+    {
+      "id": "CYT01-L03-02b",
+      "round": "r2",
+      "type": "multiple_choice",
+      "prompt": "¿Qué método usarías para separar la sal disuelta en el agua?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Evaporación",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Tamizado",
+          "feedback": "El tamiz separa sólidos de distinto tamaño."
+        },
+        {
+          "id": "c",
+          "text": "Imantación",
+          "feedback": "La sal no es atraída por el imán."
+        },
+        {
+          "id": "d",
+          "text": "Decantación",
+          "feedback": "La sal disuelta no se asienta en el fondo."
+        }
+      ],
+      "feedback": {
+        "correct": "¡Correcto! Al evaporarse el agua, la sal queda en el recipiente.",
+        "incorrect": "La sal está disuelta: no se ve ni se asienta."
+      },
+      "hint": "¿Qué pasa con el agua de mar en las salineras al sol?",
+      "metadata": {
+        "competency": "CYT.EXPLICA",
+        "capacity": "Explica el mundo físico basándose en conocimientos sobre los seres vivos, materia y energía, biodiversidad, Tierra y universo",
+        "pisa": {
+          "category": "",
+          "process": "explain"
+        },
+        "difficulty": 2,
+        "estimated_seconds": 45
+      }
+    },
+    {
+      "id": "CYT01-L03-02c",
+      "round": "r2",
+      "type": "multiple_choice",
+      "prompt": "¿Qué método usarías para separar clavos de hierro mezclados con arena?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Imantación",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Evaporación",
+          "feedback": "No hay ningún líquido que evaporar."
+        },
+        {
+          "id": "c",
+          "text": "Filtración",
+          "feedback": "La filtración separa sólidos de líquidos."
+        },
+        {
+          "id": "d",
+          "text": "Decantación",
+          "feedback": "No hay un líquido en esta mezcla."
+        }
+      ],
+      "feedback": {
+        "correct": "¡Correcto! El imán atrae los clavos de hierro y deja la arena.",
+        "incorrect": "Piensa en algo que tienen los clavos y no la arena."
+      },
+      "hint": "Los clavos son de hierro.",
+      "metadata": {
+        "competency": "CYT.EXPLICA",
+        "capacity": "Explica el mundo físico basándose en conocimientos sobre los seres vivos, materia y energía, biodiversidad, Tierra y universo",
+        "pisa": {
+          "category": "",
+          "process": "explain"
+        },
+        "difficulty": 2,
+        "estimated_seconds": 45
+      }
+    },
+    {
       "id": "CYT01-L03-01",
+      "round": "r3",
       "type": "classification",
       "prompt": "¿Cambio físico o cambio químico?",
       "groups": [
@@ -69,36 +282,150 @@
       }
     },
     {
-      "id": "CYT01-L03-02",
+      "id": "CYT01-L03-01b",
+      "round": "r3",
+      "type": "classification",
+      "prompt": "¿Cambio físico o cambio químico?",
+      "groups": [
+        {
+          "id": "phys",
+          "label": "Cambio físico"
+        },
+        {
+          "id": "chem",
+          "label": "Cambio químico"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "text": "Cortar papas en trozos",
+          "group": "phys"
+        },
+        {
+          "id": "e2",
+          "text": "Freír un huevo",
+          "group": "chem"
+        },
+        {
+          "id": "e3",
+          "text": "Derretir chancaca",
+          "group": "phys"
+        },
+        {
+          "id": "e4",
+          "text": "Quemar leña en el fogón",
+          "group": "chem"
+        },
+        {
+          "id": "e5",
+          "text": "Disolver azúcar en el té",
+          "group": "phys"
+        },
+        {
+          "id": "e6",
+          "text": "Una manzana cortada se pone marrón",
+          "group": "chem"
+        }
+      ],
+      "feedback": {
+        "correct": "¡Muy bien! En un cambio químico se forma una sustancia nueva; en uno físico, no.",
+        "incorrect": "Pregúntate: ¿se formó una sustancia nueva o sigue siendo la misma?"
+      },
+      "hint": "Si se puede volver atrás, suele ser un cambio físico.",
+      "metadata": {
+        "competency": "CYT.EXPLICA",
+        "capacity": "Explica el mundo físico basándose en conocimientos sobre los seres vivos, materia y energía, biodiversidad, Tierra y universo",
+        "pisa": {
+          "category": "",
+          "process": "explain"
+        },
+        "difficulty": 2,
+        "estimated_seconds": 80
+      }
+    },
+    {
+      "id": "CYT01-L03-05",
+      "round": "r4",
       "type": "multiple_choice",
-      "prompt": "¿Qué método usarías para separar el barro del agua en un balde?",
+      "prompt": "Al frotar las manos rápidamente, se calientan. ¿Qué transformación de energía ocurre?",
       "options": [
         {
           "id": "a",
-          "text": "Imantación",
-          "feedback": "El imán solo atrae metales como el hierro."
+          "text": "De luz a sonido"
         },
         {
           "id": "b",
-          "text": "Dejar reposar y pasar el agua limpia a otro recipiente (decantación)",
+          "text": "De calor a electricidad"
+        },
+        {
+          "id": "c",
+          "text": "De movimiento a calor",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "text": "De sonido a movimiento"
+        }
+      ],
+      "feedback": {
+        "correct": "¡Correcto! La energía del movimiento se transforma en calor por la fricción.",
+        "incorrect": "¿Qué haces con las manos y qué sientes después?"
+      },
+      "hint": "Frotar es moverse con fricción.",
+      "metadata": {
+        "competency": "CYT.EXPLICA",
+        "capacity": "Explica el mundo físico basándose en conocimientos sobre los seres vivos, materia y energía, biodiversidad, Tierra y universo",
+        "pisa": {
+          "category": "explain",
+          "process": "explain"
+        },
+        "difficulty": 2,
+        "estimated_seconds": 60
+      }
+    },
+    {
+      "id": "CYT01-L03-06",
+      "round": "r4",
+      "type": "multi_select",
+      "prompt": "¿Qué materiales dejan pasar la electricidad (son conductores)?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cobre",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Aluminio",
           "correct": true
         },
         {
           "id": "c",
-          "text": "Tamizado",
-          "feedback": "El tamiz separa sólidos de distinto tamaño."
+          "text": "Hierro",
+          "correct": true
         },
         {
           "id": "d",
-          "text": "Disolverlo con más agua",
-          "feedback": "Así solo se obtiene más mezcla."
+          "text": "Madera seca",
+          "feedback": "La madera seca es aislante."
+        },
+        {
+          "id": "e",
+          "text": "Plástico",
+          "feedback": "Por eso los cables se cubren con plástico."
+        },
+        {
+          "id": "f",
+          "text": "Vidrio",
+          "feedback": "El vidrio es aislante."
         }
       ],
       "feedback": {
-        "correct": "¡Correcto! El barro se asienta en el fondo y el agua se pasa con cuidado.",
-        "incorrect": "Piensa qué pasa si dejas el balde quieto un rato."
+        "correct": "¡Así es! Los metales conducen la electricidad.",
+        "incorrect": "Los metales son buenos conductores."
       },
-      "hint": "El barro pesa más que el agua.",
+      "hint": "¿De qué está hecho el interior de un cable?",
       "metadata": {
         "competency": "CYT.EXPLICA",
         "capacity": "Explica el mundo físico basándose en conocimientos sobre los seres vivos, materia y energía, biodiversidad, Tierra y universo",
@@ -112,6 +439,7 @@
     },
     {
       "id": "CYT01-L03-03",
+      "round": "r5",
       "type": "matching",
       "prompt": "Une cada mezcla con el método para separarla.",
       "left": [
@@ -189,131 +517,82 @@
       }
     },
     {
-      "id": "CYT01-L03-04",
-      "type": "true_false",
-      "prompt": "Estados del agua: ¿verdadero o falso?",
-      "statements": [
+      "id": "CYT01-L03-03b",
+      "round": "r5",
+      "type": "matching",
+      "prompt": "Une cada mezcla con el método para separarla.",
+      "left": [
         {
-          "id": "s1",
-          "text": "El hielo y el vapor son la misma sustancia en distinto estado.",
-          "answer": true
+          "id": "m1",
+          "text": "Piedras con harina"
         },
         {
-          "id": "s2",
-          "text": "Al evaporarse, el agua desaparece para siempre.",
-          "answer": false,
-          "feedback": "El vapor sigue siendo agua: puede condensarse y volver a ser líquido."
+          "id": "m2",
+          "text": "Limaduras de hierro con aserrín"
         },
         {
-          "id": "s3",
-          "text": "Los sólidos tienen forma propia.",
-          "answer": true
+          "id": "m3",
+          "text": "Agua de mar"
+        },
+        {
+          "id": "m4",
+          "text": "Agua con arena"
         }
       ],
+      "right": [
+        {
+          "id": "t2",
+          "text": "Imantación"
+        },
+        {
+          "id": "t3",
+          "text": "Evaporación"
+        },
+        {
+          "id": "t4",
+          "text": "Filtración"
+        },
+        {
+          "id": "t5",
+          "text": "Cocción"
+        },
+        {
+          "id": "t1",
+          "text": "Tamizado"
+        }
+      ],
+      "pairs": [
+        [
+          "m1",
+          "t1"
+        ],
+        [
+          "m2",
+          "t2"
+        ],
+        [
+          "m3",
+          "t3"
+        ],
+        [
+          "m4",
+          "t4"
+        ]
+      ],
       "feedback": {
-        "correct": "¡Muy bien!",
-        "incorrect": "Recuerda el ciclo del agua: se evapora, se condensa y vuelve a caer."
+        "correct": "¡Excelente! Cada método aprovecha una diferencia entre los componentes.",
+        "incorrect": "Busca qué diferencia hay: tamaño, magnetismo, o si se disuelve."
       },
+      "hint": "La sal del agua de mar queda al evaporarse el agua.",
       "metadata": {
         "competency": "CYT.EXPLICA",
         "capacity": "Explica el mundo físico basándose en conocimientos sobre los seres vivos, materia y energía, biodiversidad, Tierra y universo",
         "pisa": {
-          "category": "explain",
+          "category": "",
           "process": "explain"
         },
-        "difficulty": 1,
-        "estimated_seconds": 60
-      }
-    },
-    {
-      "id": "CYT01-L03-05",
-      "type": "multiple_choice",
-      "prompt": "Al frotar las manos rápidamente, se calientan. ¿Qué transformación de energía ocurre?",
-      "options": [
-        {
-          "id": "a",
-          "text": "De luz a sonido"
-        },
-        {
-          "id": "b",
-          "text": "De calor a electricidad"
-        },
-        {
-          "id": "c",
-          "text": "De movimiento a calor",
-          "correct": true
-        },
-        {
-          "id": "d",
-          "text": "De sonido a movimiento"
-        }
-      ],
-      "feedback": {
-        "correct": "¡Correcto! La energía del movimiento se transforma en calor por la fricción.",
-        "incorrect": "¿Qué haces con las manos y qué sientes después?"
-      },
-      "hint": "Frotar es moverse con fricción.",
-      "metadata": {
-        "competency": "CYT.EXPLICA",
-        "capacity": "Explica el mundo físico basándose en conocimientos sobre los seres vivos, materia y energía, biodiversidad, Tierra y universo",
-        "pisa": {
-          "category": "explain",
-          "process": "explain"
-        },
-        "difficulty": 2,
-        "estimated_seconds": 60
-      }
-    },
-    {
-      "id": "CYT01-L03-06",
-      "type": "multi_select",
-      "prompt": "¿Qué materiales dejan pasar la electricidad (son conductores)?",
-      "options": [
-        {
-          "id": "a",
-          "text": "Cobre",
-          "correct": true
-        },
-        {
-          "id": "b",
-          "text": "Aluminio",
-          "correct": true
-        },
-        {
-          "id": "c",
-          "text": "Hierro",
-          "correct": true
-        },
-        {
-          "id": "d",
-          "text": "Madera seca",
-          "feedback": "La madera seca es aislante."
-        },
-        {
-          "id": "e",
-          "text": "Plástico",
-          "feedback": "Por eso los cables se cubren con plástico."
-        },
-        {
-          "id": "f",
-          "text": "Vidrio",
-          "feedback": "El vidrio es aislante."
-        }
-      ],
-      "feedback": {
-        "correct": "¡Así es! Los metales conducen la electricidad.",
-        "incorrect": "Los metales son buenos conductores."
-      },
-      "hint": "¿De qué está hecho el interior de un cable?",
-      "metadata": {
-        "competency": "CYT.EXPLICA",
-        "capacity": "Explica el mundo físico basándose en conocimientos sobre los seres vivos, materia y energía, biodiversidad, Tierra y universo",
-        "pisa": {
-          "category": "explain",
-          "process": "explain"
-        },
-        "difficulty": 2,
-        "estimated_seconds": 60
+        "difficulty": 3,
+        "estimated_seconds": 90
       }
     }
   ]

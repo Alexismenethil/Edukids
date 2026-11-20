@@ -27,6 +27,7 @@ func execute(section_id: String) -> Array[PackageRowResponse]:
 		row.stop = package.stop
 		row.version = package.version
 		row.bundled = package.bundled
+		row.replaces_bundled = package.replaces_bundled
 		row.level_count = package.levels.size()
 		row.has_final = package.final_level() != null
 		row.enabled = access["enabled"]

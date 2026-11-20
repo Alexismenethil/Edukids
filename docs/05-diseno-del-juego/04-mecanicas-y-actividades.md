@@ -59,6 +59,29 @@ Todas las mecánicas de práctica comparten una sola regla del dominio (RN-13 y 
 - **Cómo funciona:** las preguntas aparecen en tarjetas grandes; en la práctica, Atoq se asoma por un costado según el medidor.
 - **Ideal para:** unidades de lectura, ítems con imágenes grandes y el desafío final.
 
+## Sorteo de retos y respuestas en el mundo
+
+Para que ningún nivel sea igual a otro ni se haga largo:
+
+- **Banco de retos (RN-20).** Un nivel de práctica tiene 5 rondas, de lo fácil a lo difícil. Cada ronda
+  trae variantes del mismo reto y en cada intento se sortea una: la primera pregunta cambia de una vez
+  a otra y dos compañeros reciben retos distintos. La revancha prefiere retos que no tocaron antes.
+- **¡Sorteo de retos!** Al empezar, una carta por ronda se voltea y muestra el sello andino que tocó
+  (Inti, Killa, Chakana, Tika, Chaska o Sara), para comparar con el compañero. Cada pregunta llega
+  volteándose como una carta, con su sello estampado en la esquina.
+- **Reto gemelo.** Una pregunta fallada vuelve al final como otra variante de su ronda: se aplica la
+  explicación a un caso nuevo, no se repite la misma respuesta.
+- **Responder en el mundo.** Las preguntas de opción única con opciones cortas se responden tocando
+  objetos de la mecánica: nudos que cuelgan sobre el camino (el avatar salta a atraparlos y el nudo
+  vuelve al quipu), frutas sobre nenúfares (Coco se come la elegida; si no era, se hunde) o tablas
+  que flotan sobre el cañón (la correcta vuela a su lugar en el puente; la otra se parte). La
+  pregunta queda en un cartel arriba, con su pista.
+- **Ritmo.** Tras un acierto, la explicación se cierra sola en unos segundos (una barra muestra
+  cuánto falta); tras un error, espera a que el estudiante toque «Seguir».
+- **Festejo.** Al completar un nivel llega la **lluvia de nudos**: durante 6 segundos caen nudos y se
+  atrapan tocándolos (los dorados valen 3). Los resultados muestran una **medalla chakana en 3D**, de
+  oro, plata o bronce según las estrellas. Ni la lluvia ni la medalla cambian la calificación.
+
 ## Desafío final
 
 - Usa la mecánica clásica **sin medidor, sin vidas y sin game over** (RN-10).
@@ -88,7 +111,7 @@ Los tipos de ítem están definidos en [tipos de ítems y calificación](../06-c
 ## Retroalimentación y pistas
 
 - Cada respuesta tiene una reacción inmediata: animación del avatar, del guía y de Atoq, sonido y un mensaje de una o dos líneas.
-- Si la respuesta es incorrecta, el guía explica por qué y la pregunta vuelve una vez al final del nivel (RF-29).
+- Si la respuesta es incorrecta, el guía explica por qué y la pregunta vuelve una vez al final del nivel (RF-29), como su reto gemelo si la ronda tiene otras variantes (RN-20).
 - El botón de pista está siempre visible; usar una pista no quita vidas, pero esa pregunta deja de contar como acierto válido para las estrellas (RN-11).
 - Tras dos errores seguidos, el guía ofrece una pista sin que el estudiante la pida (RF-26).
 

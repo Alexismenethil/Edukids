@@ -12,5 +12,9 @@ var edit_label := ""
 var story_label := ""
 var exit_label := ""
 var stops: Array[StopPinViewModel] = []
+## La pizarra «Retos de tu profe»: null si el docente no habilitó retos para la sección (RN-15).
+var challenges: StopPinViewModel
+var challenge_count := 0
+var challenge_label := ""
 ## Parada donde está el avatar.
 var current := 0

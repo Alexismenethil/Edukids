@@ -146,34 +146,51 @@ Tablas adicionales: `teacher` (nombre, `pin_hash`, `pin_salt`, intentos fallidos
 
 ## Nube (PostgreSQL)
 
-La nube **no tiene tablas de estudiantes, intentos ni calificaciones** (RN-08).
+La nube **no tiene tablas de estudiantes, intentos ni calificaciones** (RN-08). El esquema está en `backend/prisma/schema.prisma`.
 
 ```mermaid
 erDiagram
+    TEACHER_ACCOUNT ||--o{ TEACHER_SESSION : "inicia"
     TEACHER_ACCOUNT ||--o{ CHALLENGE : "crea"
     CHALLENGE ||--|{ CHALLENGE_ITEM : "contiene"
     CHALLENGE ||--o{ PACKAGE : "se publica como"
     TEACHER_ACCOUNT {
         uuid id PK
-        text email
+        text email UK
         text name
         text institution_name
+        int grade
         text password_hash
-        text teacher_code
-        text role
-        text status
-        timestamp created_at
+        text teacher_code UK
+        enum role
+        enum status
+        int failed_logins
+        timestamptz locked_until
+        timestamptz created_at
+    }
+    TEACHER_SESSION {
+        text token_hash PK
+        uuid teacher_id FK
+        timestamptz created_at
+        timestamptz last_seen_at
+        timestamptz expires_at
     }
     CHALLENGE {
         uuid id PK
         uuid teacher_id FK
+        int number
         text title
         text area
         text chapter
         text mechanic
-        text status
+        jsonb guide_intro
+        jsonb competencies
+        enum status
         text current_version
-        timestamp updated_at
+        jsonb published_content
+        timestamptz published_at
+        timestamptz created_at
+        timestamptz updated_at
     }
     CHALLENGE_ITEM {
         uuid id PK
@@ -184,27 +201,41 @@ erDiagram
     }
     PACKAGE {
         uuid id PK
-        text kind
+        text package_id
+        enum kind
+        text title
         text area
         int grade
         int number
         text chapter
-        text title
+        text stop
         text version
-        bigint size_bytes
+        int size_bytes
         text sha256
         text storage_key
         text teacher_code
         text format_version
         text min_app_version
-        text status
-        timestamp published_at
+        enum status
+        timestamptz published_at
+        uuid challenge_id FK
+        uuid published_by
     }
 ```
 
 | Columna | Valores |
 | --- | --- |
-| `teacher_account.role` | `teacher`, `editor` |
+| `teacher_account.role` | `teacher`, `editor` (publica los módulos oficiales) |
+| `teacher_account.status` | `active`, `disabled` |
 | `challenge.status` | `draft`, `published`, `archived` |
 | `package.kind` | `module` (oficial, sin `teacher_code`), `challenge` (con `teacher_code`) |
 | `package.status` | `published`, `withdrawn` |
+
+### Reglas de la nube
+
+- `teacher_account.password_hash` es Argon2id. Tras 5 contraseñas equivocadas, `locked_until` bloquea el ingreso 15 minutos.
+- `teacher_session` guarda solo el SHA-256 del token de la cookie. La sesión vence a las 2 horas sin uso y nunca dura más de 12 horas.
+- `challenge.number` es el número del reto de cada docente (`chl-<código>-<número>`), único por docente. Las preguntas están en `challenge_item.content` con la forma del archivo de nivel, y se reemplazan enteras al guardar.
+- `challenge.published_content` es el contenido de la última publicación: con él se decide la versión siguiente (PATCH, MINOR o MAJOR).
+- `package` guarda todas las versiones, única por (`package_id`, `version`). El catálogo muestra la última versión publicada de cada paquete. Archivar un reto retira sus versiones (`withdrawn`), y las tablets que ya lo tienen lo conservan.
+- `package.storage_key` es `<package_id>/<package_id>-<versión>.zip` en el almacenamiento de paquetes.

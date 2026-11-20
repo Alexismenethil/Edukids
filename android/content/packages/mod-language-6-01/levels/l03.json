@@ -8,6 +8,7 @@
   "items": [
     {
       "id": "COM01-L03-U1",
+      "round": "lectura",
       "type": "reading_unit",
       "prompt": "Lee la historia y responde.",
       "stimulus": {
@@ -64,6 +65,48 @@
           }
         },
         {
+          "id": "COM01-L03-04",
+          "type": "multiple_choice",
+          "prompt": "En el texto, «modelaba» significa…",
+          "options": [
+            {
+              "id": "a",
+              "text": "pintaba con colores",
+              "feedback": "Pintar es otra acción."
+            },
+            {
+              "id": "b",
+              "text": "vendía en la feria",
+              "feedback": "No habla de vender."
+            },
+            {
+              "id": "c",
+              "text": "daba forma con las manos",
+              "correct": true
+            },
+            {
+              "id": "d",
+              "text": "rompía en pedazos",
+              "feedback": "Es lo contrario de lo que hacía."
+            }
+          ],
+          "feedback": {
+            "correct": "¡Exacto! Modelar es dar forma a una masa.",
+            "incorrect": "Lee la oración completa: ¿qué hacía con la masa?"
+          },
+          "hint": "Piensa en lo que se hace con la plastilina.",
+          "metadata": {
+            "competency": "COM.LEE",
+            "capacity": "Lee diversos tipos de textos escritos en su lengua materna",
+            "pisa": {
+              "category": "",
+              "process": "understand"
+            },
+            "difficulty": 2,
+            "estimated_seconds": 50
+          }
+        },
+        {
           "id": "COM01-L03-02",
           "type": "multiple_choice",
           "prompt": "¿Por qué don Ignacio dijo «Ahora sí eres retablista» aunque Killa no ganó?",
@@ -104,7 +147,25 @@
             "difficulty": 3,
             "estimated_seconds": 80
           }
-        },
+        }
+      ]
+    },
+    {
+      "id": "COM01-L03-U2",
+      "round": "lectura",
+      "type": "reading_unit",
+      "prompt": "Lee la historia y responde.",
+      "stimulus": {
+        "type": "text",
+        "title": "La caja que contaba historias",
+        "content": [
+          "En su taller de Huamanga, don Ignacio preparaba una masa de papa sancochada y yeso. Con ella modelaba figuras tan pequeñas como un dedo: músicos, pastores y vendedoras de la feria. Su nieta Killa lo observaba en silencio.",
+          "—Abuelo, ¿por qué tus retablos tienen dos pisos? —preguntó un día. —Porque cuentan dos partes de una historia —respondió él—. Arriba pongo lo que la gente celebra; abajo, lo que trabaja. Así, quien abre las puertas entiende cómo vive un pueblo.",
+          "Ese año, la escuela organizó un concurso: cada estudiante debía contar la historia de su familia con un objeto. Killa no sabía modelar como su abuelo, pero recordó sus palabras. Pidió una caja de zapatos, la pintó de colores y dividió el interior con un cartón.",
+          "Arriba colocó a su familia bailando en la fiesta del pueblo; abajo, a su madre tejiendo y a su padre cosechando papa. No ganó el primer puesto, pero don Ignacio abrió la caja con cuidado, sonrió y dijo: «Ahora sí eres retablista»."
+        ]
+      },
+      "items": [
         {
           "id": "COM01-L03-03",
           "type": "classification",
@@ -158,36 +219,36 @@
           }
         },
         {
-          "id": "COM01-L03-04",
+          "id": "COM01-L03-08",
           "type": "multiple_choice",
-          "prompt": "En el texto, «modelaba» significa…",
+          "prompt": "En el texto, «observaba» significa…",
           "options": [
             {
               "id": "a",
-              "text": "pintaba con colores",
-              "feedback": "Pintar es otra acción."
-            },
-            {
-              "id": "b",
-              "text": "vendía en la feria",
-              "feedback": "No habla de vender."
-            },
-            {
-              "id": "c",
-              "text": "daba forma con las manos",
+              "text": "miraba con atención",
               "correct": true
             },
             {
+              "id": "b",
+              "text": "hablaba sin parar",
+              "feedback": "Dice que lo hacía «en silencio»."
+            },
+            {
+              "id": "c",
+              "text": "dormía tranquila",
+              "feedback": "Estaba despierta, junto a su abuelo."
+            },
+            {
               "id": "d",
-              "text": "rompía en pedazos",
-              "feedback": "Es lo contrario de lo que hacía."
+              "text": "ayudaba a pintar",
+              "feedback": "No dice que pintara."
             }
           ],
           "feedback": {
-            "correct": "¡Exacto! Modelar es dar forma a una masa.",
-            "incorrect": "Lee la oración completa: ¿qué hacía con la masa?"
+            "correct": "¡Exacto! Observar es mirar con atención.",
+            "incorrect": "Lee la oración completa: Killa estaba junto a su abuelo, en silencio."
           },
-          "hint": "Piensa en lo que se hace con la plastilina.",
+          "hint": "¿Qué hace alguien que aprende mirando?",
           "metadata": {
             "competency": "COM.LEE",
             "capacity": "Lee diversos tipos de textos escritos en su lengua materna",
@@ -245,6 +306,7 @@
     },
     {
       "id": "COM01-L03-06",
+      "round": "r2",
       "type": "ordering",
       "prompt": "Ordena los hechos de la historia.",
       "elements": [
@@ -288,7 +350,53 @@
       }
     },
     {
+      "id": "COM01-L03-06b",
+      "round": "r2",
+      "type": "ordering",
+      "prompt": "Ordena los hechos de la historia.",
+      "elements": [
+        {
+          "id": "h3",
+          "text": "Killa pinta una caja de zapatos."
+        },
+        {
+          "id": "h1",
+          "text": "Don Ignacio modela figuras pequeñas."
+        },
+        {
+          "id": "h4",
+          "text": "Killa coloca a su familia bailando en la fiesta."
+        },
+        {
+          "id": "h2",
+          "text": "Don Ignacio explica qué va en cada piso."
+        }
+      ],
+      "correct_order": [
+        "h1",
+        "h2",
+        "h3",
+        "h4"
+      ],
+      "feedback": {
+        "correct": "¡Muy bien! Así ocurrieron los hechos.",
+        "incorrect": "Busca qué pasó primero, qué después y cómo terminó."
+      },
+      "hint": "Killa arma su caja después de escuchar a su abuelo.",
+      "metadata": {
+        "competency": "COM.LEE",
+        "capacity": "Lee diversos tipos de textos escritos en su lengua materna",
+        "pisa": {
+          "category": "",
+          "process": "locate"
+        },
+        "difficulty": 2,
+        "estimated_seconds": 60
+      }
+    },
+    {
       "id": "COM01-L03-07",
+      "round": "r3",
       "type": "true_false",
       "prompt": "Según la historia, ¿verdadero o falso?",
       "statements": [
@@ -314,6 +422,45 @@
         "incorrect": "Vuelve al texto y busca cada dato."
       },
       "hint": "Relee el tercer y el cuarto párrafo.",
+      "metadata": {
+        "competency": "COM.LEE",
+        "capacity": "Lee diversos tipos de textos escritos en su lengua materna",
+        "pisa": {
+          "category": "",
+          "process": "locate"
+        },
+        "difficulty": 1,
+        "estimated_seconds": 50
+      }
+    },
+    {
+      "id": "COM01-L03-07b",
+      "round": "r3",
+      "type": "true_false",
+      "prompt": "Según la historia, ¿verdadero o falso?",
+      "statements": [
+        {
+          "id": "s1",
+          "text": "Las figuras de don Ignacio eran tan pequeñas como un dedo.",
+          "answer": true
+        },
+        {
+          "id": "s2",
+          "text": "Killa modelaba mejor que su abuelo.",
+          "answer": false,
+          "feedback": "El texto dice que no sabía modelar como él."
+        },
+        {
+          "id": "s3",
+          "text": "En la parte de abajo, Killa puso a su padre cosechando papa.",
+          "answer": true
+        }
+      ],
+      "feedback": {
+        "correct": "¡Leíste con atención!",
+        "incorrect": "Vuelve al texto y busca cada dato."
+      },
+      "hint": "Relee el primer y el último párrafo.",
       "metadata": {
         "competency": "COM.LEE",
         "capacity": "Lee diversos tipos de textos escritos en su lengua materna",

@@ -6,6 +6,8 @@ extends RefCounted
 const SIERRA := &"sierra"
 const SELVA := &"selva"
 const COSTA := &"costa"
+## Parada especial del mapa con los retos del docente (paquetes `challenge` del capítulo).
+const CHALLENGES := "retos"
 
 const STOPS := {
 	SIERRA: ["huamanga", "quinua", "pampa-galeras", "vilcashuaman"],

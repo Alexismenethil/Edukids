@@ -8,20 +8,28 @@
   "number": 0,
   "chapter": "sierra",
   "stop": "huamanga",
-  "version": "1.0.0",
-  "min_app_version": "0.1.0",
-  "author": { "type": "official" },
+  "version": "1.1.0",
+  "min_app_version": "0.3.0",
+  "author": {
+    "type": "official"
+  },
   "created_at": "2026-11-07T00:00:00Z",
-  "competencies": ["CYT.EXPLICA", "CYT.INDAGA"],
+  "competencies": [
+    "CYT.EXPLICA",
+    "CYT.INDAGA"
+  ],
   "levels": [
     {
       "id": "L01",
-      "kind": "regular",
-      "mechanic": "classic",
+      "kind": "short",
+      "mechanic": "chase",
       "file": "levels/l01.json",
-      "estimated_minutes": 10,
+      "estimated_minutes": 6,
       "lives": 3,
-      "danger": { "start": 2, "max": 4 }
+      "danger": {
+        "start": 2,
+        "max": 4
+      }
     }
   ]
 }

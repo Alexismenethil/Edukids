@@ -1,0 +1,74 @@
+name: API y panel (TypeScript)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "shared/**"
+      - "backend/**"
+      - "web/**"
+      - "package.json"
+      - "pnpm-lock.yaml"
+      - "pnpm-workspace.yaml"
+      - "eslint.config.js"
+      - "tsconfig.base.json"
+      - "android/content/packages/**"
+      - ".github/workflows/web.yml"
+  pull_request:
+    paths:
+      - "shared/**"
+      - "backend/**"
+      - "web/**"
+      - "package.json"
+      - "pnpm-lock.yaml"
+      - "pnpm-workspace.yaml"
+      - "eslint.config.js"
+      - "tsconfig.base.json"
+      - "android/content/packages/**"
+      - ".github/workflows/web.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: web-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verificar:
+    name: Capas, tipos, pruebas y compilación
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: edukids
+          POSTGRES_PASSWORD: edukids
+          POSTGRES_DB: edukids_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U edukids"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql://edukids:edukids@localhost:5432/edukids_test
+      TEST_DATABASE_URL: postgresql://edukids:edukids@localhost:5432/edukids_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - name: Instalar dependencias
+        run: pnpm install --frozen-lockfile
+      - name: Regla de dependencias y estilo (ESLint)
+        run: pnpm lint
+      - name: Tipos
+        run: pnpm typecheck
+      - name: Migraciones de la base de prueba
+        run: pnpm --filter @edukids/backend db:deploy
+      - name: Pruebas (reglas comunes, API con PostgreSQL y panel)
+        run: pnpm test
+      - name: Compilar el panel
+        run: pnpm build

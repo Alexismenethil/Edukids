@@ -23,6 +23,9 @@ var danger_max := 4
 var progress: Array[StringName] = []
 ## Capítulo del nivel: las mecánicas que corren usan el mundo de su región (WorldSets).
 var region: StringName = &"sierra"
+## Responder en el mundo: la próxima reacción ya tiene su objeto (el que tocó el estudiante), así
+## la mecánica no lanza otra fruta ni deja caer otra tabla. Se apaga solo después de reaccionar.
+var world_prop := false
 
 
 func configure(intro: LevelIntroViewModel) -> void:
@@ -76,6 +79,36 @@ func journey_light() -> Color:
 
 ## Se acabaron las vidas. Emite payoff_finished al terminar.
 @abstract func play_game_over() -> void
+
+
+# --- Responder en el mundo -----------------------------------------------------------------------
+
+## Objeto con el que la mecánica muestra las opciones (ver WorldChoices).
+func choice_kind() -> StringName:
+	return WorldChoices.KNOT
+
+
+## Centros de los objetos de las opciones en la pantalla, con el encuadre de acción.
+func choice_spots(count: int) -> Array[Vector2]:
+	var view := size if size.x > 64.0 else Vector2(1280, 800)
+	var spots: Array[Vector2] = []
+	for i in count:
+		spots.append(Vector2(view.x * (0.54 + (i - (count - 1) * 0.5) * 0.2), view.y * 0.45))
+	return spots
+
+
+## Adónde vuela el objeto correcto (en la pantalla) y cuánto tarda en llegar.
+func choice_target(_feedback: FeedbackViewModel) -> Vector2:
+	return size * 0.5
+
+
+func choice_flight() -> float:
+	return 0.5
+
+
+## Un punto de un nodo del mundo, en las coordenadas de esta escena (las de la pantalla).
+func view_point(node: Node2D, local: Vector2) -> Vector2:
+	return get_global_transform_with_canvas().affine_inverse() * (node.get_global_transform_with_canvas() * local)
 
 
 ## Qué tan lejos está el peligro: 0 encima, 1 lo más lejos posible.

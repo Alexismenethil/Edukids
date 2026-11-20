@@ -132,9 +132,15 @@ Quien todavía no creó su personaje aparece como una silueta celeste con un sig
 | Música del mapa y de los menús | Tema principal tranquilo |
 | Música del desafío final | Tema concentrado y sin percusión intensa |
 
-**Efectos de sonido:** acierto, error suave, estrella, vida perdida, game over cómico, victoria, botón, cambio de página, pasos, salto, risa instrumental de Atoq, cuerda del quipu y pausa activa.
+**Música en uso (versión 0.3.0).** Pistas reales de Firage con licencia CC BY 4.0, un tema por momento:
+portada («Dawn of a Brave New World»), mapa («Wanderer»), paradas («Village of the Fox Mother»),
+persecución («Expedition»), puente («Be Strong, Be Brave»), laguna de Coco («By the Riverside»), desafío
+final («The Friendly Kamu Tribe») y cortos («Through the Llama Passage»). Se unen con fundidos y se
+igualan en volumen. La lista y las fuentes están en `android/assets/audio/music/CREDITOS.md`.
 
-- Formato OGG Vorbis; música en bucles de 1 a 2 minutos; efectos en mono.
+**Efectos de sonido:** acierto, error suave, estrella, vida perdida, game over cómico, victoria, botón, cambio de página, pasos, salto, risa instrumental de Atoq, cuerda del quipu y pausa activa. En la versión 0.3.0 son grabaciones reales de los paquetes CC0 de Kenney (cuerdas pizzicato, tambores metálicos, madera, papel, tela y fichas de barro) y algunos efectos originales.
+
+- Formato OGG Vorbis o MP3 para la música (bucles completos); efectos en mono.
 - Volumen de música y de efectos ajustable por separado (RF-36).
 - La música baja de volumen mientras el estudiante lee.
 

@@ -1,0 +1,39 @@
+{
+  "name": "@edukids/backend",
+  "version": "0.1.0",
+  "private": true,
+  "description": "API de contenidos de EduKids: catálogo público, cuentas docentes, retos y paquetes",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch --env-file-if-exists=.env src/main/server.ts",
+    "start": "tsx src/main/server.ts",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json",
+    "db:generate": "prisma generate",
+    "db:migrate": "prisma migrate dev",
+    "db:deploy": "prisma migrate deploy",
+    "demo:seed": "tsx --env-file-if-exists=.env scripts/demo-seed.ts",
+    "account:role": "tsx --env-file-if-exists=.env scripts/set-role.ts",
+    "postinstall": "prisma generate"
+  },
+  "dependencies": {
+    "@edukids/shared": "workspace:*",
+    "@fastify/cookie": "^11.1.5",
+    "@fastify/rate-limit": "^11.2.2",
+    "@fastify/static": "^10.1.11",
+    "@node-rs/argon2": "^2.2.2",
+    "@prisma/adapter-pg": "7.10.1",
+    "@prisma/client": "7.10.1",
+    "fastify": "^5.12.8",
+    "fflate": "^0.8.3",
+    "pg": "^8.23.1",
+    "prisma": "7.10.1",
+    "tsx": "^4.23.15",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "@types/pg": "^8.15.6",
+    "vitest": "^4.1.12"
+  }
+}

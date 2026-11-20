@@ -37,6 +37,14 @@ func save_setup(institution: Institution, sections: Array[Section], teacher: Tea
 	return save_teacher(teacher)
 
 
+func save_teacher_code(teacher_code: String) -> Result:
+	if _institution == null:
+		return Result.fail(&"institution_missing", "La tablet todavía no está configurada.")
+	_institution = Institution.new(_institution.id, _institution.name, _institution.modular_code,
+		_institution.grade, _institution.school_year, teacher_code)
+	return Result.ok()
+
+
 func save_teacher(teacher: Teacher) -> Result:
 	_teacher = Teacher.new(teacher.id, teacher.name, teacher.credential, teacher.lockout)
 	return Result.ok()

@@ -30,6 +30,14 @@ var guide: StringName = &"quwi"
 var guide_name := "Quwi"
 ## Aspecto del personaje del estudiante, para la escena de la mecánica.
 var look: AvatarLookViewModel
+## Sorteo de retos (RN-20): un sello por ronda, en orden, y sus nombres. Vacío si el nivel no
+## tiene banco de retos o si se continúa un intento.
+var seals: Array[StringName] = []
+var seal_names: Array[String] = []
+var draw_title := ""
+var draw_line := ""
+var draw_detail := ""
+var draw_tap := ""
 var exit_detail := ""
 var exit_confirm := ""
 var exit_cancel := ""

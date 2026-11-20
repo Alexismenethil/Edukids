@@ -1,0 +1,148 @@
+// Base de datos de la nube de EduKids (docs/03-diseno-de-software/modelo-de-datos.md).
+//
+// Regla RN-08: aquí no hay estudiantes, intentos ni calificaciones. Solo cuentas docentes, sus
+// sesiones del panel, los retos que escriben y el catálogo de paquetes publicados.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum TeacherRole {
+  teacher
+  editor
+}
+
+enum AccountStatus {
+  active
+  disabled
+}
+
+enum ChallengeStatus {
+  draft
+  published
+  archived
+}
+
+enum PackageKind {
+  module
+  challenge
+}
+
+enum PackageStatus {
+  published
+  withdrawn
+}
+
+/// Cuenta del panel docente (RF-02). El rol «editor» publica los módulos oficiales (RF-44).
+model TeacherAccount {
+  id              String         @id @db.Uuid
+  email           String         @unique
+  name            String
+  institutionName String         @map("institution_name")
+  /// Grado que enseña: el catálogo de la tablet filtra por grado.
+  grade           Int            @default(6)
+  /// Argon2id (RNF-08).
+  passwordHash    String         @map("password_hash")
+  /// Código público de 6 caracteres que se escribe en la tablet (ADR-012).
+  teacherCode     String         @unique @map("teacher_code")
+  role            TeacherRole    @default(teacher)
+  status          AccountStatus  @default(active)
+  failedLogins    Int            @default(0) @map("failed_logins")
+  lockedUntil     DateTime?      @map("locked_until") @db.Timestamptz(3)
+  createdAt       DateTime       @map("created_at") @db.Timestamptz(3)
+  challenges      Challenge[]
+  sessions        TeacherSession[]
+
+  @@map("teacher_account")
+}
+
+/// Sesión del panel: solo se guarda el SHA-256 del token, con vida corta (RNF-08).
+model TeacherSession {
+  tokenHash  String         @id @map("token_hash")
+  teacherId  String         @map("teacher_id") @db.Uuid
+  createdAt  DateTime       @map("created_at") @db.Timestamptz(3)
+  lastSeenAt DateTime       @map("last_seen_at") @db.Timestamptz(3)
+  expiresAt  DateTime       @map("expires_at") @db.Timestamptz(3)
+  teacher    TeacherAccount @relation(fields: [teacherId], references: [id], onDelete: Cascade)
+
+  @@index([teacherId])
+  @@map("teacher_session")
+}
+
+/// Reto de un docente (RF-39). Cada publicación genera un paquete versionado (RF-41).
+model Challenge {
+  id               String          @id @db.Uuid
+  teacherId        String          @map("teacher_id") @db.Uuid
+  /// Número del reto del docente: chl-<código>-<número>.
+  number           Int
+  title            String
+  area             String
+  chapter          String
+  mechanic         String
+  guideIntro       Json            @map("guide_intro")
+  competencies     Json
+  status           ChallengeStatus @default(draft)
+  /// Última versión publicada.
+  currentVersion   String?         @map("current_version")
+  /// Contenido de la última publicación, para decidir la versión siguiente.
+  publishedContent Json?           @map("published_content")
+  publishedAt      DateTime?       @map("published_at") @db.Timestamptz(3)
+  createdAt        DateTime        @map("created_at") @db.Timestamptz(3)
+  updatedAt        DateTime        @map("updated_at") @db.Timestamptz(3)
+  teacher          TeacherAccount  @relation(fields: [teacherId], references: [id], onDelete: Cascade)
+  items            ChallengeItem[]
+  packages         Package[]
+
+  @@unique([teacherId, number])
+  @@index([teacherId, status])
+  @@map("challenge")
+}
+
+/// Pregunta de un reto, con la misma forma del archivo de nivel del paquete.
+model ChallengeItem {
+  id          String    @id @db.Uuid
+  challengeId String    @map("challenge_id") @db.Uuid
+  position    Int
+  type        String
+  content     Json
+  challenge   Challenge @relation(fields: [challengeId], references: [id], onDelete: Cascade)
+
+  @@unique([challengeId, position])
+  @@map("challenge_item")
+}
+
+/// Paquete publicado en el catálogo: módulo oficial o reto (formato v1). Se conservan todas las
+/// versiones; el catálogo muestra la última (RF-44).
+model Package {
+  id            String        @id @db.Uuid
+  /// Identificador del paquete sin versión: mod-math-6-01 o chl-K7M3QX-0007.
+  packageId     String        @map("package_id")
+  kind          PackageKind
+  title         String
+  area          String
+  grade         Int
+  number        Int?
+  chapter       String
+  stop          String?
+  version       String
+  sizeBytes     Int           @map("size_bytes")
+  sha256        String
+  storageKey    String        @map("storage_key")
+  teacherCode   String?       @map("teacher_code")
+  formatVersion String        @map("format_version")
+  minAppVersion String        @map("min_app_version")
+  status        PackageStatus @default(published)
+  publishedAt   DateTime      @map("published_at") @db.Timestamptz(3)
+  challengeId   String?       @map("challenge_id") @db.Uuid
+  publishedBy   String?       @map("published_by") @db.Uuid
+  challenge     Challenge?    @relation(fields: [challengeId], references: [id], onDelete: SetNull)
+
+  @@unique([packageId, version])
+  @@index([grade, status])
+  @@index([teacherCode, status])
+  @@map("package")
+}

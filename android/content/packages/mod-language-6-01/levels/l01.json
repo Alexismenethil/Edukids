@@ -7,7 +7,180 @@
   ],
   "items": [
     {
+      "id": "COM01-L01-02",
+      "round": "r1",
+      "type": "multiple_choice",
+      "prompt": "¿En qué oración la palabra destacada está bien escrita?",
+      "options": [
+        {
+          "id": "a",
+          "text": "«Tú cuaderno está sobre la mesa.»",
+          "feedback": "«Tu» sin tilde es posesivo: tu cuaderno."
+        },
+        {
+          "id": "b",
+          "text": "«Quiero mas chicha morada.»",
+          "feedback": "«Más» indica cantidad y lleva tilde."
+        },
+        {
+          "id": "c",
+          "text": "«Él trajo el quipu de su abuela.»",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "text": "«Se que vendrás mañana.»",
+          "feedback": "«Sé» del verbo saber lleva tilde."
+        }
+      ],
+      "feedback": {
+        "correct": "¡Correcto! «Él» es pronombre personal y lleva tilde diacrítica.",
+        "incorrect": "La tilde diacrítica distingue palabras iguales con distinto significado: tu/tú, mas/más, se/sé, el/él."
+      },
+      "hint": "Pregúntate si la palabra es pronombre, posesivo o verbo.",
+      "metadata": {
+        "competency": "COM.ESCRIBE",
+        "capacity": "Escribe diversos tipos de textos en su lengua materna",
+        "pisa": {
+          "category": "",
+          "process": "employ"
+        },
+        "difficulty": 2,
+        "estimated_seconds": 60
+      }
+    },
+    {
+      "id": "COM01-L01-02b",
+      "round": "r1",
+      "type": "multiple_choice",
+      "prompt": "«Coco ____ al río cada mañana.» ¿Qué palabra completa bien la oración?",
+      "options": [
+        {
+          "id": "a",
+          "text": "vuelve",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "buelve",
+          "feedback": "«Volver» se escribe con v."
+        },
+        {
+          "id": "c",
+          "text": "vuelbe",
+          "feedback": "La segunda sílaba también va con v: vuelve."
+        },
+        {
+          "id": "d",
+          "text": "buelbe",
+          "feedback": "«Volver» se escribe con v en las dos sílabas."
+        }
+      ],
+      "feedback": {
+        "correct": "¡Bien! «Vuelve» viene de «volver», con v.",
+        "incorrect": "Piensa en la palabra «volver»: se escribe con v."
+      },
+      "hint": "¿Cómo se escribe «volver»?",
+      "metadata": {
+        "competency": "COM.ESCRIBE",
+        "capacity": "Escribe diversos tipos de textos en su lengua materna",
+        "pisa": {
+          "category": "",
+          "process": "employ"
+        },
+        "difficulty": 1,
+        "estimated_seconds": 40
+      }
+    },
+    {
+      "id": "COM01-L01-02c",
+      "round": "r1",
+      "type": "multiple_choice",
+      "prompt": "¿Qué palabra está bien escrita?",
+      "options": [
+        {
+          "id": "a",
+          "text": "lápiz",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "lapíz",
+          "feedback": "La voz suena más fuerte en «la»: LÁ-piz."
+        },
+        {
+          "id": "c",
+          "text": "lapiz",
+          "feedback": "Es grave y termina en z: lleva tilde."
+        },
+        {
+          "id": "d",
+          "text": "lápíz",
+          "feedback": "Una palabra lleva una sola tilde."
+        }
+      ],
+      "feedback": {
+        "correct": "¡Correcto! «Lápiz» es grave y termina en z: lleva tilde en la a.",
+        "incorrect": "Pronuncia despacio: LÁ-piz. Es grave y no termina en n, s ni vocal: lleva tilde."
+      },
+      "hint": "¿En qué sílaba suena más fuerte?",
+      "metadata": {
+        "competency": "COM.ESCRIBE",
+        "capacity": "Escribe diversos tipos de textos en su lengua materna",
+        "pisa": {
+          "category": "",
+          "process": "employ"
+        },
+        "difficulty": 1,
+        "estimated_seconds": 40
+      }
+    },
+    {
+      "id": "COM01-L01-02d",
+      "round": "r1",
+      "type": "multiple_choice",
+      "prompt": "«Mi abuela ___ preparado chicha morada.» ¿Qué palabra completa la oración?",
+      "options": [
+        {
+          "id": "a",
+          "text": "ha",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "a",
+          "feedback": "«A» es una preposición; aquí va el verbo haber: ha preparado."
+        },
+        {
+          "id": "c",
+          "text": "ah",
+          "feedback": "«Ah» es una expresión de sorpresa."
+        },
+        {
+          "id": "d",
+          "text": "há",
+          "feedback": "«Ha» no lleva tilde."
+        }
+      ],
+      "feedback": {
+        "correct": "¡Bien! «Ha preparado»: es el verbo haber, con h.",
+        "incorrect": "Si puedes cambiarlo por «había» (había preparado), se escribe «ha»."
+      },
+      "hint": "Prueba a decir «había preparado».",
+      "metadata": {
+        "competency": "COM.ESCRIBE",
+        "capacity": "Escribe diversos tipos de textos en su lengua materna",
+        "pisa": {
+          "category": "",
+          "process": "employ"
+        },
+        "difficulty": 2,
+        "estimated_seconds": 40
+      }
+    },
+    {
       "id": "COM01-L01-01",
+      "round": "r2",
       "type": "fill_blank",
       "prompt": "Completa el texto con los conectores que le dan sentido.",
       "text": "La lluvia malogró la carretera; {{1}}, los comerciantes llegaron tarde a la feria. Querían vender sus tejidos, {{2}} el bus no salió a tiempo. {{3}} se arregle la pista, volverán el sábado.",
@@ -63,36 +236,51 @@
       }
     },
     {
-      "id": "COM01-L01-02",
-      "type": "multiple_choice",
-      "prompt": "¿En qué oración la palabra destacada está bien escrita?",
-      "options": [
+      "id": "COM01-L01-01b",
+      "round": "r2",
+      "type": "fill_blank",
+      "prompt": "Completa el texto con los conectores que le dan sentido.",
+      "text": "Coco tenía mucha hambre, {{1}} nadó hasta la orilla. Buscó paltas; {{2}}, solo encontró tunas. {{3}} terminó de comer, se durmió al sol.",
+      "blanks": [
         {
-          "id": "a",
-          "text": "«Tú cuaderno está sobre la mesa.»",
-          "feedback": "«Tu» sin tilde es posesivo: tu cuaderno."
+          "id": "1",
+          "accepted": [
+            "así que"
+          ],
+          "options": [
+            "así que",
+            "aunque",
+            "además"
+          ]
         },
         {
-          "id": "b",
-          "text": "«Quiero mas chicha morada.»",
-          "feedback": "«Más» indica cantidad y lleva tilde."
+          "id": "2",
+          "accepted": [
+            "sin embargo"
+          ],
+          "options": [
+            "sin embargo",
+            "por eso",
+            "porque"
+          ]
         },
         {
-          "id": "c",
-          "text": "«Él trajo el quipu de su abuela.»",
-          "correct": true
-        },
-        {
-          "id": "d",
-          "text": "«Se que vendrás mañana.»",
-          "feedback": "«Sé» del verbo saber lleva tilde."
+          "id": "3",
+          "accepted": [
+            "Cuando"
+          ],
+          "options": [
+            "Cuando",
+            "Aunque",
+            "Porque"
+          ]
         }
       ],
       "feedback": {
-        "correct": "¡Correcto! «Él» es pronombre personal y lleva tilde diacrítica.",
-        "incorrect": "La tilde diacrítica distingue palabras iguales con distinto significado: tu/tú, mas/más, se/sé, el/él."
+        "correct": "¡Muy bien! «Así que» indica consecuencia, «sin embargo» contrasta y «cuando» marca el momento.",
+        "incorrect": "Piensa qué relación hay entre las ideas: ¿consecuencia, contraste o tiempo?"
       },
-      "hint": "Pregúntate si la palabra es pronombre, posesivo o verbo.",
+      "hint": "Tener hambre es la causa; nadar a la orilla, la consecuencia.",
       "metadata": {
         "competency": "COM.ESCRIBE",
         "capacity": "Escribe diversos tipos de textos en su lengua materna",
@@ -101,11 +289,138 @@
           "process": "employ"
         },
         "difficulty": 2,
-        "estimated_seconds": 60
+        "estimated_seconds": 80
+      }
+    },
+    {
+      "id": "COM01-L01-04",
+      "round": "r3",
+      "type": "classification",
+      "prompt": "¿Es un hecho o una opinión?",
+      "groups": [
+        {
+          "id": "fact",
+          "label": "Hecho"
+        },
+        {
+          "id": "opinion",
+          "label": "Opinión"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "text": "El retablo tiene dos pisos con figuras.",
+          "group": "fact"
+        },
+        {
+          "id": "e2",
+          "text": "Los retablos son las artesanías más bonitas.",
+          "group": "opinion"
+        },
+        {
+          "id": "e3",
+          "text": "El agua hierve a 100 °C a nivel del mar.",
+          "group": "fact"
+        },
+        {
+          "id": "e4",
+          "text": "Creo que todos deberían visitar Quinua.",
+          "group": "opinion"
+        },
+        {
+          "id": "e5",
+          "text": "La feria empieza a las 8 de la mañana.",
+          "group": "fact"
+        },
+        {
+          "id": "e6",
+          "text": "La chicha morada es la mejor bebida del mundo.",
+          "group": "opinion"
+        }
+      ],
+      "feedback": {
+        "correct": "¡Muy bien! Un hecho se puede comprobar; una opinión expresa lo que alguien piensa o siente.",
+        "incorrect": "Pregúntate: ¿se puede comprobar o depende de los gustos de cada persona?"
+      },
+      "hint": "Palabras como «creo», «mejor» o «más bonitas» suelen indicar opinión.",
+      "metadata": {
+        "competency": "COM.LEE",
+        "capacity": "Lee diversos tipos de textos escritos en su lengua materna",
+        "pisa": {
+          "category": "",
+          "process": "evaluate_reflect"
+        },
+        "difficulty": 2,
+        "estimated_seconds": 90
+      }
+    },
+    {
+      "id": "COM01-L01-04b",
+      "round": "r3",
+      "type": "classification",
+      "prompt": "¿Es un hecho o una opinión?",
+      "groups": [
+        {
+          "id": "fact",
+          "label": "Hecho"
+        },
+        {
+          "id": "opinion",
+          "label": "Opinión"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "text": "La papa es originaria de los Andes.",
+          "group": "fact"
+        },
+        {
+          "id": "e2",
+          "text": "La papa amarilla es la más rica de todas.",
+          "group": "opinion"
+        },
+        {
+          "id": "e3",
+          "text": "Huamanga está en la región Ayacucho.",
+          "group": "fact"
+        },
+        {
+          "id": "e4",
+          "text": "Creo que la Semana Santa de Ayacucho es la más bonita.",
+          "group": "opinion"
+        },
+        {
+          "id": "e5",
+          "text": "Los incas usaban el quipu para registrar cantidades.",
+          "group": "fact"
+        },
+        {
+          "id": "e6",
+          "text": "Los cuyes son las mascotas más tiernas.",
+          "group": "opinion"
+        }
+      ],
+      "feedback": {
+        "correct": "¡Muy bien! Un hecho se puede comprobar; una opinión expresa lo que alguien piensa o siente.",
+        "incorrect": "Pregúntate: ¿se puede comprobar o depende de los gustos de cada persona?"
+      },
+      "hint": "Palabras como «creo», «más rica» o «más tiernas» suelen indicar opinión.",
+      "metadata": {
+        "competency": "COM.LEE",
+        "capacity": "Lee diversos tipos de textos escritos en su lengua materna",
+        "pisa": {
+          "category": "",
+          "process": "evaluate_reflect"
+        },
+        "difficulty": 2,
+        "estimated_seconds": 90
       }
     },
     {
       "id": "COM01-L01-03",
+      "round": "r4",
       "type": "matching",
       "prompt": "Une cada expresión con lo que significa.",
       "left": [
@@ -183,69 +498,8 @@
       }
     },
     {
-      "id": "COM01-L01-04",
-      "type": "classification",
-      "prompt": "¿Es un hecho o una opinión?",
-      "groups": [
-        {
-          "id": "fact",
-          "label": "Hecho"
-        },
-        {
-          "id": "opinion",
-          "label": "Opinión"
-        }
-      ],
-      "elements": [
-        {
-          "id": "e1",
-          "text": "El retablo tiene dos pisos con figuras.",
-          "group": "fact"
-        },
-        {
-          "id": "e2",
-          "text": "Los retablos son las artesanías más bonitas.",
-          "group": "opinion"
-        },
-        {
-          "id": "e3",
-          "text": "El agua hierve a 100 °C a nivel del mar.",
-          "group": "fact"
-        },
-        {
-          "id": "e4",
-          "text": "Creo que todos deberían visitar Quinua.",
-          "group": "opinion"
-        },
-        {
-          "id": "e5",
-          "text": "La feria empieza a las 8 de la mañana.",
-          "group": "fact"
-        },
-        {
-          "id": "e6",
-          "text": "La chicha morada es la mejor bebida del mundo.",
-          "group": "opinion"
-        }
-      ],
-      "feedback": {
-        "correct": "¡Muy bien! Un hecho se puede comprobar; una opinión expresa lo que alguien piensa o siente.",
-        "incorrect": "Pregúntate: ¿se puede comprobar o depende de los gustos de cada persona?"
-      },
-      "hint": "Palabras como «creo», «mejor» o «más bonitas» suelen indicar opinión.",
-      "metadata": {
-        "competency": "COM.LEE",
-        "capacity": "Lee diversos tipos de textos escritos en su lengua materna",
-        "pisa": {
-          "category": "",
-          "process": "evaluate_reflect"
-        },
-        "difficulty": 2,
-        "estimated_seconds": 90
-      }
-    },
-    {
       "id": "COM01-L01-05",
+      "round": "r4",
       "type": "multi_select",
       "prompt": "En la oración «El artesano observó con paciencia su obra antes de venderla», ¿qué palabras pueden reemplazar a «observó» sin cambiar el sentido?",
       "options": [
@@ -293,6 +547,7 @@
     },
     {
       "id": "COM01-L01-06",
+      "round": "r5",
       "type": "ordering",
       "prompt": "Ordena las oraciones para que el texto tenga sentido.",
       "elements": [
@@ -329,6 +584,56 @@
         "incorrect": "Piensa en el orden real del trabajo: no se puede cocer algo que todavía no se ha modelado."
       },
       "hint": "Busca pistas de tiempo: «cuando», «al día siguiente».",
+      "metadata": {
+        "competency": "COM.LEE",
+        "capacity": "Lee diversos tipos de textos escritos en su lengua materna",
+        "pisa": {
+          "category": "",
+          "process": "employ"
+        },
+        "difficulty": 3,
+        "estimated_seconds": 90
+      }
+    },
+    {
+      "id": "COM01-L01-06b",
+      "round": "r5",
+      "type": "ordering",
+      "prompt": "Ordena las oraciones para que el texto tenga sentido.",
+      "elements": [
+        {
+          "id": "o3",
+          "text": "Con la lana seca, su mamá hiló una madeja delgada."
+        },
+        {
+          "id": "o5",
+          "text": "Por último, Amaru tejió una chalina roja."
+        },
+        {
+          "id": "o1",
+          "text": "Amaru esquiló a su alpaca con mucho cuidado."
+        },
+        {
+          "id": "o4",
+          "text": "Después tiñeron la madeja con cochinilla."
+        },
+        {
+          "id": "o2",
+          "text": "Luego lavó la lana en el río y la dejó secar."
+        }
+      ],
+      "correct_order": [
+        "o1",
+        "o2",
+        "o3",
+        "o4",
+        "o5"
+      ],
+      "feedback": {
+        "correct": "¡Perfecto! Es el camino de la lana: esquilar, lavar, hilar, teñir y tejer.",
+        "incorrect": "Piensa en el orden real del trabajo: no se puede tejer sin antes hilar."
+      },
+      "hint": "Busca las palabras «luego», «después» y «por último».",
       "metadata": {
         "competency": "COM.LEE",
         "capacity": "Lee diversos tipos de textos escritos en su lengua materna",

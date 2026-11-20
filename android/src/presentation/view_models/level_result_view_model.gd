@@ -33,3 +33,11 @@ var review_title := ""
 var review: Array[ReviewItemViewModel] = []
 ## false si ya no quedan intentos para repetir.
 var can_replay := true
+## Medalla en 3D de los resultados: 3 oro, 2 plata, 1 bronce (0 sin medalla) y su nombre.
+var medal := 0
+var medal_label := ""
+## «¡Lluvia de nudos!» al completar un nivel de práctica (vacío si no hay lluvia) y la línea con
+## lo que se atrapó («¡Atrapaste %d nudos en la lluvia!»).
+var rain_title := ""
+var rain_hint := ""
+var rain_line := ""

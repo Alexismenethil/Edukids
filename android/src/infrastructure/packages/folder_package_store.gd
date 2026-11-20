@@ -84,7 +84,11 @@ func _scan() -> void:
 				problems.append(parsed.message)
 				continue
 			var package: ContentPackage = parsed.value
-			if _packages.any(func(known: ContentPackage) -> bool: return known.id == package.id):
+			var known := _packages.filter(func(other: ContentPackage) -> bool: return other.id == package.id)
+			if not known.is_empty():
+				# El juego también lo trae: la versión instalada lo reemplaza y conserva su habilitación.
+				if folder.begins_with("res://"):
+					(known[0] as ContentPackage).replaces_bundled = true
 				continue
 			package.location = location
 			package.bundled = folder.begins_with("res://")

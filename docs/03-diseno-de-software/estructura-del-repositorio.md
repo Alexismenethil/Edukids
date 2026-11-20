@@ -6,9 +6,13 @@
 Edukids/
 ├── docs/              Documentación (Sprint 1)
 ├── android/           Juego en Godot 4.7 (desde el Sprint 2)
+├── shared/            Reglas comunes de los retos en TypeScript (Sprint 8, ADR-018)
 ├── backend/           API de contenidos en Node.js y TypeScript (Sprint 8)
 ├── web/               Panel docente en React y TypeScript (Sprint 8)
-├── .github/workflows/ CI del juego: verificación de capas y pruebas
+├── .github/workflows/ CI: android.yml (juego) y web.yml (API y panel)
+├── package.json       Espacio de trabajo pnpm de shared/, backend/ y web/
+├── pnpm-workspace.yaml
+├── eslint.config.js   Estilo y regla de dependencias de las tres carpetas de TypeScript
 ├── README.md
 ├── CONTRIBUTING.md
 ├── .gitignore
@@ -16,7 +20,7 @@ Edukids/
 └── .editorconfig
 ```
 
-Las carpetas `android/`, `backend/` y `web/` se crean en sus sprints. Cada una tendrá su propio README con instrucciones de instalación, pruebas y ejecución. Los números de capa corresponden a [Clean Architecture](../02-arquitectura-software/clean-architecture.md).
+Cada carpeta tiene su propio README con instrucciones de instalación, pruebas y ejecución. Los números de capa corresponden a [Clean Architecture](../02-arquitectura-software/clean-architecture.md).
 
 ## Juego: `android/`
 
@@ -28,7 +32,7 @@ android/
 ├── src/
 │   ├── domain/                   1. Dominio: sin nodos, sin archivos y sin red
 │   │   ├── entities/             Institution, Section, Teacher, Student, StoryScene, ContentPackage, LevelEntry, Level, Item,
-│   │   │                         Attempt, AttemptAnswer y Chapter (paradas del mapa)
+│   │   │                         Attempt, AttemptAnswer, Chapter (paradas del mapa) y CatalogEntry (paquete publicado)
 │   │   ├── value_objects/        Pin, PinCredential, PersonName, TeacherCode, Avatar, AudioSettings, CnebGrade, TextAnswer,
 │   │   │                         NumberAnswer, Evaluation, SessionStep, AnswerOutcome, LevelSummary, QuestionReview y
 │   │   │                         SemanticVersion
@@ -39,11 +43,13 @@ android/
 │   ├── application/              2. Aplicación
 │   │   ├── use_cases/
 │   │   │   ├── classroom/        ConfigureInstitution, UnlockTeacherMode, RegisterStudent, UpdateStudent, SetStudentActive,
-│   │   │   │                     ResetStudentPin, LoginStudent, ListStudents, CustomizeAvatar, SuggestPin, SuggestAvatar
-│   │   │   ├── play/             GetChapterMap, StartLevel, SubmitAnswer, RequestHint, ContinueLevel, FinishLevel,
+│   │   │   │                     ResetStudentPin, LoginStudent, ListStudents, CustomizeAvatar, SuggestPin, SuggestAvatar,
+│   │   │   │                     SetTeacherCode (escribir el código del panel después de configurar)
+│   │   │   ├── play/             GetChapterMap (paradas y la escuelita de los retos del docente), StartLevel, SubmitAnswer, RequestHint, ContinueLevel, FinishLevel,
 │   │   │   │                     RegisterBundledPackages, LevelRecords y StepBuilder (prepara cada pregunta para la vista)
-│   │   │   ├── packages/         InstallPackage, ListPackages, SetPackageAccess (RF-09) y ListImportFiles (RF-19);
-│   │   │   │                     después FetchCatalog y DownloadPackage
+│   │   │   ├── packages/         InstallPackage, ListPackages, SetPackageAccess (RF-09) y ListImportFiles (RF-19)
+│   │   │   ├── catalog/          FetchCatalog (RF-06) y DownloadPackage (RF-07 y RF-08: espacio, descarga por partes
+│   │   │   │                     e instalación verificada)
 │   │   │   ├── rewards/          GrantRewards (los accesorios de RF-32 amplían CustomizeAvatar)
 │   │   │   ├── reports/          GetSectionReport, ExportReportCsv
 │   │   │   ├── settings/         GetAudioSettings, RestoreAudioSettings, ToggleSound
@@ -54,7 +60,8 @@ android/
 │   │   ├── sqlite/               Repositorios y migraciones
 │   │   ├── packages/             FolderPackageStore (lee paquetes de carpetas) y ZipPackageFiles (lee el ZIP, calcula
 │   │   │                         los SHA-256 e instala en user://packages pasando por una carpeta temporal)
-│   │   ├── network/              Cliente del catálogo y descarga por rangos
+│   │   ├── network/              HttpFetcher (HTTP y HTTPS sin congelar la pantalla), HttpCatalogGateway (catálogo v1)
+│   │   │                         y HttpPackageDownloader (descarga por rangos que se reanuda)
 │   │   ├── security/             Hash del PIN (PBKDF2-HMAC-SHA256 con sal)
 │   │   ├── memory/               Repositorios en memoria si SQLite no está disponible y sesiones de nivel en curso
 │   │   ├── content/              Escenas narrativas del juego base en JSON
@@ -64,7 +71,8 @@ android/
 │   │   ├── view_models/
 │   │   ├── styles/               Paleta del avatar y colores e iconos de cada área
 │   │   └── play_session.gd       Quién entró y qué se vio mientras el juego está abierto
-│   └── main/                     Raíz de composición y navegador
+│   └── main/                     Raíz de composición, navegador, modo demostración y LocalCatalogServer (servidor del
+│                                 catálogo para las pruebas y la demostración)
 ├── scenes/                       4. Vistas (escenas de Godot)
 │   ├── ui/                       title/ (portada), profiles/ (perfiles y PIN), avatar/ (editor), teacher/ (configuración,
 │   │                             PIN docente, estudiantes y paquetes) y components/ (teclado del PIN, quipu, carrusel,
@@ -96,21 +104,42 @@ android/
     └── architecture/             Verificación de dependencias (check_dependencies.sh)
 ```
 
+## Reglas comunes: `shared/`
+
+```text
+shared/
+├── src/
+│   ├── package-format.ts         Áreas, capítulos, mecánicas, rutas permitidas y checksums.sha256
+│   ├── semantic-version.ts, teacher-code.ts
+│   ├── items/                    Los 9 tipos de ítem: forma, lectura (parseItem), corrección (evaluate),
+│   │                             respuestas escritas y numéricas, y completar con [corchetes]
+│   ├── rules/                    Medidor de peligro, vidas y estrellas (RN-11, RN-13 y RN-14)
+│   ├── challenge/                Reto, validación para el docente (RF-39), datos personales (RN-19),
+│   │                             armado del paquete y retos de ejemplo
+│   └── package/                  Manifiesto, niveles y la revisión completa de un paquete (verifyPackage)
+└── tests/                        Incluye la paridad con los paquetes del juego (android/content/packages)
+```
+
+Es dominio puro: no usa Node, el navegador ni bibliotecas (lo verifica ESLint).
+
 ## Backend: `backend/`
 
 ```text
 backend/
 ├── src/
-│   ├── domain/                   1. Teacher, TeacherCode, Challenge, ChallengeItem, Package y reglas del formato
+│   ├── domain/                   1. Cuenta docente (bloqueo), sesión corta, reto (versiones) y paquete publicado (catálogo)
 │   ├── application/              2. Aplicación
-│   │   ├── use_cases/            ListCatalog, GetPackageDownload, RegisterTeacher, Login,
-│   │   │                         CreateChallenge, PublishChallenge, PublishOfficialModule
-│   │   └── ports/                Repositorios, PackageStorage, PackageBuilder, PasswordHasher, TokenService, Clock
-│   ├── infrastructure/           3. Prisma, almacenamiento S3, ZIP y SHA-256, hash de contraseñas y tokens
-│   ├── interfaces/http/          3. Rutas de Fastify, esquemas Zod y presentadores
-│   └── main/                     Raíz de composición y servidor
+│   │   ├── use-cases/            auth/ (RegisterTeacher, Login, Authenticate, Logout, UpdateProfile),
+│   │   │                         challenges/ (List, Get, Create, Update, Duplicate, Archive y PublishChallenge),
+│   │   │                         catalog/ (ListCatalog, GetPackageDownload) y modules/ (PublishOfficialModule, ListModules)
+│   │   ├── ports/                Repositorios, PackageStorage, PackageArchiver, PasswordHasher, TokenService, Clock
+│   │   └── dto.ts                Lo que ven la API y el panel (nunca las entidades)
+│   ├── infrastructure/           3. Prisma, carpeta de paquetes, ZIP y SHA-256, Argon2id, tokens y repositorios en memoria
+│   ├── interfaces/http/          3. Fastify: rutas, esquemas Zod, errores en español, cookies y descargas por rangos
+│   └── main/                     Configuración, raíz de composición y servidor
 ├── prisma/                       Esquema y migraciones
-├── tests/                        unit/ e integration/
+├── scripts/                      demo-seed.ts (datos de demostración) y set-role.ts (rol de editor)
+├── tests/                        unit/, http/ e integration/ (PostgreSQL real)
 ├── .env.example
 └── package.json
 ```
@@ -120,12 +149,15 @@ backend/
 ```text
 web/
 ├── src/
-│   ├── domain/                   Modelo del reto y validaciones
-│   ├── application/              Casos de uso del panel
-│   ├── infrastructure/           Cliente de la API y pdf.js
-│   └── ui/                       Páginas y componentes React
+│   ├── domain/                   Preguntas nuevas con el mínimo de partes de cada tipo
+│   ├── application/              Puerto PanelApi, cambios del editor (funciones puras) y PreviewSession (RF-40)
+│   ├── infrastructure/           Cliente HTTP de la API
+│   ├── ui/                       Pantallas (pages/), editor de preguntas (editor/), vista previa (preview/),
+│   │                             componentes y estilos con la identidad del juego
+│   └── main.tsx                  Raíz de composición
+├── public/                       Arte del juego para la web (personajes, valle, escenas en WebP) y fuentes WOFF2
+├── tools/                        prepare_art.py y build_scenes.py (generan public/art desde android/)
 ├── tests/
-├── .env.example
 └── package.json
 ```
 

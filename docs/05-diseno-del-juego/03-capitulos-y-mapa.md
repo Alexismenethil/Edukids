@@ -70,6 +70,8 @@ Los tres senderos tienen la misma estructura; en el diagrama solo se desarrolla 
 
 En cada capítulo hay una **escuelita**, un edificio con bandera donde aparecen los retos que el docente descargó y habilitó. Los retos usan las mismas mecánicas y dan estrellas, pero no cuentan para el quipu.
 
+En el juego (desde la versión 0.2.0), la escuelita está en la pradera, junto a Pampa Galeras: una escuela de techo de teja con la bandera del Perú y, delante, la pizarra «Retos de tu profe». La pizarra tiene una nota por área con retos y un contador dorado. Solo aparece si el docente habilitó algún reto del capítulo para la sección (RN-15). Al tocarla, el avatar corre hasta ella y se abre como una parada: un sendero por área, con un nudo por reto.
+
 ## Reglas del mapa
 
 - Lo que no está habilitado para la sección se ve con candado y el mensaje "Tu docente lo abrirá pronto" (RN-01).

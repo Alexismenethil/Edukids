@@ -17,3 +17,9 @@ var hint_offered := false
 var progress: Array[StringName] = []
 var unit := {}
 var data := {}
+## Banco de retos (RN-20): ronda del intento (desde 1), variante que tocó y cuántas tiene la ronda.
+var round := 1
+var variant := 0
+var variants := 1
+## Repaso con el reto gemelo (otra variante de la ronda fallada).
+var twin := false

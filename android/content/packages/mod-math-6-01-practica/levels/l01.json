@@ -149,6 +149,7 @@
     },
     {
       "id": "MAT-R01-04",
+      "round": "r2",
       "type": "multiple_choice",
       "prompt": "Hay 3 tarjetas de sol y 9 de nube en una bolsa. Al sacar una sin mirar, ¿qué explicación es correcta?",
       "options": [
@@ -190,7 +191,51 @@
       }
     },
     {
+      "id": "MAT-R01-08",
+      "round": "r2",
+      "type": "multiple_choice",
+      "prompt": "De los visitantes de una feria, 3/8 fueron a artesanía y 2/8 a comida. Si cada uno eligió una sola zona, ¿qué parte eligió otras zonas?",
+      "options": [
+        {
+          "id": "a",
+          "text": "5/8",
+          "feedback": "Esa es la parte que eligió artesanía o comida, no la que falta."
+        },
+        {
+          "id": "b",
+          "text": "1/8",
+          "feedback": "Suma primero 3/8 y 2/8; después busca cuánto falta para 8/8."
+        },
+        {
+          "id": "c",
+          "text": "1/2",
+          "feedback": "La mitad equivale a 4/8; comprueba cuánto falta desde 5/8."
+        },
+        {
+          "id": "d",
+          "text": "3/8",
+          "correct": true
+        }
+      ],
+      "feedback": {
+        "correct": "¡Correcto! 3/8 + 2/8 = 5/8; faltan 3/8 para completar el total.",
+        "incorrect": "Vuelve a los datos y compara las opciones antes de decidir."
+      },
+      "hint": "Todo el grupo representa 8/8. Resta la parte que eligió las dos zonas.",
+      "metadata": {
+        "competency": "MAT.CANTIDAD",
+        "capacity": "Resuelve problemas de cantidad",
+        "pisa": {
+          "category": "quantity",
+          "process": "employ"
+        },
+        "difficulty": 2,
+        "estimated_seconds": 80
+      }
+    },
+    {
       "id": "MAT-R01-05",
+      "round": "r3",
       "type": "numeric",
       "prompt": "En la feria hay 8 bolsas con 3/4 kg de quinua cada una. Si se usan 2 kg, ¿cuántos kilogramos quedan?",
       "answer": 4,
@@ -204,6 +249,34 @@
         "incorrect": "Revisa los datos y las operaciones que elegiste."
       },
       "hint": "Primero calcula 8 × 3/4. Después resta los 2 kg que se usaron.",
+      "metadata": {
+        "competency": "MAT.CANTIDAD",
+        "capacity": "Resuelve problemas de cantidad",
+        "pisa": {
+          "category": "quantity",
+          "process": "employ"
+        },
+        "difficulty": 3,
+        "estimated_seconds": 80
+      }
+    },
+    {
+      "id": "MAT-R01-07",
+      "round": "r3",
+      "type": "numeric",
+      "prompt": "Una receta usa 3/4 de taza de leche. Si preparas el doble, ¿cuántas tazas necesitas? Escribe una fracción o un decimal.",
+      "answer": 1.5,
+      "tolerance": 0,
+      "unit": "tazas",
+      "accepted_formats": [
+        "decimal",
+        "fraction"
+      ],
+      "feedback": {
+        "correct": "¡Bien! 2 × 3/4 = 6/4, lo mismo que 3/2 o 1,5 tazas.",
+        "incorrect": "Revisa los datos y las operaciones que elegiste."
+      },
+      "hint": "Suma 3/4 + 3/4, sin cambiar el denominador.",
       "metadata": {
         "competency": "MAT.CANTIDAD",
         "capacity": "Resuelve problemas de cantidad",
@@ -255,75 +328,6 @@
         },
         "difficulty": 2,
         "estimated_seconds": 75
-      }
-    },
-    {
-      "id": "MAT-R01-07",
-      "type": "numeric",
-      "prompt": "Una receta usa 3/4 de taza de leche. Si preparas el doble, ¿cuántas tazas necesitas? Escribe una fracción o un decimal.",
-      "answer": 1.5,
-      "tolerance": 0,
-      "unit": "tazas",
-      "accepted_formats": [
-        "decimal",
-        "fraction"
-      ],
-      "feedback": {
-        "correct": "¡Bien! 2 × 3/4 = 6/4, lo mismo que 3/2 o 1,5 tazas.",
-        "incorrect": "Revisa los datos y las operaciones que elegiste."
-      },
-      "hint": "Suma 3/4 + 3/4, sin cambiar el denominador.",
-      "metadata": {
-        "competency": "MAT.CANTIDAD",
-        "capacity": "Resuelve problemas de cantidad",
-        "pisa": {
-          "category": "quantity",
-          "process": "employ"
-        },
-        "difficulty": 3,
-        "estimated_seconds": 80
-      }
-    },
-    {
-      "id": "MAT-R01-08",
-      "type": "multiple_choice",
-      "prompt": "De los visitantes de una feria, 3/8 fueron a artesanía y 2/8 a comida. Si cada uno eligió una sola zona, ¿qué parte eligió otras zonas?",
-      "options": [
-        {
-          "id": "a",
-          "text": "5/8",
-          "feedback": "Esa es la parte que eligió artesanía o comida, no la que falta."
-        },
-        {
-          "id": "b",
-          "text": "1/8",
-          "feedback": "Suma primero 3/8 y 2/8; después busca cuánto falta para 8/8."
-        },
-        {
-          "id": "c",
-          "text": "1/2",
-          "feedback": "La mitad equivale a 4/8; comprueba cuánto falta desde 5/8."
-        },
-        {
-          "id": "d",
-          "text": "3/8",
-          "correct": true
-        }
-      ],
-      "feedback": {
-        "correct": "¡Correcto! 3/8 + 2/8 = 5/8; faltan 3/8 para completar el total.",
-        "incorrect": "Vuelve a los datos y compara las opciones antes de decidir."
-      },
-      "hint": "Todo el grupo representa 8/8. Resta la parte que eligió las dos zonas.",
-      "metadata": {
-        "competency": "MAT.CANTIDAD",
-        "capacity": "Resuelve problemas de cantidad",
-        "pisa": {
-          "category": "quantity",
-          "process": "employ"
-        },
-        "difficulty": 2,
-        "estimated_seconds": 80
       }
     }
   ]

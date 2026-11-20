@@ -45,6 +45,26 @@ func test_a_real_zip_is_inspected_installed_and_read_back() -> void:
 	assert_bool(_store.load_level("chl-K7M3QX-0001", "FINAL").is_ok()).is_true()
 
 
+func test_an_installed_version_replaces_the_bundled_one_and_keeps_it_enabled() -> void:
+	var zip := IMPORTS.path_join("mod-math-6-00-2.0.0.zip")
+	var builder := PackageBuilder.new()
+	builder.id = "mod-math-6-00"
+	builder.kind = "module"
+	builder.version = "2.0.0"
+	builder.write_zip(zip)
+	var folders: Array[String] = [ROOT, "res://content/packages"]
+	var store := FolderPackageStore.new(folders, EvaluatorRegistry.standard())
+	var installed := InstallPackage.new(_files, store, InMemoryPackageRepository.new(), EvaluatorRegistry.standard(), "0.1.0").execute(zip)
+	assert_bool(installed.is_ok()).override_failure_message(installed.message).is_true()
+	assert_str(String((installed.value as InstallResponse).outcome)).is_equal(String(InstallResponse.UPDATED))
+	var current: ContentPackage = store.list_packages().filter(func(package: ContentPackage) -> bool:
+		return package.id == "mod-math-6-00")[0]
+	assert_str(current.version).is_equal("2.0.0")
+	assert_bool(current.bundled).is_false()
+	assert_bool(current.replaces_bundled).is_true()
+	assert_bool(PackageRules.access_for(current, {})["enabled"]).is_true()
+
+
 func test_a_file_that_is_not_a_zip_is_rejected() -> void:
 	DirAccess.make_dir_recursive_absolute(IMPORTS)
 	var path := IMPORTS.path_join("roto.zip")

@@ -1,0 +1,29 @@
+{
+  "name": "edukids",
+  "private": true,
+  "description": "EduKids: juego (android/), API de contenidos (backend/), panel docente (web/) y reglas comunes de los retos (shared/)",
+  "type": "module",
+  "packageManager": "pnpm@11.10.0",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "pnpm --parallel --filter @edukids/backend --filter @edukids/web dev",
+    "dev:api": "pnpm --filter @edukids/backend dev",
+    "dev:web": "pnpm --filter @edukids/web dev",
+    "build": "pnpm --filter @edukids/web build",
+    "test": "pnpm -r --workspace-concurrency=1 test",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "eslint shared backend web",
+    "format": "prettier --write \"shared/**/*.ts\" \"backend/**/*.ts\" \"web/src/**/*.{ts,tsx,css}\""
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "eslint": "^9.39.5",
+    "eslint-plugin-react-hooks": "^7.0.1",
+    "globals": "^16.5.0",
+    "prettier": "^3.6.2",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.73.0"
+  }
+}

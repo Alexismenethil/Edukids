@@ -23,7 +23,10 @@ const STOPS := {
 	"quinua": {"name": "Quinua", "about": "Pueblo de ceramistas y pampa histórica", "icon": "stop_quinua"},
 	"pampa-galeras": {"name": "Pampa Galeras", "about": "Puna abierta con vicuñas", "icon": "stop_pampa_galeras"},
 	"vilcashuaman": {"name": "Vilcashuamán", "about": "Templo inca, ushnu y andenes", "icon": "stop_vilcashuaman"},
+	"retos": {"name": "Retos de tu profe", "about": "Los preparó tu docente para tu clase", "icon": "teacher"},
 }
+
+const CHALLENGE_GUIDE := "¡Tu profe preparó estos retos para ti! Elige uno y demuestra lo que sabes."
 
 const MECHANICS := {
 	&"chase": {
@@ -64,6 +67,11 @@ static func stop_about(stop_id: String) -> String:
 
 static func stop_icon(stop_id: String) -> String:
 	return STOPS.get(stop_id, {}).get("icon", "star")
+
+
+## «1 reto nuevo», «3 retos».
+static func challenges(count: int) -> String:
+	return "%d %s" % [count, "reto" if count == 1 else "retos"]
 
 
 static func mechanic_of(mechanic: StringName, final: bool) -> Dictionary:

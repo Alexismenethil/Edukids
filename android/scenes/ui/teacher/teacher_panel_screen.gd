@@ -9,6 +9,7 @@ const ICONS := {"students": "students", "packages": "packages", "enable": "toggl
 
 var _presenter: TeacherPanelPresenter
 var _packages_presenter: PackagesPresenter
+var _catalog_presenter: CatalogPresenter
 var _nav_group := ButtonGroup.new()
 var _students_main: Control
 var _packages_main: Control
@@ -25,9 +26,10 @@ var _idle := 0.0
 var _dialog: StudentDialog
 
 
-func setup(presenter: TeacherPanelPresenter, packages: PackagesPresenter = null) -> void:
+func setup(presenter: TeacherPanelPresenter, packages: PackagesPresenter = null, catalog: CatalogPresenter = null) -> void:
 	_presenter = presenter
 	_packages_presenter = packages
+	_catalog_presenter = catalog
 
 
 func _ready() -> void:
@@ -46,8 +48,9 @@ func _ready() -> void:
 		_packages_main.offset_left = 262
 		_packages_main.visible = false
 		_packages_view = PackagesView.new()
-		_packages_view.setup(_packages_presenter, _view_model.sections)
+		_packages_view.setup(_packages_presenter, _view_model.sections, _catalog_presenter)
 		_packages_view.notice.connect(func(text: String) -> void: _toast.show_message(text, 4.0))
+		_packages_view.activity.connect(func() -> void: _idle = 0.0)
 		_packages_main.add_child(_packages_view)
 		add_child(_packages_main)
 	add_child(_toast)

@@ -8,7 +8,7 @@ Requisitos y decisiones de EduKids, versión 3.0. Parte del documento *Requerimi
 | --- | --- |
 | [01. Actores](01-actores.md) | Quién usa el sistema y con qué permisos |
 | [02. Historias de usuario](02-historias-de-usuario.md) | HU-01 a HU-22 |
-| [03. Requisitos funcionales](03-requisitos-funcionales.md) | RF-01 a RF-45 y reglas de negocio RN-01 a RN-19 |
+| [03. Requisitos funcionales](03-requisitos-funcionales.md) | RF-01 a RF-45 y reglas de negocio RN-01 a RN-20 |
 | [04. Atributos de calidad](04-atributos-de-calidad.md) | Requisitos no funcionales RNF-01 a RNF-18 |
 | [05. Restricciones](05-restricciones.md) | Restricciones, supuestos, pendientes y fuera de alcance |
 | [06. Drivers arquitectónicos](06-drivers-arquitectonicos.md) | DA-01 a DA-10 |

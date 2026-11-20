@@ -5,10 +5,17 @@ extends Control
 ## pregunta en una tarjeta grande y Quwi en la esquina. En la mecánica clásica, Atoq se asoma por
 ## el costado. Al terminar: el final feliz de la mecánica y los resultados, el game over o, en el
 ## desafío final, la calificación con la revisión de cada pregunta.
+##
+## Banco de retos (RN-20): al empezar, el «¡Sorteo de retos!» voltea una carta por ronda con el
+## sello que tocó; cada pregunta llega volteándose como una carta, con su sello en la esquina.
+## Las preguntas de opciones cortas se responden en el mundo: la tarjeta baja, arriba queda un
+## cartel con la pregunta y las opciones aparecen como nudos, frutas o tablas que se tocan.
 
 signal exit_requested
 signal finished
 signal replay_requested
+## El tema musical del nivel: la mecánica («chase», «bridge», «caiman») o «final».
+signal music_requested(track: StringName)
 
 ## Cuerda del quipu recuperada en un desafío final (vacío si no hubo): el navegador muestra el
 ## corto de la entrega al salir.
@@ -54,6 +61,35 @@ var _staged := false
 var _ending := false
 ## Preguntas respondidas en esta visita al nivel (la primera reacción se ve a pantalla completa).
 var _answered := 0
+## Responder en el mundo: las opciones como objetos de la mecánica y el cartel de la pregunta.
+var _choices: WorldChoices
+var _banner: QuestionBanner
+var _world := false
+var _card_up := false
+## Sello del reto en la esquina de la tarjeta.
+var _stamp: Control
+## Tras un acierto, la explicación se cierra sola (la barra muestra cuánto falta).
+var _auto: Tween
+var _auto_bar: ColorRect
+## Modo demostración: la opción que se tocará en el mundo.
+var _demo_pick := ""
+## Modo demostración: la lluvia de nudos se juega sola.
+var demo_mode := false
+## Efectos que cruzan la interfaz (el nudo que vuela al quipu).
+var _fx_layer: Node2D
+var _hud_nodes: Array[CanvasItem] = []
+## Orden de dibujo: los efectos del mundo usan z de 4 a 20; la interfaz va siempre encima.
+const Z_CHOICES := 22
+const Z_CARD := 24
+const Z_HUD := 26
+const Z_BANNER := 27
+const Z_FX := 29
+const Z_FEEDBACK := 30
+const Z_GUIDE := 31
+const Z_OVERLAY := 33
+const Z_BUBBLE := 40
+const Z_CONFETTI := 45
+const AUTO_CONTINUE := 4.5
 
 
 func setup(presenter: LevelPresenter) -> void:
@@ -67,6 +103,8 @@ func _ready() -> void:
 	add_child(backdrop)
 	_intro = _presenter.open()
 	var playable := _intro.error.is_empty()
+	if playable:
+		music_requested.emit(&"final" if _intro.final else (&"stop" if _intro.mechanic == &"classic" else _intro.mechanic))
 	_staged = playable and not _intro.final and STAGES.has(_intro.mechanic)
 	if _staged:
 		_margin = Vector4(204.0, STAGE_HEIGHT + 8.0, 28.0, 18.0)
@@ -74,18 +112,34 @@ func _ready() -> void:
 		_build_stage()
 	elif playable and not _intro.final:
 		_margin = Vector4(204.0, 106.0, 76.0, 24.0)
+	if _staged:
+		_choices = WorldChoices.new()
+		_choices.picked.connect(_on_world_pick)
+		add_child(_choices)
 	_build_card()
 	if playable and not _intro.final and not _staged:
 		_build_peeking_atoq()
 	_build_hud()
+	if _staged:
+		_banner = QuestionBanner.new()
+		_banner.hint_requested.connect(_on_hint)
+		add_child(_banner)
 	_build_guide()
 	_feedback = FeedbackPanel.new()
 	_feedback.continue_requested.connect(_on_continue)
 	add_child(_feedback)
+	_auto_bar = ColorRect.new()
+	_auto_bar.color = Color(ActivityStyle.SUCCESS, 0.85)
+	_auto_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_auto_bar.visible = false
+	add_child(_auto_bar)
 	_confetti = _make_confetti()
 	add_child(_confetti)
 	_sfx = SfxPlayer.new()
 	add_child(_sfx)
+	_fx_layer = Node2D.new()
+	add_child(_fx_layer)
+	_stack_layers()
 	if not playable:
 		_show_error()
 		return
@@ -115,16 +169,44 @@ func _on_intro_finished() -> void:
 	if _intro.step == null:
 		_end_level()
 		return
-	if _staged:
-		_stage.frame(MechanicStage.Shot.QUESTION, 0.9)
-		_slide_card(true, 0.25)
-	else:
+	if _intro.seals.is_empty():
+		_begin_steps()
+		return
+	# «¡Sorteo de retos!»: las cartas de las rondas se voltean y muestran lo que tocó.
+	var reveal := DrawReveal.new(_intro.seals, _intro.seal_names, _intro.draw_title, _intro.draw_detail,
+		_intro.draw_tap, _intro.area.color)
+	reveal.finished.connect(_begin_steps, CONNECT_ONE_SHOT)
+	reveal.z_index = Z_OVERLAY
+	add_child(reveal)
+	move_child(reveal, _quwi.get_index())
+	_quwi.set_mood(&"cheer")
+
+
+func _begin_steps() -> void:
+	if not _staged:
 		var tween := create_tween()
 		tween.tween_property(_card, "modulate:a", 1.0, 0.25)
 	_show_step(_intro.step)
 
 
 # --- Armado -------------------------------------------------------------------------------
+
+## Los efectos del mundo (polvo, estrellas, emotes) tienen z propio para verse sobre los
+## personajes; la interfaz se apila más arriba para que nunca la tapen.
+func _stack_layers() -> void:
+	if _choices:
+		_choices.z_index = Z_CHOICES
+	_card_holder.z_index = Z_CARD
+	if _banner:
+		_banner.z_index = Z_BANNER
+	_fx_layer.z_index = Z_FX
+	_feedback.z_index = Z_FEEDBACK
+	_auto_bar.z_index = Z_FEEDBACK + 1
+	_quwi.z_index = Z_GUIDE
+	_bubble.z_index = Z_BUBBLE
+	_confetti.z_index = Z_CONFETTI
+	for node in _hud_nodes:
+		node.z_index = Z_HUD
 
 func _build_stage() -> void:
 	match _intro.mechanic:
@@ -190,6 +272,7 @@ func _build_peeking_atoq() -> void:
 
 func _build_hud() -> void:
 	var exit := Ui.compact(Ui.button(_intro.exit_label, "back", &"SoftButton"), 24)
+	_hud_nodes.append(exit)
 	exit.position = Vector2(16, 12) if _staged else Vector2(24, 22)
 	exit.pressed.connect(_on_exit)
 	add_child(exit)
@@ -214,12 +297,14 @@ func _build_hud() -> void:
 		_lives.set_lives(_intro.lives, _intro.lives_max)
 		_lives.position = Vector2(156, 20) if _staged else Vector2(30, 104)
 		add_child(_lives)
+		_hud_nodes.append(_lives)
 		_meter = DangerMeterView.new()
 		_meter.icon = METER_ICONS.get(_intro.mechanic, &"fox")
 		if not _staged:
 			_meter.segment_width = 24.0
 		_meter.set_value(_intro.danger, _intro.danger_max, false)
 		add_child(_meter)
+		_hud_nodes.append(_meter)
 		if _staged:
 			# Como en el diseño: vidas arriba a la izquierda, medidor al centro y avance a la derecha.
 			_meter.set_anchors_preset(Control.PRESET_CENTER_TOP)
@@ -235,6 +320,7 @@ func _build_hud() -> void:
 	_quipu.offset_right = -20 if _staged else -28
 	_quipu.offset_top = 6 if _staged else 16
 	add_child(_quipu)
+	_hud_nodes.append(_quipu)
 	if _staged:
 		_quipu.modulate = Color(1, 1, 1, 0.98)
 
@@ -324,7 +410,7 @@ func _build_content(step: StepViewModel) -> Control:
 		style.content_margin_top = 2
 		style.content_margin_bottom = 4
 		ribbon.add_theme_stylebox_override("panel", style)
-		ribbon.add_child(ActivityStyle.label(step.retry_label, 21, ActivityStyle.BROWN, false))
+		ribbon.add_child(ActivityStyle.label(step.twin_label if step.twin else step.retry_label, 21, ActivityStyle.BROWN, false))
 		middle.add_child(ribbon)
 	footer.add_child(middle)
 	_check = Ui.button(step.check_label, "check")
@@ -351,20 +437,78 @@ func _show_step(step: StepViewModel) -> void:
 	_quipu.set_states(step.progress)
 	if _stage:
 		_stage.question_shown(step)
+	if _staged and step.world_choice:
+		_enter_world(step)
+	else:
+		_enter_card(step)
+	_quwi.set_mood(&"joy")
+	_offer_hint(step)
+
+
+## Pregunta en la tarjeta: llega volteándose como una carta, con su sello en la esquina.
+func _enter_card(step: StepViewModel) -> void:
+	var from_world := _world
+	_world = false
+	if _banner:
+		_banner.lift_out()
+	if _choices:
+		_choices.clear()
 	var previous := _content
 	_content = _build_content(step)
-	_content.modulate.a = 0.0
 	_card.add_child(_content)
-	if previous:
-		var out := create_tween()
-		out.tween_property(previous, "modulate:a", 0.0, 0.15)
-		out.tween_callback(previous.queue_free)
-	var tween := create_tween()
-	tween.tween_interval(0.12 if previous else 0.0)
-	tween.tween_property(_content, "modulate:a", 1.0, 0.25)
+	if _staged and not _card_up:
+		_card_up = true
+		_stage.frame(MechanicStage.Shot.QUESTION, 0.8 if from_world else 0.9)
+		_slide_card(true, 0.15 if from_world else 0.25)
+	if previous and is_instance_valid(previous):
+		# Volteo de carta: se cierra de lado, cambia la pregunta y se abre con un rebote.
+		_content.visible = false
+		_card.pivot_offset = _card.size * 0.5
+		var flip := create_tween()
+		flip.tween_property(_card, "scale:x", 0.02, 0.14).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+		flip.tween_callback(func() -> void:
+			previous.queue_free()
+			_content.visible = true
+			Sounds.play(&"flip", 1.0, -4.0))
+		flip.tween_property(_card, "scale:x", 1.0, 0.24).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	else:
+		_content.modulate.a = 0.0
+		var tween := create_tween()
+		tween.tween_property(_content, "modulate:a", 1.0, 0.25)
+	_place_stamp(step)
 	_refresh_check()
 	_waiting = true
-	_quwi.set_mood(&"joy")
+
+
+## Pregunta en el mundo: la tarjeta baja, el cartel de la pregunta baja desde arriba y las opciones
+## aparecen como objetos de la mecánica.
+func _enter_world(step: StepViewModel) -> void:
+	_world = true
+	_activity = null
+	_check = null
+	if _content and is_instance_valid(_content):
+		_content.queue_free()
+	_content = null
+	_hide_stamp()
+	if _card_up or _card_holder.position.y < 1.0:
+		_card_up = false
+		_slide_card(false)
+	_stage.frame(MechanicStage.Shot.ACTION, 0.6)
+	_banner.fill(step, _intro.area.color)
+	var view := size if size.x > 64.0 else get_viewport_rect().size
+	_banner.drop_in(view, 72.0, minf(960.0, view.x - 300.0))
+	_hint = _banner.hint_button
+	var later := create_tween()
+	later.tween_interval(0.55)
+	later.tween_callback(func() -> void:
+		if _step != step or not _world:
+			return
+		var options: Array = step.data.get("options", [])
+		_choices.show_options(options, _stage.choice_kind(), _stage.choice_spots(options.size()), _intro.area.color)
+		_waiting = true)
+
+
+func _offer_hint(step: StepViewModel) -> void:
 	if not step.offer_text.is_empty():
 		var offer := DialogueViewModel.new()
 		offer.lines.append(DialogueLineViewModel.new(_intro.guide_name, step.offer_text, &"comfort"))
@@ -438,6 +582,52 @@ func _on_check() -> void:
 	_present_feedback(feedback)
 
 
+## Respondió tocando un objeto del mundo: se corrige igual que con la tarjeta, el objeto vuela a su
+## destino (o se deshace) y la mecánica reacciona a pantalla completa.
+func _on_world_pick(option_id: String) -> void:
+	if not _waiting or not _world:
+		return
+	var feedback := _presenter.submit(option_id)
+	if not feedback.accepted:
+		return
+	_waiting = false
+	_feedback_model = feedback
+	_answered += 1
+	_pulse_hint(false)
+	if _bubble.is_open():
+		_bubble.close()
+	_banner.hint_button.disabled = true
+	_quipu.set_states(feedback.progress)
+	_quwi.set_mood(feedback.mood)
+	if feedback.correct:
+		Sounds.play(&"streak" if feedback.streak > 0 and feedback.streak % 3 == 0 else &"correct")
+		_quwi.hop(34.0)
+		_quwi.squeak()
+		_quwi.emote(&"sparkle", 1.2)
+	else:
+		Sounds.play(&"wrong")
+		_quwi.emote(&"heart", 1.6)
+	if _meter:
+		_meter.set_value(feedback.danger, _intro.danger_max)
+	_stage.world_prop = feedback.correct
+	var target := _stage.choice_target(feedback)
+	var flight := _stage.choice_flight()
+	_choices.resolve(option_id, feedback.correct, target, flight)
+	# El cartel sube para que la reacción se vea entera; vuelve con la siguiente pregunta.
+	get_tree().create_timer(0.25).timeout.connect(_banner.lift_out)
+	if feedback.correct and _intro.mechanic == &"chase":
+		# El nudo recuperado vuela a su lugar en el quipu.
+		get_tree().create_timer(flight + 0.35).timeout.connect(func() -> void:
+			if not _ending:
+				StageFx.fly_knot(_fx_layer, target, _quipu.get_global_rect().get_center() - get_global_rect().position,
+					_intro.area.color, 0.55)
+				get_tree().create_timer(0.55).timeout.connect(func() -> void: Sounds.play(&"bead", 1.0, -4.0)))
+	var seconds := _stage.react(feedback)
+	get_tree().create_timer(clampf(seconds * 0.7, 1.1, 2.2)).timeout.connect(func() -> void:
+		if not _ending:
+			_present_feedback(feedback))
+
+
 ## La respuesta se ve en grande: la tarjeta baja, la cámara abre a toda la pantalla, la mecánica
 ## reacciona (salto, tropiezo, mordisco) y la tarjeta vuelve con la explicación.
 ## Reacción de la escena. Para que el nivel no se alargue ni se repita, solo los momentos grandes
@@ -471,14 +661,50 @@ func _present_feedback(feedback: FeedbackViewModel) -> void:
 	if _ending:
 		return
 	_feedback.fill(feedback)
-	_feedback.custom_minimum_size.x = _card.size.x - 40.0
-	_feedback.reset_size()
-	var target := Vector2(_card.position.x + 20.0, _card.position.y + _card.size.y - _feedback.size.y - 12.0)
+	var target: Vector2
+	if _world:
+		# En el mundo no hay tarjeta: la explicación sube hasta el borde de abajo.
+		_feedback.custom_minimum_size.x = size.x - _margin.x - _margin.z - 20.0
+		_feedback.reset_size()
+		target = Vector2(_margin.x + 10.0, size.y - _feedback.size.y - 16.0)
+	else:
+		_feedback.custom_minimum_size.x = _card.size.x - 40.0
+		_feedback.reset_size()
+		target = Vector2(_card.position.x + 20.0, _card.position.y + _card.size.y - _feedback.size.y - 12.0)
 	_feedback.slide_in(target, size.y + 20.0)
+	if feedback.correct and not feedback.final and not feedback.finished:
+		_start_auto_continue(target)
+
+
+## Tras un acierto, la explicación se cierra sola: una barra verde muestra cuánto falta. Tocar
+## «Seguir» antes la adelanta.
+func _start_auto_continue(at: Vector2) -> void:
+	_stop_auto_continue()
+	var model := _feedback_model
+	_auto_bar.visible = true
+	_auto_bar.position = Vector2(at.x + 24.0, at.y + _feedback.size.y - 12.0)
+	_auto_bar.size = Vector2(0.0, 6.0)
+	var full := _feedback.size.x - 48.0
+	_auto = create_tween()
+	_auto.tween_interval(0.45)
+	_auto.tween_property(_auto_bar, "size:x", full, AUTO_CONTINUE).set_trans(Tween.TRANS_LINEAR)
+	_auto.tween_callback(func() -> void:
+		_auto_bar.visible = false
+		if _feedback_model == model and _feedback.is_shown() and not _ending:
+			_on_continue())
+
+
+func _stop_auto_continue() -> void:
+	if _auto:
+		_auto.kill()
+		_auto = null
+	if _auto_bar:
+		_auto_bar.visible = false
 
 
 ## Baja (o sube) la tarjeta de la pregunta con un rebote suave.
 func _slide_card(up: bool, delay: float = 0.0) -> void:
+	_card_up = up
 	if _card_tween:
 		_card_tween.kill()
 	Sounds.play(&"card", 1.0 if up else 0.85, -6.0)
@@ -496,6 +722,7 @@ func _card_drop() -> float:
 
 
 func _on_continue() -> void:
+	_stop_auto_continue()
 	_feedback.dismiss()
 	if _feedback_model and _feedback_model.finished:
 		_end_level()
@@ -522,6 +749,7 @@ func _on_hint() -> void:
 func _on_exit() -> void:
 	var dialog := ConfirmDialog.new(_intro.exit_question, _intro.exit_detail, _intro.exit_confirm, _intro.exit_cancel)
 	dialog.confirmed.connect(func() -> void: exit_requested.emit())
+	dialog.z_index = Z_BUBBLE + 10
 	add_child(dialog)
 
 
@@ -532,6 +760,12 @@ func _end_level() -> void:
 		return
 	_ending = true
 	_waiting = false
+	_stop_auto_continue()
+	_hide_stamp()
+	if _banner:
+		_banner.lift_out()
+	if _choices:
+		_choices.clear()
 	var result := _presenter.finish()
 	if result.final:
 		_fade_card(0.0)
@@ -549,13 +783,33 @@ func _end_level() -> void:
 		if result.game_over:
 			_show_game_over(result)
 		else:
-			_show_results(result), CONNECT_ONE_SHOT)
+			_play_rain(result), CONNECT_ONE_SHOT)
 	if result.game_over:
 		_quwi.set_mood(&"comfort")
 		_stage.play_game_over()
 	else:
 		_quwi.celebrate()
 		_stage.play_payoff()
+
+
+## ¡Lluvia de nudos! Unos segundos para atrapar nudos con el dedo antes de los resultados.
+func _play_rain(result: LevelResultViewModel) -> void:
+	if result.rain_title.is_empty():
+		_show_results(result)
+		return
+	var rain := KnotRain.new()
+	rain.title = result.rain_title
+	rain.hint = result.rain_hint
+	rain.accent = _intro.area.color
+	rain.auto_play = demo_mode
+	rain.z_index = Z_OVERLAY
+	rain.finished.connect(func(caught: int) -> void:
+		if caught > 0:
+			result.lines.append(result.rain_line % caught)
+		_show_results(result), CONNECT_ONE_SHOT)
+	add_child(rain)
+	_quwi.set_mood(&"cheer")
+	_quwi.celebrate()
 
 
 func _fade_card(alpha: float) -> void:
@@ -610,6 +864,8 @@ func _show_final(result: LevelResultViewModel) -> void:
 
 func _present(overlay: Control) -> void:
 	_results = overlay
+	overlay.z_index = Z_OVERLAY
+	_quwi.z_index = Z_OVERLAY + 1
 	add_child(overlay)
 	move_child(_quwi, -1)
 	move_child(_confetti, -1)
@@ -661,6 +917,52 @@ func _shake() -> void:
 	for i in 6:
 		tween.tween_property(self, "position", Vector2(randf_range(-7, 7), randf_range(-5, 5)), 0.04)
 	tween.tween_property(self, "position", Vector2.ZERO, 0.05)
+
+
+# --- Sello del reto -----------------------------------------------------------------------
+
+## El sello del reto cae como una estampa en la esquina de la tarjeta, con su nombre.
+func _place_stamp(step: StepViewModel) -> void:
+	_hide_stamp()
+	if step.seal == &"":
+		return
+	_stamp = Control.new()
+	_stamp.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var icon := SealIcon.new(step.seal, 66.0)
+	icon.size = Vector2(66, 66)
+	var pill := PanelContainer.new()
+	var style := ActivityStyle.box(Color("#FFF1C9") if step.twin else ActivityStyle.CREAM,
+		SealIcon.colors_of(step.seal)[1], 4, 14, 3)
+	style.content_margin_left = 10
+	style.content_margin_right = 10
+	style.content_margin_top = 1
+	style.content_margin_bottom = 3
+	pill.add_theme_stylebox_override("panel", style)
+	pill.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var name := ActivityStyle.label(step.round_label, 17, ActivityStyle.INK, false)
+	pill.add_child(name)
+	_stamp.add_child(pill)
+	_stamp.add_child(icon)
+	_card_holder.add_child(_stamp)
+	pill.reset_size()
+	pill.position = Vector2(48.0, 18.0)
+	var width := 48.0 + pill.size.x
+	_stamp.position = Vector2(size.x - _margin.z - width - 26.0, _margin.y - 50.0)
+	_stamp.pivot_offset = Vector2(33, 33)
+	_stamp.rotation = -0.06
+	_stamp.scale = Vector2(1.8, 1.8)
+	_stamp.modulate.a = 0.0
+	var tween := _stamp.create_tween()
+	tween.tween_interval(0.3)
+	tween.tween_property(_stamp, "modulate:a", 1.0, 0.08)
+	tween.parallel().tween_property(_stamp, "scale", Vector2.ONE, 0.28).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tween.tween_callback(func() -> void: Sounds.play(&"stamp", 1.0, -5.0))
+
+
+func _hide_stamp() -> void:
+	if _stamp and is_instance_valid(_stamp):
+		_stamp.queue_free()
+	_stamp = null
 
 
 # --- Guía ---------------------------------------------------------------------------------
@@ -748,11 +1050,17 @@ func demo_question_id() -> String:
 
 
 func demo_answer(value: Variant) -> void:
-	if _activity and _waiting:
+	if _world:
+		_demo_pick = str(value)
+	elif _activity and _waiting:
 		_activity.apply_answer(value)
 
 
 func demo_check() -> void:
+	if _world:
+		if _waiting and _choices.has_options():
+			_choices.pick(_demo_pick)
+		return
 	_on_check()
 
 

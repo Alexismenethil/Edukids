@@ -11,6 +11,7 @@ var chapter: StringName = &""
 var stop := ""
 var version := ""
 var bundled := false
+var replaces_bundled := false
 var level_count := 0
 var has_final := false
 var enabled := false

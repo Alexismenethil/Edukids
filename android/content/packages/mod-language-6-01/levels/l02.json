@@ -7,7 +7,180 @@
   ],
   "items": [
     {
+      "id": "COM01-L02-03",
+      "round": "r1",
+      "type": "multiple_choice",
+      "prompt": "«La neblina era tan densa que no se veía ni la torre de la iglesia.» ¿Qué significa «densa» en esta oración?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Transparente",
+          "feedback": "Si fuera transparente, se vería la torre."
+        },
+        {
+          "id": "b",
+          "text": "Pequeña",
+          "feedback": "El texto dice que tapaba hasta la torre."
+        },
+        {
+          "id": "c",
+          "text": "Ruidosa",
+          "feedback": "La neblina no hace ruido."
+        },
+        {
+          "id": "d",
+          "text": "Espesa",
+          "correct": true
+        }
+      ],
+      "feedback": {
+        "correct": "¡Correcto! Era tan espesa que tapaba la vista.",
+        "incorrect": "La consecuencia te da la pista: no se veía nada."
+      },
+      "hint": "¿Qué tiene que tener la neblina para que no se vea una torre?",
+      "metadata": {
+        "competency": "COM.LEE",
+        "capacity": "Lee diversos tipos de textos escritos en su lengua materna",
+        "pisa": {
+          "category": "",
+          "process": "understand"
+        },
+        "difficulty": 1,
+        "estimated_seconds": 50
+      }
+    },
+    {
+      "id": "COM01-L02-03b",
+      "round": "r1",
+      "type": "multiple_choice",
+      "prompt": "«El río estaba tan crecido que nadie se atrevió a cruzarlo.» ¿Qué significa «crecido» en esta oración?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Con mucha agua",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Seco",
+          "feedback": "Si estuviera seco, se podría cruzar."
+        },
+        {
+          "id": "c",
+          "text": "Pequeño",
+          "feedback": "El texto dice que nadie se atrevió a cruzarlo."
+        },
+        {
+          "id": "d",
+          "text": "Limpio",
+          "feedback": "No habla de si el agua estaba limpia."
+        }
+      ],
+      "feedback": {
+        "correct": "¡Correcto! Llevaba tanta agua que era peligroso cruzarlo.",
+        "incorrect": "La consecuencia te da la pista: nadie se atrevió a cruzar."
+      },
+      "hint": "¿Por qué sería peligroso cruzar un río?",
+      "metadata": {
+        "competency": "COM.LEE",
+        "capacity": "Lee diversos tipos de textos escritos en su lengua materna",
+        "pisa": {
+          "category": "",
+          "process": "understand"
+        },
+        "difficulty": 1,
+        "estimated_seconds": 50
+      }
+    },
+    {
+      "id": "COM01-L02-03c",
+      "round": "r1",
+      "type": "multiple_choice",
+      "prompt": "«Killa estaba tan exhausta después de la faena que se durmió sentada.» ¿Qué significa «exhausta»?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Muy cansada",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Muy alegre",
+          "feedback": "La alegría no hace que alguien se duerma sentado."
+        },
+        {
+          "id": "c",
+          "text": "Enferma",
+          "feedback": "Fue después de la faena: trabajó mucho."
+        },
+        {
+          "id": "d",
+          "text": "Aburrida",
+          "feedback": "Trabajó en la faena: no estaba aburrida."
+        }
+      ],
+      "feedback": {
+        "correct": "¡Correcto! Trabajó tanto que se durmió sentada: estaba muy cansada.",
+        "incorrect": "Fíjate en lo que pasó: se durmió sentada después de trabajar."
+      },
+      "hint": "¿Qué le pasa a alguien después de trabajar mucho?",
+      "metadata": {
+        "competency": "COM.LEE",
+        "capacity": "Lee diversos tipos de textos escritos en su lengua materna",
+        "pisa": {
+          "category": "",
+          "process": "understand"
+        },
+        "difficulty": 1,
+        "estimated_seconds": 50
+      }
+    },
+    {
+      "id": "COM01-L02-02",
+      "round": "r1",
+      "type": "multiple_choice",
+      "prompt": "«Don Ignacio guardó sus gubias, barrió las virutas del suelo y cerró la caja con un pequeño candado. Al día siguiente, la familia Quispe vendría a recoger su pedido.» ¿Qué se puede inferir?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Don Ignacio es panadero.",
+          "feedback": "Las gubias y las virutas son de trabajar la madera, no el pan."
+        },
+        {
+          "id": "b",
+          "text": "Don Ignacio terminó un trabajo de madera por encargo.",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": "La familia Quispe ya recogió su pedido.",
+          "feedback": "Dice que vendrían «al día siguiente»."
+        },
+        {
+          "id": "d",
+          "text": "Don Ignacio perdió sus herramientas.",
+          "feedback": "Las guardó: no las perdió."
+        }
+      ],
+      "feedback": {
+        "correct": "¡Bien inferido! Las gubias y las virutas muestran que talla madera, y hay un pedido por entregar.",
+        "incorrect": "Inferir es usar pistas del texto: ¿qué herramienta es una gubia? ¿Qué deja en el suelo?"
+      },
+      "hint": "Las virutas son pedacitos de madera.",
+      "metadata": {
+        "competency": "COM.LEE",
+        "capacity": "Lee diversos tipos de textos escritos en su lengua materna",
+        "pisa": {
+          "category": "",
+          "process": "understand"
+        },
+        "difficulty": 2,
+        "estimated_seconds": 70
+      }
+    },
+    {
       "id": "COM01-L02-01",
+      "round": "r2",
       "type": "true_false",
       "prompt": "¿Estas oraciones tienen sentido? Verdadero si lo tienen; Falso si algo no encaja.",
       "statements": [
@@ -51,91 +224,53 @@
       }
     },
     {
-      "id": "COM01-L02-02",
-      "type": "multiple_choice",
-      "prompt": "«Don Ignacio guardó sus gubias, barrió las virutas del suelo y cerró la caja con un pequeño candado. Al día siguiente, la familia Quispe vendría a recoger su pedido.» ¿Qué se puede inferir?",
-      "options": [
+      "id": "COM01-L02-01b",
+      "round": "r2",
+      "type": "true_false",
+      "prompt": "¿Estas oraciones tienen sentido? Verdadero si lo tienen; Falso si algo no encaja.",
+      "statements": [
         {
-          "id": "a",
-          "text": "Don Ignacio es panadero.",
-          "feedback": "Las gubias y las virutas son de trabajar la madera, no el pan."
+          "id": "s1",
+          "text": "Como no había luz, Amaru prendió una vela para leer.",
+          "answer": true
         },
         {
-          "id": "b",
-          "text": "Don Ignacio terminó un trabajo de madera por encargo.",
-          "correct": true
+          "id": "s2",
+          "text": "Killa se abrigó con su chompa porque hacía mucho calor.",
+          "answer": false,
+          "feedback": "Con calor no hace falta abrigarse."
         },
         {
-          "id": "c",
-          "text": "La familia Quispe ya recogió su pedido.",
-          "feedback": "Dice que vendrían «al día siguiente»."
+          "id": "s3",
+          "text": "Aunque llovía, los danzantes siguieron bailando en la plaza.",
+          "answer": true
         },
         {
-          "id": "d",
-          "text": "Don Ignacio perdió sus herramientas.",
-          "feedback": "Las guardó: no las perdió."
+          "id": "s4",
+          "text": "El cóndor nadó hasta la cima del cerro.",
+          "answer": false,
+          "feedback": "El cóndor vuela; no nada hasta una cima."
         }
       ],
       "feedback": {
-        "correct": "¡Bien inferido! Las gubias y las virutas muestran que talla madera, y hay un pedido por entregar.",
-        "incorrect": "Inferir es usar pistas del texto: ¿qué herramienta es una gubia? ¿Qué deja en el suelo?"
+        "correct": "¡Atrapaste las trampas! Leer con atención es descubrir lo que no encaja.",
+        "incorrect": "Imagina cada escena: ¿podría pasar así?"
       },
-      "hint": "Las virutas son pedacitos de madera.",
+      "hint": "Fíjate en las palabras «porque» y «aunque».",
       "metadata": {
         "competency": "COM.LEE",
         "capacity": "Lee diversos tipos de textos escritos en su lengua materna",
         "pisa": {
           "category": "",
-          "process": "understand"
+          "process": "evaluate_reflect"
         },
-        "difficulty": 2,
+        "difficulty": 1,
         "estimated_seconds": 70
       }
     },
     {
-      "id": "COM01-L02-03",
-      "type": "multiple_choice",
-      "prompt": "«La neblina era tan densa que no se veía ni la torre de la iglesia.» ¿Qué significa «densa» en esta oración?",
-      "options": [
-        {
-          "id": "a",
-          "text": "Transparente",
-          "feedback": "Si fuera transparente, se vería la torre."
-        },
-        {
-          "id": "b",
-          "text": "Pequeña",
-          "feedback": "El texto dice que tapaba hasta la torre."
-        },
-        {
-          "id": "c",
-          "text": "Ruidosa",
-          "feedback": "La neblina no hace ruido."
-        },
-        {
-          "id": "d",
-          "text": "Espesa",
-          "correct": true
-        }
-      ],
-      "feedback": {
-        "correct": "¡Correcto! Era tan espesa que tapaba la vista.",
-        "incorrect": "La consecuencia te da la pista: no se veía nada."
-      },
-      "hint": "¿Qué tiene que tener la neblina para que no se vea una torre?",
-      "metadata": {
-        "competency": "COM.LEE",
-        "capacity": "Lee diversos tipos de textos escritos en su lengua materna",
-        "pisa": {
-          "category": "",
-          "process": "understand"
-        },
-        "difficulty": 1,
-        "estimated_seconds": 50
-      }
-    },
-    {
       "id": "COM01-L02-04",
+      "round": "r3",
       "type": "matching",
       "prompt": "Une cada causa con su efecto.",
       "left": [
@@ -213,7 +348,87 @@
       }
     },
     {
+      "id": "COM01-L02-04b",
+      "round": "r3",
+      "type": "matching",
+      "prompt": "Une cada causa con su efecto.",
+      "left": [
+        {
+          "id": "c1",
+          "text": "Se olvidó la olla en el fogón."
+        },
+        {
+          "id": "c2",
+          "text": "Estudió todas las tardes."
+        },
+        {
+          "id": "c3",
+          "text": "Dejaron abierta la puerta del corral."
+        },
+        {
+          "id": "c4",
+          "text": "Sembraron en tierra con abono."
+        }
+      ],
+      "right": [
+        {
+          "id": "f2",
+          "text": "Aprobó el examen con buena nota."
+        },
+        {
+          "id": "f3",
+          "text": "Las ovejas salieron a la chacra."
+        },
+        {
+          "id": "f4",
+          "text": "Las plantas crecieron fuertes."
+        },
+        {
+          "id": "f5",
+          "text": "Llovió toda la noche."
+        },
+        {
+          "id": "f1",
+          "text": "La sopa se quemó."
+        }
+      ],
+      "pairs": [
+        [
+          "c1",
+          "f1"
+        ],
+        [
+          "c2",
+          "f2"
+        ],
+        [
+          "c3",
+          "f3"
+        ],
+        [
+          "c4",
+          "f4"
+        ]
+      ],
+      "feedback": {
+        "correct": "¡Muy bien! Cada efecto es lo que pasa por su causa.",
+        "incorrect": "Pregúntate: ¿qué pasa después y por qué?"
+      },
+      "hint": "Si una puerta queda abierta, ¿qué pueden hacer los animales?",
+      "metadata": {
+        "competency": "COM.LEE",
+        "capacity": "Lee diversos tipos de textos escritos en su lengua materna",
+        "pisa": {
+          "category": "",
+          "process": "understand"
+        },
+        "difficulty": 2,
+        "estimated_seconds": 80
+      }
+    },
+    {
       "id": "COM01-L02-05",
+      "round": "r4",
       "type": "multiple_choice",
       "prompt": "«¡Ven a la Feria del Libro de Huamanga! Habrá cuentacuentos, talleres de dibujo y libros a mitad de precio. Sábado 8, de 9 a. m. a 5 p. m., en la plaza.» ¿Para qué se escribió este texto?",
       "options": [
@@ -255,7 +470,51 @@
       }
     },
     {
+      "id": "COM01-L02-05b",
+      "round": "r4",
+      "type": "multiple_choice",
+      "prompt": "«Para preparar chicha morada: hierve el maíz morado con cáscaras de piña y canela. Cuela, deja enfriar y agrega azúcar y limón.» ¿Para qué se escribió este texto?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Para enseñar a preparar algo.",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Para contar una leyenda.",
+          "feedback": "No hay personajes ni una historia."
+        },
+        {
+          "id": "c",
+          "text": "Para invitar a una fiesta.",
+          "feedback": "No menciona la fecha ni el lugar de un evento."
+        },
+        {
+          "id": "d",
+          "text": "Para dar una opinión.",
+          "feedback": "No dice qué piensa el autor: da pasos."
+        }
+      ],
+      "feedback": {
+        "correct": "¡Exacto! Es una receta: da los pasos para preparar algo.",
+        "incorrect": "Mira los verbos: hierve, cuela, agrega… ¿Qué busca el texto?"
+      },
+      "hint": "Las recetas dan instrucciones.",
+      "metadata": {
+        "competency": "COM.LEE",
+        "capacity": "Lee diversos tipos de textos escritos en su lengua materna",
+        "pisa": {
+          "category": "",
+          "process": "evaluate_reflect"
+        },
+        "difficulty": 2,
+        "estimated_seconds": 60
+      }
+    },
+    {
       "id": "COM01-L02-06",
+      "round": "r5",
       "type": "multiple_choice",
       "prompt": "«La tuna crece en lugares secos de la sierra. Sus frutos pueden ser verdes, rojos o morados. Además, en sus pencas vive la cochinilla, un insecto del que se obtiene un tinte rojo para teñir tejidos.» ¿Cuál es el tema del texto?",
       "options": [
@@ -285,6 +544,49 @@
         "incorrect": "El tema es aquello de lo que hablan todas las oraciones."
       },
       "hint": "¿Qué palabra se repite o se retoma en cada oración?",
+      "metadata": {
+        "competency": "COM.LEE",
+        "capacity": "Lee diversos tipos de textos escritos en su lengua materna",
+        "pisa": {
+          "category": "",
+          "process": "understand"
+        },
+        "difficulty": 2,
+        "estimated_seconds": 60
+      }
+    },
+    {
+      "id": "COM01-L02-06b",
+      "round": "r5",
+      "type": "multiple_choice",
+      "prompt": "«La vicuña vive en la puna, sobre los 3 500 metros. Su fibra es muy fina y abrigadora. Desde tiempos de los incas se la cuida en el chaccu: se la reúne, se la esquila y luego se la suelta.» ¿Cuál es el tema del texto?",
+      "options": [
+        {
+          "id": "a",
+          "text": "La vicuña",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Los incas",
+          "feedback": "Los incas se mencionan por su relación con la vicuña."
+        },
+        {
+          "id": "c",
+          "text": "El frío de la puna",
+          "feedback": "El lugar es un detalle sobre dónde vive."
+        },
+        {
+          "id": "d",
+          "text": "Los tejidos",
+          "feedback": "La fibra se menciona, pero el tema es otro."
+        }
+      ],
+      "feedback": {
+        "correct": "¡Muy bien! Todas las oraciones hablan de la vicuña.",
+        "incorrect": "El tema es aquello de lo que hablan todas las oraciones."
+      },
+      "hint": "¿De qué animal hablan todas las oraciones?",
       "metadata": {
         "competency": "COM.LEE",
         "capacity": "Lee diversos tipos de textos escritos en su lengua materna",

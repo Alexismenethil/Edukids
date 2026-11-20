@@ -202,6 +202,7 @@
     },
     {
       "id": "CYT-R01-05",
+      "round": "r2",
       "type": "multiple_choice",
       "prompt": "Killa quiere saber si más luz cambia el crecimiento. ¿Qué comparación es más justa?",
       "options": [
@@ -244,6 +245,7 @@
     },
     {
       "id": "CYT-R01-06",
+      "round": "r2",
       "type": "multiple_choice",
       "prompt": "Dos platos iguales con la misma cantidad de agua quedan en el mismo lugar. Uno está tapado. Días después, el destapado tiene menos agua. ¿Qué explicación es más razonable?",
       "options": [
@@ -286,6 +288,7 @@
     },
     {
       "id": "CYT-R01-07",
+      "round": "r3",
       "type": "multiple_choice",
       "prompt": "En tres días se midieron 19 °C, 22 °C y 20 °C. ¿Cuál afirmación coincide con esos datos?",
       "options": [
@@ -328,6 +331,7 @@
     },
     {
       "id": "CYT-R01-08",
+      "round": "r3",
       "type": "multiple_choice",
       "prompt": "Una escuela observó menos mariposas después de retirar flores del jardín. ¿Qué sería prudente concluir?",
       "options": [

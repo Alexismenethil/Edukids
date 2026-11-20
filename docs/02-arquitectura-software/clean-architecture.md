@@ -124,7 +124,7 @@ La animación vive en las escenas, pero las **reglas** viven en el dominio. Por 
 
 | Capa | Carpeta en `backend/` | Contenido |
 | --- | --- | --- |
-| Dominio | `src/domain/` | `TeacherAccount`, `TeacherCode`, `Challenge`, `ChallengeItem`, `Package` y las reglas de validación del formato de paquete |
+| Dominio | `src/domain/` y `shared/` | `TeacherAccount`, `TeacherSession`, `Challenge` y `PublishedPackage`; las reglas del formato de paquete y de los retos están en `shared/` ([ADR-018](../01-analisis-de-sistema/decisiones/ADR-018-reglas-comunes-de-los-retos.md)) |
 | Aplicación | `src/application/` | Casos de uso (`ListCatalog`, `PublishChallenge`, `PublishOfficialModule`, `RegisterTeacher`, `Login`) y puertos (`ChallengeRepository`, `PackageStorage`, `PackageBuilder`, `PasswordHasher`, `TokenService`) |
 | Adaptadores de entrada | `src/interfaces/http/` | Rutas de Fastify, esquemas Zod y presentadores JSON |
 | Adaptadores de salida | `src/infrastructure/` | Repositorios Prisma, almacenamiento S3, ZIP y SHA-256, hash de contraseñas y tokens |
@@ -134,9 +134,9 @@ La animación vive en las escenas, pero las **reglas** viven en el dominio. Por 
 
 | Capa | Carpeta en `web/` | Contenido |
 | --- | --- | --- |
-| Dominio | `src/domain/` | Modelo del reto y sus validaciones (las mismas reglas del formato de paquete) |
+| Dominio | `src/domain/` y `shared/` | Modelo del reto y sus validaciones: las mismas reglas del formato de paquete y la misma corrección del juego, desde `shared/` |
 | Aplicación | `src/application/` | Casos de uso del panel: crear, editar, previsualizar y publicar un reto |
-| Infraestructura | `src/infrastructure/` | Cliente HTTP de la API y conversión de PDF a imágenes con pdf.js |
+| Infraestructura | `src/infrastructure/` | Cliente HTTP de la API (y, más adelante, la conversión de PDF a imágenes con pdf.js) |
 | Interfaz | `src/ui/` | Páginas y componentes React |
 
 ## Verificación automática

@@ -22,4 +22,5 @@ Cada decisión se documenta como un ADR (registro de decisión de arquitectura) 
 | [ADR-014](decisiones/ADR-014-calificacion-escala-cneb.md) | Calificación con la escala del CNEB | Aceptada | Coherencia con la evaluación de primaria en el Perú. |
 | [ADR-015](decisiones/ADR-015-arte-2d-y-audio-sin-voces.md) | Arte 2D caricaturesco y audio sin voces | Aceptada | Estilo limpio, liviano y fácil de producir. |
 | [ADR-016](decisiones/ADR-016-contenidos-cneb-estilo-pisa.md) | Contenidos del CNEB con estilo PISA en tres áreas | Aceptada | Aprendizajes del grado con evaluación auténtica. |
-| [ADR-017](decisiones/ADR-017-stack-backend-y-panel.md) | Tecnologías del backend y del panel | Propuesta | Experiencia previa del autor y adaptadores reemplazables. |
+| [ADR-017](decisiones/ADR-017-stack-backend-y-panel.md) | Tecnologías del backend y del panel | Aceptada | Experiencia previa del autor y adaptadores reemplazables. |
+| [ADR-018](decisiones/ADR-018-reglas-comunes-de-los-retos.md) | Reglas comunes de los retos en `shared/` | Aceptada | El panel, la API y el juego corrigen y validan igual. |

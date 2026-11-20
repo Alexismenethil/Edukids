@@ -125,11 +125,36 @@ func _process(delta: float) -> void:
 	world.cam_x = lerpf(world.cam_x, target, minf(1.0, delta * 2.5))
 
 
+func choice_kind() -> StringName:
+	return WorldChoices.FRUIT
+
+
+## Las frutas flotan en el agua de adelante, entre el muelle y Coco.
+func choice_spots(count: int) -> Array[Vector2]:
+	var spots: Array[Vector2] = []
+	for i in count:
+		var x := 470.0 + (i - (count - 1) * 0.5) * 215.0 + 120.0
+		spots.append(view_point(actors, Vector2(x, 682.0 + 20.0 * (i % 2))))
+	return spots
+
+
+## Coco salta y atrapa la fruta en el aire.
+func choice_target(_feedback: FeedbackViewModel) -> Vector2:
+	var apex := _coco.position + Vector2(-30.0, -150.0)
+	return view_point(actors, apex + Vector2(-193.0, -68.0) * COCO_SCALE + Vector2(-10.0, -24.0))
+
+
+func choice_flight() -> float:
+	return 0.7
+
+
 func react(feedback: FeedbackViewModel) -> float:
 	danger = feedback.danger
 	if feedback.correct:
-		_feed()
+		_feed(world_prop)
+		world_prop = false
 		return 2.4
+	world_prop = false
 	if feedback.life_lost:
 		_bite_knot()
 		return 3.0
@@ -196,7 +221,8 @@ func play_game_over() -> void:
 
 
 ## Acierto: el avatar lanza una fruta en arco y Coco salta fuera del agua para atraparla al vuelo.
-func _feed() -> void:
+## Si el estudiante tocó una fruta del agua (`picked`), esa es la que vuela y el avatar no lanza otra.
+func _feed(picked: bool = false) -> void:
 	_busy = true
 	var kind: StringName = FRUITS[_thrown % FRUITS.size()]
 	_thrown += 1
@@ -204,24 +230,27 @@ func _feed() -> void:
 	_basket.remaining = maxi(0, total - _thrown)
 	_coco.set_mood(&"calm")
 	_avatar.hop(26.0)
-	var fruit := FruitSprite.new()
-	fruit.kind = kind
-	fruit.size_factor = 2.0
-	fruit.position = _avatar.position + Vector2(30, -150)
-	fruit.z_index = 4
-	actors.add_child(fruit)
 	var start := _coco.position
 	var apex := start + Vector2(-30.0, -150.0)
 	var catch_at := apex + Vector2(-193.0, -68.0) * COCO_SCALE + Vector2(-10.0, -24.0)
-	var from := fruit.position
-	var throw := create_tween()
-	throw.tween_method(func(t: float) -> void:
-		var peak := Vector2((from.x + catch_at.x) * 0.5, minf(from.y, catch_at.y) - 160.0)
-		fruit.position = from.lerp(peak, t).lerp(peak.lerp(catch_at, t), t)
-		fruit.rotation = t * 7.0
-		_avatar.look_at_point(fruit.global_position, 0.4)
-		_coco.look_at_point(fruit.global_position, 0.4), 0.0, 1.0, 0.85).set_trans(Tween.TRANS_SINE)
-	throw.tween_callback(fruit.queue_free)
+	if picked:
+		_coco.look_at_point(actors.get_global_transform() * catch_at, 0.4)
+	else:
+		var fruit := FruitSprite.new()
+		fruit.kind = kind
+		fruit.size_factor = 2.0
+		fruit.position = _avatar.position + Vector2(30, -150)
+		fruit.z_index = 4
+		actors.add_child(fruit)
+		var from := fruit.position
+		var throw := create_tween()
+		throw.tween_method(func(t: float) -> void:
+			var peak := Vector2((from.x + catch_at.x) * 0.5, minf(from.y, catch_at.y) - 160.0)
+			fruit.position = from.lerp(peak, t).lerp(peak.lerp(catch_at, t), t)
+			fruit.rotation = t * 7.0
+			_avatar.look_at_point(fruit.global_position, 0.4)
+			_coco.look_at_point(fruit.global_position, 0.4), 0.0, 1.0, 0.85).set_trans(Tween.TRANS_SINE)
+		throw.tween_callback(fruit.queue_free)
 	var leap := create_tween()
 	leap.tween_interval(0.3)
 	leap.tween_property(_coco, "position:y", start.y + 14.0, 0.14).set_trans(Tween.TRANS_SINE)
@@ -251,6 +280,7 @@ func _feed() -> void:
 	leap.tween_callback(func() -> void:
 		StageFx.burst(actors, Vector2(start.x - 60.0, FRONT_WATER), &"splash", 34)
 		_ripples.ring(Vector2(start.x - 60.0, FRONT_WATER + 6.0))
+		world.ripple(Vector2(start.x - 60.0, FRONT_WATER + 6.0))
 		shake(4.0, 0.25))
 	leap.tween_property(_coco, "rotation", 0.0, 0.3).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
 	leap.tween_callback(func() -> void:
@@ -276,7 +306,8 @@ func _grumble() -> void:
 		shake(5.0, 0.3)
 		StageFx.float_text(actors, "¡Ñac!", _mouth() + Vector2(-20, -90), Color("#FFD1D8"), 42)
 		StageFx.burst(actors, Vector2(_coco.position.x + 190.0, FRONT_WATER), &"splash", 30)
-		_ripples.ring(Vector2(_coco.position.x + 190.0, FRONT_WATER + 6.0)))
+		_ripples.ring(Vector2(_coco.position.x + 190.0, FRONT_WATER + 6.0))
+		world.ripple(Vector2(_coco.position.x + 190.0, FRONT_WATER + 6.0)))
 	tween.tween_interval(1.2)
 	tween.tween_callback(_coco.set_mood.bind(&"calm"))
 
@@ -295,6 +326,7 @@ func _tail_soak() -> void:
 		StageFx.burst(actors, Vector2(_coco.position.x + 200.0, FRONT_WATER), &"splash", 34)
 		StageFx.burst(actors, _avatar.position + Vector2(40, -150), &"splash", 12)
 		_ripples.ring(Vector2(_coco.position.x + 200.0, FRONT_WATER + 6.0))
+		world.ripple(Vector2(_coco.position.x + 200.0, FRONT_WATER + 6.0))
 		_avatar.play(&"flinch")
 		_avatar.emote(&"sweat", 1.2))
 	tween.tween_interval(1.1)

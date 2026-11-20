@@ -105,11 +105,14 @@ mod-math-6-01-1.0.0.zip
 
 ## Archivo de nivel
 
-Cada nivel tiene un saludo del guía y una lista de ítems. Todos los ítems comparten estos campos:
+Cada nivel tiene un saludo del guía y una lista de ítems. Opcionalmente, `draw` indica cuántas rondas
+juega cada intento (ver [Banco de retos](#banco-de-retos-rondas-y-variantes)). Todos los ítems comparten
+estos campos:
 
 | Campo | Obligatorio | Descripción |
 | --- | --- | --- |
 | `id` | Sí | Identificador único dentro del paquete. |
+| `round` | No | Ronda del nivel. Los ítems con el mismo `round` son variantes de un mismo reto: en cada intento se juega una sola (RN-20). Un ítem sin `round` es una ronda con una sola variante. |
 | `type` | Sí | Tipo de ítem (ver la tabla siguiente). |
 | `prompt` | Sí | Enunciado. |
 | `image` | No | Ruta de una imagen del paquete. |
@@ -188,9 +191,50 @@ Cada nivel tiene un saludo del guía y una lista de ítems. Todos los ítems com
 }
 ```
 
+## Banco de retos (rondas y variantes)
+
+Un nivel es una fila de **rondas** que va de lo más fácil a lo más difícil. Cada ronda puede tener
+varias **variantes** del mismo reto: ítems que trabajan lo mismo con otros datos, otro contexto u otro
+tipo de actividad. En cada intento (RN-20):
+
+- Se juega una variante por ronda, sorteada. Así la primera pregunta no es siempre la misma y dos
+  compañeros de carpeta reciben retos distintos.
+- Si el nivel tiene `draw`, solo se juegan esa cantidad de rondas, sorteadas sin cambiar su orden.
+- Si el estudiante ya jugó el nivel, el sorteo prefiere las variantes que no le tocaron en su intento
+  anterior.
+- Una pregunta fallada vuelve al final como su **reto gemelo**: otra variante de la misma ronda (si la
+  ronda tiene una sola, vuelve la misma pregunta).
+- El sorteo usa el id del intento como semilla: al continuar un nivel (RF-14) se rehace igual.
+- El juego muestra un sello andino por variante (Inti, Killa, Chakana, Tika, Chaska, Sara) para que cada
+  estudiante sepa qué reto le tocó.
+
+| Límite | Valor |
+| --- | --- |
+| Ítems en el banco de un nivel (todas las variantes) | 60 |
+| Preguntas en un intento (cada pregunta de una unidad de lectura cuenta) | 20 |
+| `draw` | De 1 a la cantidad de rondas |
+
+```json
+{
+  "id": "L01",
+  "title": "Carrera de cálculo en el Qhapaq Ñan",
+  "guide_intro": ["¡Atoq se llevó los nudos de los números!"],
+  "items": [
+    { "id": "MAT01-L01-02", "round": "r1", "type": "multiple_choice", "prompt": "3/4 de 48 = ▢", "...": "..." },
+    { "id": "MAT01-L01-02b", "round": "r1", "type": "multiple_choice", "prompt": "2/3 de 27 = ▢", "...": "..." },
+    { "id": "MAT01-L01-01", "round": "r2", "type": "numeric", "prompt": "Un chasqui recorre 4,5 km…", "...": "..." },
+    { "id": "MAT01-L01-01b", "round": "r2", "type": "numeric", "prompt": "Una llama de carga avanza…", "...": "..." },
+    { "id": "MAT01-L01-06", "type": "multi_select", "prompt": "¿Qué números son múltiplos de 4 y de 6?", "...": "..." }
+  ]
+}
+```
+
+Con `"draw": 5` en un nivel de 8 ítems sin `round`, cada intento juega 5 de los 8, en el orden del archivo.
+
 ## Cómo se juega cada ítem
 
 - Las preguntas de una unidad de lectura se presentan una por una, con el estímulo a la vista; cada una cuenta como una pregunta del nivel.
+- Una pregunta de opción única con 2 a 4 opciones cortas (hasta 18 caracteres y sin imágenes) se responde en el mundo de la mecánica: las opciones aparecen como nudos, frutas o tablas que se tocan. En el desafío final siempre se responde en la tarjeta.
 - Las respuestas escritas se comparan sin mayúsculas, sin tildes y sin signos de puntuación.
 - Las opciones de `ordering`, `matching` (columna derecha), `classification` y el banco de palabras se desordenan al mostrarse; la secuencia de `ordering` nunca aparece ya resuelta.
 - El `feedback` propio de una opción, afirmación o distractor se muestra cuando el estudiante elige esa parte; si no tiene, se usa el `incorrect` del ítem.
@@ -215,15 +259,17 @@ El juego trae en `android/content/packages/` los paquetes de la parada de Huaman
 
 | Paquetes | Número | Niveles |
 | --- | --- | --- |
-| `mod-math-6-00`, `mod-language-6-00`, `mod-science-6-00` | 0 (calentamiento) | Un nivel clásico de 8 preguntas con los tipos de ítem P1 |
-| `mod-*-6-01-practica` | 1 | Retos adicionales: fracciones y probabilidad, comprensión lectora e interpretación de datos |
-| `mod-math-6-01`, `mod-language-6-01`, `mod-science-6-01` | 1 | Borrador del módulo 1: tres niveles con las mecánicas de persecución, puente y caimán (6 a 8 preguntas, de dificultad básica a avanzada) y un desafío final de 12 preguntas |
+| `mod-math-6-00`, `mod-language-6-00`, `mod-science-6-00` | 0 (calentamiento) | Un nivel con mecánica (caimán, puente o persecución) que sortea 4 a 6 preguntas de los tipos de ítem P1 |
+| `mod-*-6-01-practica` | 1 | Retos adicionales con mecánica: fracciones y probabilidad, comprensión lectora (una de dos lecturas) e interpretación de datos |
+| `mod-math-6-01`, `mod-language-6-01`, `mod-science-6-01` | 1 | Borrador del módulo 1: tres niveles de 5 rondas con variantes (la primera, con 2 a 4) y las mecánicas de persecución, puente y caimán, y un desafío final de 7 u 8 preguntas sorteadas de un banco de 8 a 12 |
+
+Desde la versión 1.1.0 de estos paquetes (que pide EduKids 0.3.0), todos los niveles tienen banco de retos.
 
 En cada parada, los niveles de un área forman un sendero: primero los de práctica (por número de módulo y posición) y al final el desafío final.
 
 ## Integridad y validación
 
-1. El catálogo publica el SHA-256 del ZIP; la tablet lo compara al terminar la descarga.
+1. El catálogo publica el SHA-256 del ZIP; la tablet lo compara al terminar la descarga (ver la [API del catálogo](api-del-catalogo.md)).
 2. `checksums.sha256` lista el SHA-256 de cada archivo; la tablet lo verifica después de descomprimir, también en la importación por USB.
 3. El instalador aplica las reglas de contenido y valida el manifiesto antes de mover los archivos a su carpeta definitiva (ver [flujo de instalación](../02-arquitectura-software/flujos-principales.md)).
 4. Fase posterior (P3): firma digital de los paquetes oficiales.

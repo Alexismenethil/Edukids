@@ -28,3 +28,17 @@ var labels := {}
 var final := false
 ## La vista la marca cuando la tarjeta es más baja (hay escena de mecánica arriba).
 var short := false
+## Banco de retos (RN-20): sello de la variante que tocó («inti», «killa»…), su nombre y la
+## etiqueta «Reto 2 · Killa». Vacíos si el nivel no tiene sorteo.
+var seal: StringName = &""
+var seal_name := ""
+var round_label := ""
+var round_number := 1
+## Repaso con el reto gemelo y su cinta («¡Reto gemelo!»).
+var twin := false
+var twin_label := ""
+## Las opciones caben en objetos del mundo (piedras, frutas, tablas): selección única, de 2 a 4
+## opciones cortas y sin imágenes. La escena de la mecánica puede mostrarlas ahí.
+var world_choice := false
+## Qué tocar en el mundo: «Toca el nudo con la respuesta correcta», según la mecánica.
+var world_tip := ""

@@ -1,12 +1,17 @@
 class_name PackagesView
 extends VBoxContainer
 ## Pestaña «Paquetes» del modo docente: los paquetes de la tablet con su habilitación por sección
-## (RF-09) y la importación de un paquete copiado por USB o por cable (RF-19).
+## (RF-09), el catálogo en línea para descargar (RF-06 y RF-07) y la importación de un paquete
+## copiado por USB o por cable (RF-19).
 
 ## Aviso breve para el docente (lo muestra el panel).
 signal notice(text: String)
+## Hay una descarga en curso (el modo docente no se cierra solo).
+signal activity
 
 var _presenter: PackagesPresenter
+var _catalog_presenter: CatalogPresenter
+var _catalog: CatalogDialog
 var _sections: Array[SectionTabViewModel] = []
 var _section_id := ""
 var _section_label := ""
@@ -17,9 +22,10 @@ var _dialog_list: VBoxContainer
 var _dialog_result: Label
 
 
-func setup(presenter: PackagesPresenter, sections: Array[SectionTabViewModel]) -> void:
+func setup(presenter: PackagesPresenter, sections: Array[SectionTabViewModel], catalog: CatalogPresenter = null) -> void:
 	_presenter = presenter
 	_sections = sections
+	_catalog_presenter = catalog
 
 
 func _ready() -> void:
@@ -29,10 +35,16 @@ func _ready() -> void:
 	var hint := Ui.label("Elige qué módulos y retos aparecen en el mapa de cada sección.", &"HintLabel")
 	var heading := Ui.vbox(2, [title, hint])
 	heading.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var import := Ui.compact(Ui.button("Importar paquete", "plus"), 24)
+	var import := Ui.compact(Ui.button("Importar paquete", "plus", &"SoftButton"), 24)
 	import.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	import.pressed.connect(open_import)
-	add_child(Ui.hbox(16, [heading, import]))
+	var actions := Ui.hbox(12, [import])
+	if _catalog_presenter:
+		var online := Ui.compact(Ui.button("Catálogo en línea", "packages"), 24)
+		online.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+		online.pressed.connect(open_catalog)
+		actions.add_child(online)
+	add_child(Ui.hbox(16, [heading, actions]))
 	var chips := Ui.hbox(10)
 	for tab in _sections:
 		var chip := Ui.chip(tab.label, _group)
@@ -200,6 +212,22 @@ func _browse() -> void:
 				install_file(paths[0]))
 
 
+## Abre el catálogo en línea para descargar paquetes (lo usa también el modo demostración).
+func open_catalog() -> CatalogDialog:
+	if _catalog_presenter == null:
+		return null
+	if _catalog and is_instance_valid(_catalog):
+		_catalog.close()
+	_catalog = CatalogDialog.new()
+	_catalog.installed.connect(func() -> void:
+		notice.emit("Paquete instalado. Habilítalo para cada sección que lo vaya a usar.")
+		show_section(_section_id))
+	_catalog.activity.connect(func() -> void: activity.emit())
+	get_tree().root.add_child(_catalog)
+	_catalog.open(_catalog_presenter)
+	return _catalog
+
+
 ## Cierra la ventana de importar (si está abierta).
 func close_import() -> void:
 	if _dialog:
@@ -220,3 +248,5 @@ func demo_set_access(package_id: String, enabled: bool, final_open: bool) -> voi
 
 func _exit_tree() -> void:
 	close_import()
+	if _catalog and is_instance_valid(_catalog):
+		_catalog.close()

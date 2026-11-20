@@ -69,7 +69,7 @@ Prioridades: **P1** = MVP; **P2** = mejora del piloto; **P3** = fase posterior. 
 
 | Código | Requisito | Descripción | Prioridad | Criterio de aceptación |
 | --- | --- | --- | --- | --- |
-| RF-39 | Crear retos | El docente crea un reto: elige capítulo, área y mecánica, y redacta preguntas con imágenes, retroalimentación y pistas. | P1 | El panel no guarda un reto sin respuesta correcta o sin retroalimentación. |
+| RF-39 | Crear retos | El docente crea un reto: elige capítulo, área y mecánica, y redacta preguntas con imágenes, retroalimentación y pistas. | P1 | El panel no publica un reto sin respuesta correcta o sin retroalimentación; el borrador se guarda solo y muestra qué falta. |
 | RF-40 | Vista previa del reto | El docente prueba el reto en el navegador antes de publicarlo. | P2 | La vista previa aplica las mismas reglas de corrección que el juego. |
 | RF-41 | Publicar reto | Al publicar, el backend genera un paquete versionado (ZIP, manifiesto y SHA-256) asociado al código del docente. | P1 | El reto aparece en el catálogo de las tablets configuradas con ese código. |
 | RF-42 | Fichas PDF en el panel | El panel convierte cada página de un PDF a imagen al publicar. | P2 | Las páginas se leen con claridad en la tablet. |
@@ -100,3 +100,4 @@ Prioridades: **P1** = MVP; **P2** = mejora del piloto; **P3** = fase posterior. 
 | RN-17 | En las unidades de lectura el texto siempre está disponible y no hay límite de tiempo; el tiempo se registra solo para los reportes. |
 | RN-18 | Dentro de un módulo, los niveles se desbloquean en orden; el desafío final se abre al completar los niveles de práctica o cuando el docente lo habilita. |
 | RN-19 | Los retos no deben incluir nombres ni datos personales de estudiantes; el panel lo advierte antes de publicar. |
+| RN-20 | Banco de retos: en cada intento se sortea una variante por ronda del nivel (y, si el nivel lo indica, qué rondas se juegan, sin cambiar su orden); la revancha prefiere variantes no jugadas en el intento anterior y una pregunta fallada vuelve como otra variante de su ronda. El sorteo se rehace igual al continuar un intento. |

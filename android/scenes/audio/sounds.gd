@@ -1,18 +1,22 @@
 class_name Sounds
 extends RefCounted
-## Efectos de sonido del juego, por nombre: `Sounds.play(&"correct")`. Son sonidos cortos y suaves,
-## afinados con la música (ver tools/audio/make_sfx.py). Suenan en el bus SFX, así respetan el
-## botón de sonido. Un mismo efecto no se repite más de una vez cada 60 ms, para que varias
-## ráfagas a la vez no lo amontonen.
+## Efectos de sonido del juego, por nombre: `Sounds.play(&"correct")`. Son sonidos cortos y suaves.
+## La mayoría son grabaciones reales de los paquetes CC0 de Kenney (cuerdas pizzicato y tambores
+## metálicos para las respuestas, madera, papel, tela y fichas para la acción; ver
+## assets/audio/music/CREDITOS.md); el salpicón, el mordisco, el silbido y el de la portada se
+## sintetizan con tools/audio/make_sfx.py. Suenan en el bus SFX, así respetan el botón de sonido.
+## Un mismo efecto no se repite más de una vez cada 60 ms, para que varias ráfagas a la vez no lo
+## amontonen.
 ##
-## Interfaz: tap, check, card, hint, pop, title.
+## Interfaz: tap, check, card, flip, stamp, hint, pop, title, draw.
 ## Respuestas: correct, wrong, streak, life, win, lose.
-## Acción: hop, whoosh, land, impact, splash, chomp, plank, star, sparkle.
+## Acción: hop, whoosh, land, impact, splash, chomp, plank, creak, bead, star, sparkle.
 
 const FOLDER := "res://assets/audio/sfx/sfx_%s.wav"
 const VOICES := 8
-const NAMES: Array[StringName] = [&"tap", &"check", &"card", &"hint", &"pop", &"title", &"correct", &"wrong", &"streak",
-	&"life", &"win", &"lose", &"hop", &"whoosh", &"land", &"impact", &"splash", &"chomp", &"plank", &"star", &"sparkle"]
+const NAMES: Array[StringName] = [&"tap", &"check", &"card", &"flip", &"stamp", &"hint", &"pop", &"title", &"draw",
+	&"correct", &"wrong", &"streak", &"life", &"win", &"lose", &"hop", &"whoosh", &"land", &"impact", &"splash", &"chomp",
+	&"plank", &"creak", &"bead", &"star", &"sparkle"]
 
 static var _players: Array[AudioStreamPlayer] = []
 static var _streams: Dictionary = {}

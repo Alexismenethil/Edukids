@@ -6,6 +6,10 @@ extends RefCounted
 ##
 ## El desafío final (RN-10) no tiene medidor, vidas, pistas ni repaso: cada pregunta se responde
 ## una vez y al terminar se califica con la escala del CNEB (RN-12).
+##
+## Banco de retos (RN-20): al empezar se sortea una variante por ronda con el id del intento como
+## semilla (RoundDraw), así al continuar se rehace el mismo sorteo. En el repaso, una pregunta
+## fallada vuelve como su reto gemelo si su ronda tiene otras variantes.
 
 ## Tras dos errores seguidos, el guía ofrece una pista (RF-26).
 const HINT_OFFER_AFTER_MISSES := 2
@@ -27,6 +31,8 @@ var level: Level
 var _registry: EvaluatorRegistry
 var _scale: CnebGradeScale
 var _steps: Array[SessionStep] = []
+## Sorteo del intento: ronda y variante de cada pregunta, en el orden del nivel.
+var _draw: Array[Dictionary] = []
 var _questions: Array[String] = []
 var _items := {}
 var _position := 0
@@ -49,19 +55,25 @@ var _streak := 0
 var _best_streak := 0
 
 
+## `played_before` tiene los ids de los ítems del intento anterior del estudiante en este nivel:
+## el sorteo prefiere otras variantes (la revancha trae retos nuevos).
 func _init(level_to_play: Level, registry: EvaluatorRegistry, attempt: String = "", student: String = "",
-		scale: CnebGradeScale = null) -> void:
+		scale: CnebGradeScale = null, played_before: Dictionary = {}) -> void:
 	level = level_to_play
 	_registry = registry
 	_scale = scale if scale else CnebGradeScale.new()
 	attempt_id = attempt
 	student_id = student
-	for item in level.items:
+	for drawn in RoundDraw.plan(level.rounds, level.draw_count, attempt, played_before):
+		var round_index: int = drawn[RoundDraw.ROUND]
+		var variants: Array = level.rounds[round_index]
+		var variant: int = drawn[RoundDraw.VARIANT]
+		var item: Item = variants[variant]
 		if item.type == ItemType.READING_UNIT:
 			for question: Item in item.spec["items"]:
-				_add_step(question, item)
+				_add_step(question, item, round_index, variant, variants.size())
 		else:
-			_add_step(item, null)
+			_add_step(item, null, round_index, variant, variants.size())
 	if not is_final():
 		_meter = DangerMeter.new(level.entry.danger_start, level.entry.danger_max)
 		_lives = level.entry.lives
@@ -96,7 +108,13 @@ func is_game_over() -> bool:
 ## Número de la pregunta actual (desde 1), según el orden del nivel.
 func current_number() -> int:
 	var step := current()
-	return _questions.find(step.item.id) + 1 if step else 0
+	return _questions.find(step.origin_id) + 1 if step else 0
+
+
+## Lo que tocó en el sorteo, pregunta por pregunta: número de ronda del intento (desde 1),
+## variante y cuántas variantes tiene esa ronda.
+func draw_summary() -> Array[Dictionary]:
+	return _draw.duplicate(true)
 
 
 ## true si el guía ofrece una pista para la pregunta actual (RF-26).
@@ -164,6 +182,7 @@ func submit(answer: Variant, now_ms: int) -> AnswerOutcome:
 	var lives_before := _lives
 	_apply(step, evaluation.correct, _hint_shown, evaluation)
 	outcome.life_lost = _lives < lives_before
+	outcome.twin = outcome.will_return and not _steps.is_empty() and _steps[-1].is_twin()
 	outcome.game_over = _game_over
 	outcome.danger = danger()
 	outcome.lives = _lives
@@ -193,7 +212,7 @@ func restore(answers: Array[AttemptAnswer]) -> bool:
 func progress(mark_current: bool = true, reveal: bool = false) -> Array[StringName]:
 	var states: Array[StringName] = []
 	var step := current()
-	var current_id := step.item.id if step and mark_current else ""
+	var current_id := step.origin_id if step and mark_current else ""
 	var hide := is_final() and not reveal
 	for question_id in _questions:
 		var state := PENDING
@@ -258,19 +277,36 @@ func review() -> Array[QuestionReview]:
 	return reviews
 
 
-func _add_step(item: Item, unit: Item) -> void:
-	_steps.append(SessionStep.new(item, unit, false))
+func _add_step(item: Item, unit: Item, round_index: int, variant: int, variants: int) -> void:
+	_steps.append(SessionStep.new(item, unit, false, item.id, round_index, variant, variants))
 	_questions.append(item.id)
 	_items[item.id] = item
+	var round_number := 1
+	if not _draw.is_empty():
+		var last: Dictionary = _draw[-1]
+		round_number = last["round"] + (0 if last["round_index"] == round_index else 1)
+	_draw.append({"round": round_number, "round_index": round_index, "variant": variant, "variants": variants})
+
+
+## Repaso de una pregunta fallada: su reto gemelo si la ronda tiene otras variantes que no sean
+## unidades de lectura; si no, la misma pregunta.
+func _retry_step(step: SessionStep) -> SessionStep:
+	if step.unit == null and step.variants > 1:
+		var variants: Array = level.rounds[step.round_index]
+		var twin_variant := RoundDraw.twin(variants.size(), step.variant, attempt_id, step.round_index)
+		var twin: Item = variants[twin_variant]
+		if twin.type != ItemType.READING_UNIT:
+			return SessionStep.new(twin, null, true, step.origin_id, step.round_index, twin_variant, variants.size())
+	return SessionStep.new(step.item, step.unit, true, step.origin_id, step.round_index, step.variant, step.variants)
 
 
 func _apply(step: SessionStep, correct: bool, with_hint: bool, evaluation: Evaluation) -> void:
 	if step.retry:
-		_retry[step.item.id] = correct
+		_retry[step.origin_id] = correct
 	else:
-		_first[step.item.id] = {"correct": correct, "hint": with_hint, "evaluation": evaluation}
+		_first[step.origin_id] = {"correct": correct, "hint": with_hint, "evaluation": evaluation}
 		if not correct and not is_final():
-			_steps.append(SessionStep.new(step.item, step.unit, true))
+			_steps.append(_retry_step(step))
 	if with_hint:
 		_hints_used += 1
 	_streak = _streak + 1 if correct else 0

@@ -1,0 +1,349 @@
+/* Logotipo de letras tejidas */
+.logo {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.logo-letters {
+  display: flex;
+  align-items: flex-end;
+  gap: 0;
+}
+
+.logo-letters img {
+  width: auto;
+  margin: 0 -1px;
+  filter: drop-shadow(0 2px 0 rgba(90, 46, 22, 0.18));
+}
+
+.logo-dance .logo-letters img {
+  animation: bob 2.6s ease-in-out infinite;
+}
+
+.logo-subtitle {
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--teal-deep);
+  box-shadow: var(--shadow-1);
+  font-family: var(--font-title);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* El valle de Huamanga (capas de la portada del juego) */
+.valley {
+  --mx: 0;
+  --my: 0;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.valley-sky {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, var(--sky-1) 0%, var(--sky-2) 42%, var(--sky-3) 74%, var(--sky-4) 100%);
+}
+
+.valley-sun {
+  position: absolute;
+  top: 8%;
+  right: 14%;
+  width: clamp(90px, 10vw, 150px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff9dc 0 36%, rgba(255, 238, 176, 0.6) 38% 54%, rgba(255, 238, 176, 0) 72%);
+  animation: sun 9s ease-in-out infinite alternate;
+}
+
+@keyframes sun {
+  to {
+    transform: scale(1.08);
+    filter: brightness(1.05);
+  }
+}
+
+.valley-clouds img {
+  position: absolute;
+  left: 0;
+  height: auto;
+  opacity: 0.96;
+  animation: drift linear infinite;
+}
+
+@keyframes drift {
+  from {
+    transform: translateX(-35vw);
+  }
+  to {
+    transform: translateX(125vw);
+  }
+}
+
+.valley-kuntur {
+  position: absolute;
+  top: 12%;
+  left: 0;
+  width: clamp(80px, 8vw, 120px);
+  opacity: 0;
+  animation: glide 42s linear 4s infinite;
+}
+
+@keyframes glide {
+  0% {
+    opacity: 0;
+    transform: translate(105vw, 40px) rotate(-3deg) scale(0.8);
+  }
+  6% {
+    opacity: 1;
+  }
+  50% {
+    transform: translate(48vw, -16px) rotate(2deg) scale(0.92);
+  }
+  94% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-20vw, 24px) rotate(-2deg) scale(0.8);
+  }
+}
+
+.valley-stage {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: max(162.5%, 1150px);
+  aspect-ratio: 2080 / 830;
+  transform: translateX(-50%);
+}
+
+.valley-layer {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  max-width: none;
+  transform: translate3d(calc(var(--mx) * var(--depth) * -48px), calc(var(--my) * var(--depth) * -14px), 0);
+  transition: transform 0.7s var(--ease-out);
+  animation: valley-in 1.5s var(--ease-out) both;
+  animation-delay: calc(var(--i) * 0.08s);
+}
+
+@keyframes valley-in {
+  from {
+    opacity: 0;
+    translate: 0 calc(36px + var(--i) * 22px);
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* Ingreso y registro */
+.auth {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(360px, 470px);
+  align-items: center;
+  gap: 40px;
+  min-height: 100dvh;
+  padding: clamp(20px, 4vw, 60px);
+  overflow: hidden;
+}
+
+.auth-hello {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  align-self: start;
+  justify-items: start;
+  gap: 22px;
+  max-width: 600px;
+  padding-top: 3vh;
+  animation: rise 0.8s var(--ease-out) 0.3s both;
+}
+
+/* Un halo suave detrás del texto: se lee bien sobre el cielo y las montañas, sin una caja dura */
+.auth-hello::before {
+  content: '';
+  position: absolute;
+  inset: -40px -60px -30px -50px;
+  z-index: -1;
+  background: radial-gradient(closest-side, rgba(28, 86, 122, 0.34), rgba(28, 86, 122, 0) 100%);
+  filter: blur(6px);
+}
+
+.auth-hello h1 {
+  color: #fff;
+  font-size: clamp(32px, 4.2vw, 56px);
+  text-shadow:
+    0 3px 0 rgba(20, 85, 80, 0.35),
+    0 10px 30px rgba(20, 60, 90, 0.3);
+}
+
+.auth-hello > p {
+  max-width: 470px;
+  color: #fff;
+  font-size: 19px;
+  font-weight: 700;
+  text-shadow:
+    0 1px 2px rgba(15, 55, 80, 0.6),
+    0 2px 14px rgba(15, 55, 80, 0.55);
+}
+
+.auth-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.auth-steps li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px 8px 8px;
+  border-radius: 999px;
+  background: rgba(255, 253, 248, 0.9);
+  box-shadow: var(--shadow-1);
+  color: var(--ink);
+  font-family: var(--font-title);
+  font-weight: 600;
+  font-size: 15px;
+  animation: rise 0.6s var(--ease-out) both;
+}
+
+.auth-steps li:nth-child(2) {
+  animation-delay: 0.12s;
+}
+
+.auth-steps li:nth-child(3) {
+  animation-delay: 0.24s;
+}
+
+.knot {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--knot, var(--teal));
+  color: #fff;
+  font-family: var(--font-title);
+  font-size: 15px;
+  font-weight: 700;
+  box-shadow:
+    inset 0 -3px 0 rgba(0, 0, 0, 0.18),
+    0 2px 0 rgba(90, 46, 22, 0.2);
+}
+
+.auth-card {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: 18px;
+  padding: 36px 34px 30px;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: 34px;
+  background: rgba(255, 253, 248, 0.95);
+  box-shadow: var(--shadow-3);
+  backdrop-filter: blur(12px);
+  animation: rise 0.7s var(--ease-out) 0.15s both;
+}
+
+.auth-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 8px;
+  border-radius: 34px 34px 0 0;
+  background: var(--aguayo);
+  opacity: 0.9;
+}
+
+.auth-quwi {
+  position: absolute;
+  top: -92px;
+  right: 34px;
+  width: 112px;
+  height: auto;
+  transform-origin: 50% 100%;
+  animation: peek 0.9s var(--ease-spring) 0.7s both;
+}
+
+.auth-quwi:hover {
+  animation: wiggle 0.5s ease;
+}
+
+@keyframes peek {
+  from {
+    transform: translateY(70px) scale(0.85);
+    opacity: 0;
+  }
+}
+
+.auth-card h2 {
+  font-size: 30px;
+}
+
+.auth-card form {
+  display: grid;
+  gap: 16px;
+}
+
+.auth-switch {
+  text-align: center;
+  color: var(--ink-soft);
+}
+
+.auth-alert {
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: var(--rose-mist);
+  color: var(--rose-deep);
+  font-weight: 700;
+  animation: shake 0.4s ease;
+}
+
+.auth-note {
+  color: var(--ink-faint);
+  font-size: 14px;
+  text-align: center;
+}
+
+.grade-chips .chip {
+  min-width: 52px;
+  justify-content: center;
+}
+
+@media (max-width: 900px) {
+  .auth {
+    grid-template-columns: 1fr;
+    align-items: end;
+    gap: 120px;
+    padding: 18px 16px 24px;
+  }
+
+  .auth-hello {
+    justify-items: center;
+    text-align: center;
+    padding-top: 2vh;
+  }
+
+  .auth-steps {
+    justify-content: center;
+  }
+
+  .auth-card {
+    padding: 30px 22px 24px;
+  }
+}

@@ -30,6 +30,13 @@ func build(session: LevelSession) -> StepResponse:
 	if step.unit:
 		response.unit = _unit(session.level, step.unit)
 	response.data = _data(session.level, item)
+	var drawn: Array[Dictionary] = session.draw_summary()
+	var index := response.number - 1
+	if index >= 0 and index < drawn.size():
+		response.round = drawn[index]["round"]
+	response.variant = step.variant
+	response.variants = step.variants
+	response.twin = step.is_twin()
 	return response
 
 

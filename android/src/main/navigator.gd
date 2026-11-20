@@ -20,7 +20,7 @@ const MUSIC_SHORT := -4.0
 @onready var _screens: Node = $Screens
 @onready var _fade: ColorRect = $Curtain/Fade
 @onready var _diagnostics: DiagnosticsOverlay = $Overlay/Diagnostics
-@onready var _music: AudioStreamPlayer = $Music
+@onready var _music: MusicDirector = $Music
 
 var _ambience: AudioStreamPlayer
 var _ambience_region: StringName = &""
@@ -73,6 +73,7 @@ func _mix(music_db: float, region: StringName, ambience_db: float) -> void:
 
 
 func open_title() -> void:
+	_music.play(&"title")
 	_mix(MUSIC_MENU, &"sierra", -15.0)
 	var view: TitleScreen = TITLE_SCREEN.instantiate()
 	view.setup(CompositionRoot.title_presenter())
@@ -110,6 +111,7 @@ func open_avatar_editor(first_time: bool = false) -> void:
 
 ## Mapa del capítulo: el inicio del estudiante (RN-01 y RF-22).
 func open_map() -> void:
+	_music.play(&"map")
 	_mix(MUSIC_MENU, CompositionRoot.current_chapter(), -13.0)
 	var view := ChapterMapScreen.new()
 	view.setup(CompositionRoot.map_presenter())
@@ -123,6 +125,8 @@ func open_map() -> void:
 
 ## Una parada con sus senderos. Sin `stop_id`, la última visitada.
 func open_stop(stop_id: String = "") -> void:
+	_music.play(&"stop")
+	_mix(MUSIC_MENU, CompositionRoot.current_chapter(), -13.0)
 	var view := StopScreen.new()
 	var presenter := CompositionRoot.map_presenter()
 	if not stop_id.is_empty():
@@ -139,6 +143,8 @@ func open_level() -> void:
 	_mix(MUSIC_LEVEL, CompositionRoot.current_chapter(), -9.0)
 	var view := LevelScreen.new()
 	view.setup(CompositionRoot.level_presenter())
+	# Cada mecánica tiene su tema; el desafío final, uno tranquilo para concentrarse.
+	view.music_requested.connect(func(track: StringName) -> void: _music.play(track))
 	view.exit_requested.connect(_back_to_stop)
 	view.finished.connect(func() -> void:
 		if view.cord_text.is_empty():
@@ -187,7 +193,7 @@ func open_teacher_gate() -> void:
 
 func open_teacher_panel() -> void:
 	var view := TeacherPanelScreen.new()
-	view.setup(CompositionRoot.teacher_panel_presenter(), CompositionRoot.packages_presenter())
+	view.setup(CompositionRoot.teacher_panel_presenter(), CompositionRoot.packages_presenter(), CompositionRoot.catalog_presenter())
 	view.exit_requested.connect(open_title)
 	_show(view)
 	_demo.on_teacher_panel(view)
@@ -206,6 +212,7 @@ func open_short(short_id: StringName, then: Callable, look: AvatarLookViewModel 
 		then.call()
 		return
 	script.params = params
+	_music.play(&"story")
 	_mix(MUSIC_SHORT, PLACE_REGIONS.get(script.place(), &"sierra"), -8.0)
 	var view := ShortPlayer.new()
 	view.auto_advance = auto

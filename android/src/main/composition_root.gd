@@ -14,6 +14,11 @@ const INSTALLED_PACKAGES := "user://packages"
 const DEMO_INSTALLED_PACKAGES := "user://packages_demo"
 ## Carpeta interna donde también se buscan paquetes para importar (las pruebas y la demostración).
 const IMPORTS := "user://imports"
+## Descargas del catálogo (los archivos .part que quedan si se corta la conexión).
+const DOWNLOADS := "user://downloads"
+const DEMO_DOWNLOADS := "user://downloads_demo"
+## Dirección del catálogo (API v1). Se define en el proyecto cuando se decida el servidor.
+const CATALOG_SETTING := "edukids/catalog/base_url"
 
 ## Descripción del almacenamiento para el panel de medición.
 var storage_status := "Sin iniciar"
@@ -28,6 +33,9 @@ var _students: StudentRepository
 var _registry: EvaluatorRegistry
 var _store: FolderPackageStore
 var _files: ZipPackageFiles
+var _downloader: HttpPackageDownloader
+var _catalog_url := ""
+var _demo_catalog: LocalCatalogServer
 var _access: PackageAccessRepository
 var _packages: PackageRepository
 var _attempts: AttemptRepository
@@ -53,6 +61,8 @@ func _ready() -> void:
 	var installed := DEMO_INSTALLED_PACKAGES if demo else INSTALLED_PACKAGES
 	if demo:
 		_remove_folder(DEMO_INSTALLED_PACKAGES)
+		_remove_folder(DEMO_DOWNLOADS)
+	_downloader = HttpPackageDownloader.new(DEMO_DOWNLOADS if demo else DOWNLOADS)
 	var folders: Array[String] = [installed, BUNDLED_PACKAGES]
 	_store = FolderPackageStore.new(folders, _registry)
 	_files = ZipPackageFiles.new(installed, _import_folders())
@@ -63,6 +73,7 @@ func _ready() -> void:
 	_toggle_sound = ToggleSound.new(settings, mixer)
 	RestoreAudioSettings.new(settings, mixer).execute()
 	var registered := RegisterBundledPackages.new(_store, _packages).execute()
+	_catalog_url = _resolve_catalog_url(args, demo)
 	if demo and args.has("--demo-data"):
 		DemoClassroom.seed(_institutions, _students, _hasher, _ids)
 	if demo:
@@ -228,6 +239,44 @@ func teacher_panel_presenter() -> TeacherPanelPresenter:
 		ResetStudentPin.new(_students, _hasher),
 		SuggestPin.new(_random),
 	)
+
+
+func catalog_presenter() -> CatalogPresenter:
+	var install := InstallPackage.new(_files, _store, _packages, _registry, _version)
+	return CatalogPresenter.new(
+		FetchCatalog.new(HttpCatalogGateway.new(_catalog_url), _institutions, _store, _downloader, _version),
+		DownloadPackage.new(_downloader, _files, install),
+		SetTeacherCode.new(_institutions),
+	)
+
+
+## Dirección del catálogo: el servidor local de la demostración (--demo-catalog), la que se pase
+## con --catalog-url= en una versión de prueba, o la del proyecto (vacía hasta decidir el servidor).
+func _resolve_catalog_url(args: PackedStringArray, demo: bool) -> String:
+	if demo and args.has("--demo-catalog"):
+		return _start_demo_catalog()
+	if OS.is_debug_build():
+		for arg in args:
+			if arg.begins_with("--catalog-url="):
+				return arg.get_slice("=", 1)
+	return str(ProjectSettings.get_setting(CATALOG_SETTING, ""))
+
+
+## Levanta el catálogo de la demostración en 127.0.0.1 con paquetes de muestra. Va lento para que
+## se vea el avance y corta la primera descarga a propósito, para mostrar que se reanuda.
+func _start_demo_catalog() -> String:
+	_demo_catalog = LocalCatalogServer.new()
+	add_child(_demo_catalog)
+	if _demo_catalog.start() == 0:
+		return ""
+	_demo_catalog.throttle = 12 * 1024
+	var first := true
+	for zip in DemoPackages.write_catalog("user://demo_catalog"):
+		var entry := _demo_catalog.publish(zip["path"], zip["extra"])
+		if first:
+			_demo_catalog.cut_after = int(entry["size_bytes"] * 0.45)
+			first = false
+	return _demo_catalog.url()
 
 
 func packages_presenter() -> PackagesPresenter:

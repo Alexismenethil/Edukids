@@ -7,6 +7,7 @@
   "items": [
     {
       "id": "CYT01-DF-01",
+      "round": "r1",
       "type": "multiple_choice",
       "prompt": "¿Qué parte de la planta fabrica su alimento con la luz del sol (fotosíntesis)?",
       "options": [
@@ -45,6 +46,7 @@
     },
     {
       "id": "CYT01-DF-02",
+      "round": "r1",
       "type": "true_false",
       "prompt": "La Tierra y el universo: ¿verdadero o falso?",
       "statements": [
@@ -82,6 +84,7 @@
     },
     {
       "id": "CYT01-DF-03",
+      "round": "r2",
       "type": "matching",
       "prompt": "Une cada órgano con su sistema.",
       "left": [
@@ -159,6 +162,7 @@
     },
     {
       "id": "CYT01-DF-04",
+      "round": "r2",
       "type": "classification",
       "prompt": "¿Recurso renovable o no renovable?",
       "groups": [
@@ -220,6 +224,7 @@
     },
     {
       "id": "CYT01-DF-U1",
+      "round": "lectura",
       "type": "reading_unit",
       "prompt": "Observa el experimento de Killa y responde.",
       "stimulus": {
@@ -314,7 +319,44 @@
             "difficulty": 2,
             "estimated_seconds": 60
           }
+        }
+      ]
+    },
+    {
+      "id": "CYT01-DF-U2",
+      "round": "lectura",
+      "type": "reading_unit",
+      "prompt": "Observa el experimento de Killa y responde.",
+      "stimulus": {
+        "type": "table",
+        "title": "Experimento: ¿qué suelo guarda más agua?",
+        "content": {
+          "columns": [
+            "Suelo",
+            "Agua que se echó",
+            "Agua que salió por abajo"
+          ],
+          "rows": [
+            [
+              "Arenoso",
+              "200 ml",
+              "150 ml"
+            ],
+            [
+              "Arcilloso",
+              "200 ml",
+              "40 ml"
+            ],
+            [
+              "Con humus (hojas descompuestas)",
+              "200 ml",
+              "70 ml"
+            ]
+          ]
         },
+        "note": "Killa usó vasos iguales con la misma cantidad de suelo y echó el agua a la misma hora."
+      },
+      "items": [
         {
           "id": "CYT01-DF-07",
           "type": "multiple_choice",
@@ -395,6 +437,7 @@
     },
     {
       "id": "CYT01-DF-09",
+      "round": "r4",
       "type": "ordering",
       "prompt": "Ordena las fases de la Luna a partir de la luna nueva.",
       "elements": [
@@ -438,6 +481,7 @@
     },
     {
       "id": "CYT01-DF-10",
+      "round": "r4",
       "type": "multiple_choice",
       "prompt": "¿Por qué en Pampa Galeras hace más frío que en Huamanga?",
       "options": [

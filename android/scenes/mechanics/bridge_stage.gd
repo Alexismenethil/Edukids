@@ -179,18 +179,61 @@ func _process(delta: float) -> void:
 	_front.queue_redraw()
 
 
+func choice_kind() -> StringName:
+	return WorldChoices.PLANK
+
+
+## Las tablas flotan sobre el cañón, justo encima del puente, repartidas a lo ancho de la pantalla
+## sin tapar al avatar (la cámara lo sigue y puede estar en cualquier tramo). Quedan debajo del
+## cartel de la pregunta.
+func choice_spots(count: int) -> Array[Vector2]:
+	var view := size if size.x > 64.0 else Vector2(1280, 800)
+	var deck := view_point(_plane, Vector2((LEFT + RIGHT) * 0.5, DECK)).y
+	var y := clampf(deck - 70.0, view.y * 0.42, view.y * 0.6)
+	var avatar_x := view_point(_plane, _avatar.position).x
+	var low := view.x * 0.1
+	var high := view.x * 0.92
+	var gap_low := clampf(avatar_x - 125.0, low, high)
+	var gap_high := clampf(avatar_x + 125.0, low, high)
+	var left_room := gap_low - low
+	var room := left_room + (high - gap_high)
+	var spots: Array[Vector2] = []
+	for i in count:
+		var along := (i + 0.5) / count * room
+		var x := low + along if along < left_room else gap_high + along - left_room
+		spots.append(Vector2(x, y + 24.0 * (i % 2)))
+	return spots
+
+
+## La tabla vuela hasta su tramo del puente.
+func choice_target(feedback: FeedbackViewModel) -> Vector2:
+	var index := clampi(feedback.index, 0, _slots() - 1)
+	return view_point(_plane, Vector2(_slot_x(index), deck_y(_slot_x(index))))
+
+
+func choice_flight() -> float:
+	return 0.38
+
+
 func react(feedback: FeedbackViewModel) -> float:
 	danger = feedback.danger
 	progress = feedback.progress
 	var index := feedback.index
 	var state: StringName = progress[index] if index >= 0 and index < progress.size() else &""
 	var kind := _kind_for(state)
+	# Si el estudiante tocó una tabla del aire, esa llega a su lugar: no cae otra del cielo.
+	var placed := world_prop and feedback.correct
+	world_prop = false
 	if kind != &"":
-		_planks[index] = {"kind": kind, "t": 0.0}
+		_planks[index] = {"kind": kind, "t": 1.0 if placed else 0.0}
+		if placed:
+			_planks[index]["hidden"] = true
 		_avatar.look_toward(Vector2(0.6, -1.0), 0.6)
 		var land := create_tween()
 		land.tween_interval(0.5)
 		land.tween_callback(func() -> void:
+			if _planks.has(index):
+				_planks[index].erase("hidden")
 			var at := Vector2(_slot_x(index), deck_y(_slot_x(index)))
 			_wobble = 6.0
 			shake(3.5, 0.18)
@@ -224,8 +267,9 @@ func react(feedback: FeedbackViewModel) -> float:
 	return 2.3 if feedback.correct else 1.9
 
 
-## Ráfaga de viento: hojas que cruzan el cañón.
+## Ráfaga de viento: hojas que cruzan el cañón y las sogas crujen.
 func _gust() -> void:
+	Sounds.play(&"creak", randf_range(0.9, 1.08), -3.0)
 	for i in 3:
 		StageFx.burst(_plane, Vector2(LEFT - 120.0 + i * 60.0, DECK - 160.0 + i * 40.0), &"leaves", 8)
 
@@ -282,6 +326,7 @@ func _fall(comes_back: bool) -> void:
 	tween.parallel().tween_property(_avatar, "rotation", 1.6, 0.6)
 	tween.tween_callback(func() -> void:
 		StageFx.burst(_plane, Vector2(start.x, water), &"splash", 40)
+		world.ripple(Vector2(start.x, water), 1.4)
 		StageFx.float_text(_plane, "¡Splash!", Vector2(start.x, water - 120.0), Color("#DFF4FB"), 40)
 		shake(8.0, 0.35)
 		hit_stop(0.08)
@@ -373,7 +418,7 @@ class _BridgeBack:
 		for index in stage._slots():
 			var cx := stage._slot_x(index)
 			var y := stage.deck_y(cx)
-			if stage._planks.has(index):
+			if stage._planks.has(index) and not stage._planks[index].has("hidden"):
 				var plank: Dictionary = stage._planks[index]
 				var t: float = plank["t"]
 				var drop := (1.0 - _ease_out_back(t)) * -320.0

@@ -60,6 +60,12 @@ func save_teacher(teacher: Teacher) -> Result:
 	return _upsert_teacher(teacher)
 
 
+func save_teacher_code(teacher_code: String) -> Result:
+	if load_institution() == null:
+		return Result.fail(&"institution_missing", "La tablet todavía no está configurada.")
+	return _database.execute("UPDATE institution SET teacher_code = ?;", [_nullable(teacher_code)])
+
+
 func _upsert_teacher(teacher: Teacher) -> Result:
 	return _database.execute(UPSERT_TEACHER, [teacher.id, teacher.name, teacher.credential.pin_hash,
 		teacher.credential.salt, teacher.lockout.failures, IsoTime.from_unix_ms(teacher.lockout.locked_until_ms)])

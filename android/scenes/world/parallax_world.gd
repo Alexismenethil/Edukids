@@ -30,6 +30,10 @@ var _planes: Array[Dictionary] = []
 var _bands: Array[Dictionary] = []
 var _clouds: Array[Dictionary] = []
 var _time := 0.0
+## Ondas en el agua: Vector4(x, y, inicio, fuerza), en coordenadas del mundo.
+var _ripples: Array[Vector4] = []
+var _next_ripple := 0
+const RIPPLES := 8
 static var _fog_noise: NoiseTexture2D
 
 
@@ -128,7 +132,8 @@ func add_fog(y_top: float, y_bottom: float, depth: float, color: Color) -> Color
 	return _add_band(material, y_top, y_bottom, depth)
 
 
-## Agua (río o laguna) entre dos alturas del mundo, con líneas de corriente.
+## Agua (río o laguna) entre dos alturas del mundo, con líneas de corriente, el reflejo del paisaje
+## y destellos del sol. Un río que corre rápido refleja menos que una laguna quieta.
 func add_water(y_top: float, y_bottom: float, depth: float, flow: float = 60.0, shallow := Color("#6BCBE6"),
 		deep := Color("#2A86B8")) -> ColorRect:
 	var material := ShaderMaterial.new()
@@ -136,7 +141,20 @@ func add_water(y_top: float, y_bottom: float, depth: float, flow: float = 60.0, 
 	material.set_shader_parameter("flow", flow)
 	material.set_shader_parameter("shallow", shallow)
 	material.set_shader_parameter("deep", deep)
-	return _add_band(material, y_top, y_bottom, depth)
+	material.set_shader_parameter("reflection", 0.5 if flow < 30.0 else 0.28)
+	var band := _add_band(material, y_top, y_bottom, depth)
+	_bands[-1]["water"] = true
+	return band
+
+
+## Una onda que se abre en el agua donde algo cae (una fruta, Coco, el avatar). `at` va en
+## coordenadas del mundo, en el plano de los personajes.
+func ripple(at: Vector2, strength: float = 1.0) -> void:
+	if _ripples.size() < RIPPLES:
+		_ripples.resize(RIPPLES)
+	# Los planos de profundidad 1 se corren con la cámara: se guarda el punto en el mundo.
+	_ripples[_next_ripple] = Vector4(at.x - cam_x, at.y, _time, strength)
+	_next_ripple = (_next_ripple + 1) % RIPPLES
 
 
 ## Un relleno liso entre dos alturas (lo que hay debajo del primer plano, por ejemplo).
@@ -219,6 +237,10 @@ func refresh() -> void:
 			var material := node.material as ShaderMaterial
 			material.set_shader_parameter("rect", Vector4(node.position.x, node.position.y, node.size.x, node.size.y))
 			material.set_shader_parameter("scroll", cam_x * float(band["depth"]))
+			if band.get("water", false):
+				material.set_shader_parameter("now", _time)
+				if not _ripples.is_empty():
+					material.set_shader_parameter("ripples", _ripples)
 	var span := maxf(3200.0, view.size.x + 900.0)
 	for cloud in _clouds:
 		var sprite: Sprite2D = cloud["node"]

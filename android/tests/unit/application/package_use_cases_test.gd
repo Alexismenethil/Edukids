@@ -132,6 +132,58 @@ func test_the_map_shows_only_what_the_section_has_enabled() -> void:
 	assert_str(String(final.state)).is_equal(String(TrailRule.OPEN))
 
 
+## Un reto del docente instalado (formato v1, como los que publica el panel).
+func _challenge(package_id: String, area: String, chapter: String = "sierra") -> ContentPackage:
+	return _store.add_raw({
+		"format_version": "1.0", "id": package_id, "kind": "challenge", "title": "Reto %s" % package_id,
+		"area": area, "grade": 6, "chapter": chapter, "version": "1.0.0", "min_app_version": "0.2.0",
+		"author": {"type": "teacher", "teacher_code": "K7M3QX"},
+		"levels": [{"id": "L01", "kind": "short", "mechanic": "chase", "file": "levels/l01.json", "estimated_minutes": 3}],
+	}, {"L01": SampleItems.level_file([SampleItems.true_false("q1")])})
+
+
+func test_teacher_challenges_form_their_own_stop_once_enabled() -> void:
+	_store.add_module("mod-math-6-01", "math", [{"id": "L01"}], [SampleItems.true_false("q1")])
+	_challenge("chl-K7M3QX-0001", "math")
+	_challenge("chl-K7M3QX-0002", "science")
+	_challenge("chl-K7M3QX-0003", "math", "selva")
+	var students := InMemoryStudentRepository.new()
+	students.save_student(Student.new("stu-1", "sec-a", "Rosa Quispe", PinCredential.new("hash", "salt")))
+	var map := GetChapterMap.new(_store, InMemoryAttemptRepository.new(), students, _access)
+	var before := map.execute("stu-1", &"sierra")
+	assert_bool(before.challenges.available).override_failure_message("los retos esperan al docente (RN-15)").is_false()
+	for package_id in ["chl-K7M3QX-0001", "chl-K7M3QX-0002", "chl-K7M3QX-0003"]:
+		_access.save_access(package_id, "sec-a", true, false)
+	var after := map.execute("stu-1", &"sierra")
+	assert_str(after.challenges.id).is_equal(Chapter.CHALLENGES)
+	assert_bool(after.challenges.available).is_true()
+	assert_array(after.challenges.trails.map(func(trail: TrailResponse) -> String: return String(trail.area))) \
+		.contains_exactly(["math", "science"])
+	var node: TrailNodeResponse = after.challenges.trails[0].nodes[0]
+	assert_str(node.package_id).is_equal("chl-K7M3QX-0001")
+	assert_str(String(node.state)).is_equal(String(TrailRule.OPEN))
+	assert_str(String(node.mechanic)).is_equal("chase")
+	# Los retos no se mezclan con los senderos de las paradas.
+	assert_int(_trail_count(after)).is_equal(1)
+	assert_int(map.execute("stu-1", &"selva").challenges.trails.size()).is_equal(1)
+
+
+func test_the_teacher_code_can_be_written_after_the_setup() -> void:
+	var institutions := InMemoryInstitutionRepository.new()
+	var set_code := SetTeacherCode.new(institutions)
+	assert_str(String(set_code.execute("K7M3QX").error)).is_equal("institution_missing")
+	institutions.save_setup(Institution.new("ins-1", "I.E. 38984-22", "", 6, 2026, ""), [Section.new("sec-a", "A")],
+		Teacher.new("tea-1", "Rosa", PinCredential.new("hash", "salt")))
+	assert_str(set_code.current()).is_equal("")
+	var saved := set_code.execute(" k7m-3qx ")
+	assert_bool(saved.is_ok()).is_true()
+	assert_str(str(saved.value)).is_equal("K7M3QX")
+	assert_str(institutions.load_institution().teacher_code).is_equal("K7M3QX")
+	assert_str(String(set_code.execute("K7M").error)).is_equal("teacher_code_length")
+	assert_bool(set_code.execute("").is_ok()).is_true()
+	assert_str(set_code.current()).is_equal("")
+
+
 func test_import_files_are_listed_by_name() -> void:
 	_files.candidates = [{"path": "/sd/b.zip", "name": "b.zip", "size": 2048}, {"path": "/sd/a.zip", "name": "a.zip", "size": 10}]
 	var found := ListImportFiles.new(_files).execute()
