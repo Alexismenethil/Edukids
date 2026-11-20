@@ -32,6 +32,7 @@ func title() -> TitleViewModel:
 	var view_model := TitleViewModel.new()
 	view_model.subtitle = "El quipu de los saberes"
 	view_model.play_label = "Jugar"
+	view_model.guest_label = "Jugar como invitado"
 	view_model.teacher_label = "Docente"
 	view_model.version_label = "Versión %s" % _version
 	view_model.sound = _sound_view_model(_get_audio_settings.execute())

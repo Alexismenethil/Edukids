@@ -148,6 +148,24 @@ theme_override_font_sizes/font_size = 42
 text = "Jugar"
 icon = ExtResource("15_play")
 
+[node name="GuestButton" type="Button" parent="."]
+custom_minimum_size = Vector2(270, 48)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -150.0
+offset_top = -52.0
+offset_right = 150.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_type_variation = &"SoftButton"
+theme_override_font_sizes/font_size = 19
+text = "Jugar como invitado"
+
 [node name="TeacherButton" type="Button" parent="."]
 custom_minimum_size = Vector2(0, 58)
 layout_mode = 1

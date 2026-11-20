@@ -4,6 +4,8 @@ extends Node
 
 const STORY_DIRECTORY := "res://content/story"
 const DATABASE_PATH := "user://edukids.db"
+## La aventura libre no comparte alumnos, intentos ni resultados con el aula.
+const GUEST_PATH := "user://invitado.json"
 ## Base aparte para el modo demostración (--demo-data o --demo-empty): nunca toca los datos reales.
 const DEMO_DATABASE_PATH := "user://edukids_demo.db"
 const MIGRATIONS_DIRECTORY := "res://src/infrastructure/sqlite/migrations"
@@ -40,6 +42,10 @@ var _access: PackageAccessRepository
 var _packages: PackageRepository
 var _attempts: AttemptRepository
 var _level_sessions := InMemoryLevelSessionStore.new()
+var _guest_students: GuestStudentRepository
+var _guest_attempts: GuestAttemptRepository
+var _guest_store: GuestPackageStore
+var _guest_sessions: InMemoryLevelSessionStore
 var _steps: StepBuilder
 var _get_story_scene: GetStoryScene
 var _get_audio_settings: GetAudioSettings
@@ -101,24 +107,55 @@ func profile_picker_presenter() -> ProfilePickerPresenter:
 		LoginStudent.new(_students, _hasher, _clock), _session)
 
 
+## Abre o crea el perfil libre. Si no se puede guardar, no entra en una sesión engañosa.
+func enter_guest(path: String = GUEST_PATH) -> Result:
+	var opened := GuestFileStore.open_file(path)
+	if not opened.is_ok():
+		return opened
+	var storage: GuestFileStore = opened.value
+	_guest_students = GuestStudentRepository.new(storage)
+	# Un personaje listo para jugar evita mostrar la silueta sin obligar a pasar por el editor.
+	if not _guest_students.find_student(GuestStudentRepository.GUEST_ID).has_avatar():
+		var traits := SuggestAvatar.new(_random).execute()
+		var saved := CustomizeAvatar.new(_guest_students).execute(GuestStudentRepository.GUEST_ID, traits)
+		if not saved.is_ok():
+			return saved
+	_guest_attempts = GuestAttemptRepository.new(storage)
+	_guest_store = GuestPackageStore.new(_store)
+	_guest_sessions = InMemoryLevelSessionStore.new()
+	_session.log_out()
+	_session.student_id = GuestStudentRepository.GUEST_ID
+	_session.is_guest = true
+	return Result.ok()
+
+
 func avatar_editor_presenter() -> AvatarEditorPresenter:
-	return AvatarEditorPresenter.new(GetStudentProfile.new(_students, _clock), CustomizeAvatar.new(_students),
+	var students: StudentRepository = _guest_students if _session.is_guest else _students
+	return AvatarEditorPresenter.new(GetStudentProfile.new(students, _clock), CustomizeAvatar.new(students),
 		SuggestAvatar.new(_random), _session)
 
 
 func map_presenter() -> MapPresenter:
-	return MapPresenter.new(GetStudentProfile.new(_students, _clock), GetChapterMap.new(_store, _attempts, _students, _access), _session)
+	var students: StudentRepository = _guest_students if _session.is_guest else _students
+	var attempts: AttemptRepository = _guest_attempts if _session.is_guest else _attempts
+	var store: PackageStore = _guest_store if _session.is_guest else _store
+	var access: PackageAccessRepository = null if _session.is_guest else _access
+	return MapPresenter.new(GetStudentProfile.new(students, _clock), GetChapterMap.new(store, attempts, students, access), _session)
 
 
 func level_presenter() -> LevelPresenter:
+	var students: StudentRepository = _guest_students if _session.is_guest else _students
+	var attempts: AttemptRepository = _guest_attempts if _session.is_guest else _attempts
+	var store: PackageStore = _guest_store if _session.is_guest else _store
+	var sessions: LevelSessionStore = _guest_sessions if _session.is_guest else _level_sessions
 	return LevelPresenter.new(
-		StartLevel.new(_store, _attempts, _level_sessions, _registry, _steps, _ids, _clock),
-		SubmitAnswer.new(_level_sessions, _attempts, _ids, _clock),
-		RequestHint.new(_level_sessions),
-		ContinueLevel.new(_level_sessions, _steps, _clock),
-		FinishLevel.new(_level_sessions, _attempts, _clock),
+		StartLevel.new(store, attempts, sessions, _registry, _steps, _ids, _clock),
+		SubmitAnswer.new(sessions, attempts, _ids, _clock),
+		RequestHint.new(sessions),
+		ContinueLevel.new(sessions, _steps, _clock),
+		FinishLevel.new(sessions, attempts, _clock),
 		_session,
-		GetStudentProfile.new(_students, _clock),
+		GetStudentProfile.new(students, _clock),
 	)
 
 

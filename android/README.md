@@ -23,6 +23,8 @@ En macOS: `brew install --cask godot`. Las plantillas se instalan desde el edito
 
 La primera vez, el botón **Docente** abre la configuración inicial: institución, secciones y PIN docente. Después, el docente registra a sus estudiantes y cada uno entra con su personaje y su PIN.
 
+Desde la portada, **Jugar como invitado** permite entrar sin configurar un aula ni crear un PIN. Al iniciar recibe un personaje que puede personalizar desde el mapa, y puede jugar los módulos incluidos en el juego; sus respuestas, avances y personaje se guardan en este dispositivo para continuar después. Hay un solo perfil de invitado por instalación, separado de los estudiantes y reportes del aula. Los retos asignados a una sección permanecen en el acceso de esa sección. Al desinstalar la aplicación se borra el progreso local, salvo que el dispositivo lo haya respaldado.
+
 ### Modo demostración
 
 Para grabar videos o probar los recorridos sin tocar la pantalla. Solo funciona en compilaciones de depuración. Los datos de demostración se guardan en una base aparte (`user://edukids_demo.db`) que se borra en cada arranque, así nunca se mezclan con los datos reales.

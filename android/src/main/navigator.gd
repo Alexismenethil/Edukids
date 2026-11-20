@@ -78,6 +78,7 @@ func open_title() -> void:
 	var view: TitleScreen = TITLE_SCREEN.instantiate()
 	view.setup(CompositionRoot.title_presenter())
 	view.play_requested.connect(_on_play_requested.bind(view))
+	view.guest_requested.connect(_on_guest_requested.bind(view))
 	view.teacher_requested.connect(open_teacher)
 	view.diagnostics_requested.connect(_toggle_diagnostics)
 	_show(view)
@@ -264,3 +265,11 @@ func _on_play_requested(view: TitleScreen) -> void:
 		open_profiles()
 	else:
 		view.show_not_configured()
+
+
+func _on_guest_requested(view: TitleScreen) -> void:
+	var opened := CompositionRoot.enter_guest()
+	if opened.is_ok():
+		open_map()
+	else:
+		view.show_guest_unavailable()

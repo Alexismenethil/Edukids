@@ -29,6 +29,7 @@ func _presenter(repository: StoryRepository) -> TitlePresenter:
 func test_title_texts() -> void:
 	var view_model := _presenter(FakeStoryRepository.new()).title()
 	assert_str(view_model.play_label).is_equal("Jugar")
+	assert_str(view_model.guest_label).is_equal("Jugar como invitado")
 	assert_str(view_model.subtitle).is_equal("El quipu de los saberes")
 	assert_str(view_model.version_label).is_equal("Versión 0.1.0")
 	assert_bool(view_model.sound.sound_on).is_true()

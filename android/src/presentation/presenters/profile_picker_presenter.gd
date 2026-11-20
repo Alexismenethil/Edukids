@@ -59,6 +59,7 @@ func login(student_id: String, pin: String) -> PinFeedbackViewModel:
 	var feedback := PinFeedbackViewModel.new()
 	feedback.ok = response.ok
 	if response.ok:
+		_session.is_guest = false
 		_session.student_id = response.id
 		feedback.name = ClassroomMessages.split_name(response.name)[0]
 		feedback.has_avatar = response.has_avatar

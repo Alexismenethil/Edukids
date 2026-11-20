@@ -6,6 +6,7 @@ extends Control
 ## y reenvía los toques a su presentador.
 
 signal play_requested
+signal guest_requested
 signal teacher_requested
 signal diagnostics_requested
 
@@ -53,6 +54,7 @@ const SHEEP := [[838.0, 652.0, -1], [876.0, 646.0, 1], [910.0, 655.0, -1]]
 @onready var _subtitle: Label = $Logo/Subtitle
 @onready var _quipu: QuipuCords = $Logo/Quipu
 @onready var _play: Button = $PlayButton
+@onready var _guest: Button = $GuestButton
 @onready var _confetti: CPUParticles2D = $Confetti
 @onready var _teacher: Button = $TeacherButton
 @onready var _sound: Button = $SoundButton
@@ -95,10 +97,12 @@ func _ready() -> void:
 		var view_model := _presenter.title()
 		_subtitle.text = view_model.subtitle
 		_play.text = view_model.play_label
+		_guest.text = view_model.guest_label
 		_teacher.text = view_model.teacher_label
 		_version.text = view_model.version_label
 		_show_sound(view_model.sound)
 	_play.pressed.connect(_on_play_pressed)
+	_guest.pressed.connect(_on_guest_pressed)
 	_teacher.pressed.connect(_on_teacher_pressed)
 	_sound.pressed.connect(_on_sound_pressed)
 	_version.gui_input.connect(_on_version_input)
@@ -168,7 +172,7 @@ func _play_intro() -> void:
 	_subtitle.modulate.a = 0.0
 	_quipu.reveal = 0.0
 	_play.scale = Vector2.ZERO
-	for button: Control in [_teacher, _sound, _version]:
+	for button: Control in [_guest, _teacher, _sound, _version]:
 		button.modulate.a = 0.0
 	_quwi.visible = false
 	# La cámara empieza cerca del valle y se abre mientras cae el título.
@@ -197,7 +201,7 @@ func _play_intro() -> void:
 	tween.tween_property(_quipu, "reveal", 1.0, 1.0).set_delay(1.35).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	tween.tween_callback(_quwi_enters).set_delay(1.1)
 	tween.tween_property(_play, "scale", Vector2.ONE, 0.55).set_delay(2.6).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	for button: Control in [_teacher, _sound, _version]:
+	for button: Control in [_guest, _teacher, _sound, _version]:
 		tween.tween_property(button, "modulate:a", 1.0, 0.4).set_delay(2.8)
 	tween.chain().tween_callback(func() -> void:
 		_letters_alive = true
@@ -315,6 +319,16 @@ func _restore_play() -> void:
 func show_not_configured() -> void:
 	_quwi.react_to_tap()
 	_show_toast(_presenter.not_configured_notice())
+
+
+func show_guest_unavailable() -> void:
+	_quwi.react_to_tap()
+	_show_toast("No pudimos guardar tu aventura. Revisa el espacio e inténtalo otra vez.")
+
+
+func _on_guest_pressed() -> void:
+	if not _in_dialogue and _presenter != null:
+		guest_requested.emit()
 
 
 func _on_teacher_pressed() -> void:

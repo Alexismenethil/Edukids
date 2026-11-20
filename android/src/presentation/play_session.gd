@@ -5,6 +5,8 @@ extends RefCounted
 
 ## Estudiante que entró con su PIN; vacío si nadie.
 var student_id := ""
+## Perfil libre local, separado de los estudiantes del aula.
+var is_guest := false
 ## Última sección elegida en la pantalla de perfiles.
 var section_id := ""
 ## Quwi ya contó su adelanto de la historia en esta sesión.
@@ -28,6 +30,7 @@ func choose_stop(chosen_stop_id: String) -> void:
 
 func log_out() -> void:
 	student_id = ""
+	is_guest = false
 	level_package = ""
 	level_id = ""
 	stop_id = ""
